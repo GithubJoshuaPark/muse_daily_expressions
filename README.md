@@ -2,10 +2,107 @@
 
 Daily expression multi language learning service made by muse agent, directed by Joshua, muse user.
 
-English & Japanese Cards — 영어 57장, 일본어 34장 학습 카드 웹앱 (2026-12-24 기준).
+## 서비스 소개
 
-- 영어/일본어 토글, flip 카드, 출처 표시, 즐겨찾기, 알아요/진도, 복사, 글자 크기/테마, 카드 딥링크
-- 콘텐츠: daily-expressions.json 구조 (index.html에 포함)
-- 참고: 신경망 MP3 음성 파일(assets/audio/)은 이 저장소 첫 업로드에 포함되지 않았습니다. 음성이 없으면 브라우저 음성으로 대체 재생됩니다.
+**English & Japanese Cards** — 영어와 일본어 일상 표현을 카드 한 장씩 듣고 따라 말하며 익히는 다국어 학습 서비스입니다.
 
-공개 링크: https://muse.ai/s/english-japanese-cards-xdxk70x0xokimjf/GdAxVuHftjMFVLxAfUXfY8JnuhJimvc4_SEN1sEc5JQ
+- 영어 표현 57장, 일본어 문장 34장 (2026-12-24 기준)
+- 1차 콘텐츠 목표: 영어 500개, 일본어 500개
+- 매일 아침 오늘의 성경 구절을 현대 일상 구어체로 각색한 영어·일본어 표현이 한 장씩 추가됩니다
+- 카드마다 신경망 음성(MP3) 듣기, 재생 속도 조절(×0.7 / ×1 / ×1.2), 예문 듣기 시 자동 뒤집기
+- 비슷한 표현을 유사도(%) 순으로 보여주는 wheel picker
+- 토큰화 검색, 즐겨찾기, 알아요/진도, 출처 표시, 복사, 글자 크기·테마, 카드 딥링크
+- IndexedDB에 마지막 언어·카드 위치·설정을 저장해 다시 열면 보던 자리에서 이어서 시작
+
+## 공개 URL · Page URL
+
+- 공개 링크 (muse.ai): https://muse.ai/s/english-japanese-cards-xdxk70x0xokimjf/GdAxVuHftjMFVLxAfUXfY8JnuhJimvc4_SEN1sEc5JQ
+- GitHub Pages: https://githubjoshuapark.github.io/muse_daily_expressions/
+- 저장소: https://github.com/GithubJoshuaPark/muse_daily_expressions
+- 카드 딥링크 예시: https://githubjoshuapark.github.io/muse_daily_expressions/?lang=ja&card=34
+
+## 기술 스택
+
+| 영역 | 기술 |
+|---|---|
+| 프론트엔드 | Vanilla HTML / CSS / JavaScript (프레임워크 없음, 단일 `index.html`) |
+| 콘텐츠 데이터 | `daily-expressions.json` 구조 (표현·뜻·설명·예문·로마자·출처·토큰·유사도·음성 경로) |
+| 음성 | 사전 생성 신경망 TTS MP3 (`audio/{en\|ja}-{번호}-{main\|ex}.mp3`, 상대경로 참조) |
+| 음성 캐시 | Cache Storage (cache-first), 현재/다음 카드 preload, 실패 시 Web Speech API 폴백 |
+| 상태 저장 | IndexedDB (마지막 위치·설정·즐겨찾기·알아요·본 카드), localStorage 폴백 |
+| 검색 | 표현·예문·설명·한글 뜻·로마자 토큰화 인덱스 |
+| 유사도 | TF-IDF 코사인 유사도 (전 카드 대상, 상위 5개 저장) |
+| 효과음 | Web Audio API 합성 페이지 넘김 소리 (iOS AudioContext 잠금 해제 포함) |
+| 배포 | muse.ai 공개 링크 + GitHub Pages (main 브랜치 루트) |
+| 자동화 | 매일 07:00 KST 에이전트 작업 (구절 조회 → 구어체 각색 → 카드·음성 추가) |
+
+## Daily Expression ERD
+
+```mermaid
+erDiagram
+    DAILY_EXPRESSION ||--o{ CARD : "매일 추가"
+    CARD ||--|| AUDIO_FILE : "문장 음성"
+    CARD }o--o{ CARD : "코사인 유사도 상위 5"
+    CARD ||--o{ TOKEN : "토큰화 인덱스"
+    USER_STATE ||--o{ CARD : "즐겨찾기·알아요·본 카드"
+
+    DAILY_EXPRESSION {
+        date date "날짜"
+        string verse "성경 구절"
+        string source "출처"
+    }
+    CARD {
+        string lang "en 또는 ja"
+        int number "카드 번호"
+        string expression "표현·문장"
+        string meaning "뜻"
+        string korean "한글 뜻"
+        string explanation "쉬운 설명"
+        string example "예문"
+        string romaji "로마자 (일본어)"
+        string source "출처"
+    }
+    AUDIO_FILE {
+        string path "audio 파일 상대경로"
+        string voice "영어 여성 / 일본어 도쿄 여성"
+    }
+    TOKEN {
+        string token "정규화된 토큰"
+    }
+    USER_STATE {
+        string last_lang "마지막 언어"
+        int last_card "언어별 마지막 카드 위치"
+        float speed "재생 속도"
+        string font_size "글자 크기"
+        string theme "테마"
+        datetime last_visit "마지막 방문"
+    }
+```
+
+## 구조
+
+```
+muse_daily_expressions/
+├── index.html        # 앱 전체 (콘텐츠 데이터 포함)
+├── README.md
+└── audio/            # 신경망 MP3 (en/ja × main/ex)
+    ├── en-01-main.mp3
+    ├── en-01-ex.mp3
+    └── ...
+```
+
+## 수정이력
+
+| 날짜 | 내용 |
+|---|---|
+| 2026-12-21 | 영어·일본어 카드 통합 앱 제작 (영어 54, 일본어 31), 신경망 MP3 + 캐시 적용 |
+| 2026-12-24 | 영어 57·일본어 34로 합본, 재생 속도 옵션, 토큰화 검색 |
+| 2026-12-24 | `daily-expressions.json` 콘텐츠 분리, 코사인 유사도 wheel picker |
+| 2026-12-24 | HUD·wheel 축소, 카드 앞/뒷면 구분, 페이지 넘김 소리, 아래 도크 극단적 단순화 |
+| 2026-12-24 | 예문 음성 재생 시 카드 자동 뒤집기 |
+| 2026-12-24 | 개선안 1~6 적용: 출처, 즐겨찾기, 알아요/진도, 복사, 글자 크기·테마, 딥링크·홈 화면 추가 |
+| 2026-12-24 | muse.ai 공개 링크 개설 |
+| 2026-12-24 | GitHub 저장소 `muse_daily_expressions` 업로드, GitHub Pages 배포 |
+| 2026-12-24 | MP3를 `audio/` 폴더로 이동, 소스 상대경로 참조로 변경 |
+| 2026-12-24 | IndexedDB 상태 저장·복원 (다시 열면 보던 자리에서 시작) |
+| 2026-12-24 | 1차 콘텐츠 목표 설정: 영어 500개, 일본어 500개 |
