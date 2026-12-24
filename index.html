@@ -2,7 +2,7 @@
 <html lang="ko" data-theme="system" data-font-size="normal">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f6f7f9">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0f1218">
@@ -90,7 +90,12 @@ body[data-lang="ja"]{--accent:#b93425;--accent-soft:#fbeae7;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 [hidden]{display:none!important}
-html,body{overflow-x:hidden}
+html,body{overflow-x:hidden;touch-action:manipulation}
+/* no double-tap zoom / tap delay on anything tappable; the card drag
+   surface and the wheel picker keep their own touch-action:pan-y below
+   so horizontal card swipes and vertical wheel spins still work */
+button,a,input,select,textarea,label,[role="button"],.flashcard,.face,
+.list-row,.wheel-item,.menu-item{touch-action:manipulation}
 body{margin:0;background:var(--bg);color:var(--ink);
   font-family:"Plus Jakarta Sans","Noto Sans KR","Noto Sans JP",system-ui,-apple-system,sans-serif;
   padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
@@ -1799,6 +1804,67 @@ document.querySelectorAll("[data-font-size-option]").forEach(function(btn){
   });
 });
 refreshDisplayMenu();
+
+/* ---------- no double-tap zoom (iOS Safari fallback) ----------
+   The viewport maximum-scale/user-scalable=no plus
+   touch-action:manipulation stop double-tap zoom in most mobile
+   browsers, but iOS Safari can still zoom on a fast second tap.
+   Catch that second tap here: preventDefault() on its touchend
+   stops the zoom, and because that also suppresses the native
+   click, re-dispatch the click ourselves so card flips and button
+   taps keep working at any tapping speed. Only a quick second tap
+   near the first is touched — swipes, scrolls, long presses,
+   multi-touch (pinch) and text inputs are left alone. */
+(function(){
+  var lastTap = null;    /* {t,x,y} of the previous single tap */
+  var touchStart = null; /* {t,x,y} of the touch in progress */
+  var multiTouch = false;
+  document.addEventListener("touchstart", function(ev){
+    if (ev.touches.length > 1){ multiTouch = true; touchStart = null; return; }
+    var t = ev.changedTouches[0];
+    touchStart = { t: Date.now(), x: t.clientX, y: t.clientY };
+  }, { passive: true });
+  document.addEventListener("touchcancel", function(ev){
+    touchStart = null;
+    if (ev.touches.length === 0) multiTouch = false;
+  }, { passive: true });
+  document.addEventListener("touchend", function(ev){
+    if (multiTouch){
+      if (ev.touches.length === 0) multiTouch = false;
+      lastTap = null; touchStart = null;
+      return;
+    }
+    if (ev.touches.length > 0 || ev.changedTouches.length !== 1) return;
+    var touch = ev.changedTouches[0];
+    var now = Date.now();
+    var start = touchStart; touchStart = null;
+    /* a tap, not a swipe / scroll / long-press */
+    var isTap = !start ||
+      (now - start.t < 500 &&
+       Math.abs(touch.clientX - start.x) < 12 &&
+       Math.abs(touch.clientY - start.y) < 12);
+    if (!isTap){ lastTap = null; return; }
+    var target = touch.target;
+    var inField = !!(target && target.closest &&
+      target.closest("input,textarea,select,[contenteditable]"));
+    var prev = lastTap;
+    lastTap = { t: now, x: touch.clientX, y: touch.clientY };
+    if (inField || !prev) return;
+    if (now - prev.t > 350) return;
+    if (Math.abs(touch.clientX - prev.x) > 48 ||
+        Math.abs(touch.clientY - prev.y) > 48) return;
+    /* fast second tap near the first — the double-tap that would
+       zoom. Stop the zoom, then deliver this tap's click. */
+    ev.preventDefault();
+    if (target && target.dispatchEvent){
+      target.dispatchEvent(new MouseEvent("click", {
+        bubbles: true, cancelable: true, view: window,
+        clientX: touch.clientX, clientY: touch.clientY
+      }));
+    }
+  }, { passive: false });
+  document.addEventListener("dblclick", function(ev){ ev.preventDefault(); });
+})();
 
 /* ---------- card interaction ---------- */
 $("flashcard").addEventListener("click", function(ev){
