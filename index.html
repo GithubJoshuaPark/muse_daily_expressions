@@ -728,6 +728,299 @@ function storageGet(k){ try { return window.localStorage.getItem(k); } catch(e){
 function storageSet(k, v){ try { window.localStorage.setItem(k, v); } catch(e){} }
 function storageRemove(k){ try { window.localStorage.removeItem(k); } catch(e){} }
 
+/* ---------- IndexedDB user state: resume where you left off ----------
+   One snapshot object holds everything needed to reopen exactly as the
+   service was left, instead of restarting from the first card:
+   last language, per-language card order (shuffle / seen-priority
+   applied) + position + card, 즐겨찾기만 보기, seen / 알아요 /
+   즐겨찾기, playback speed, font size, theme, page sound, and the
+   last visit time. IndexedDB is the source of truth; a synchronous
+   localStorage mirror of the same snapshot is kept only as a fallback
+   (IndexedDB unavailable/blocked, or the app was closed before the
+   async IndexedDB write landed — the newer savedAt wins on load) and
+   so theme/font size can apply before first paint. Pre-IndexedDB
+   localStorage values (seen/known/favorites/lang/settings keys) are
+   migrated into the snapshot on first run. A deep link
+   (?lang=&card=) still wins over the restored position. */
+var STATE_LS_KEY = "english-japanese-cards:state:v1";
+var IDB_NAME = "english-japanese-cards";
+var IDB_STORE = "state";
+var IDB_KEY = "userState:v1";
+var restoreDone = false;      /* true once the snapshot is applied */
+var idbUsable = false;        /* IndexedDB read succeeded this session */
+var idbDbPromise = null;
+var persistTimer = null;
+var pendingIdbSnap = null;
+var pendingUserSettings = null;  /* settings tapped before restore */
+var sessionStartedAt = Date.now();
+var previousVisitAt = null;
+
+function idbOpen(){
+  if (idbDbPromise) return idbDbPromise;
+  idbDbPromise = new Promise(function(resolve, reject){
+    if (!window.indexedDB) { reject(new Error("no indexedDB")); return; }
+    var req;
+    try { req = window.indexedDB.open(IDB_NAME, 1); }
+    catch(e){ reject(e); return; }
+    req.onupgradeneeded = function(){
+      var db = req.result;
+      if (!db.objectStoreNames.contains(IDB_STORE)) db.createObjectStore(IDB_STORE);
+    };
+    req.onsuccess = function(){
+      var db = req.result;
+      db.onversionchange = function(){ db.close(); idbDbPromise = null; };
+      resolve(db);
+    };
+    req.onerror = function(){ reject(req.error || new Error("indexedDB open")); };
+    req.onblocked = function(){ reject(new Error("indexedDB blocked")); };
+  });
+  /* a failed open may succeed on a later visit; don't cache rejection */
+  idbDbPromise.catch(function(){ idbDbPromise = null; });
+  return idbDbPromise;
+}
+/* resolves { ok, snap }: ok=false means IndexedDB could not be read
+   (unavailable, blocked, or too slow) and localStorage must take over */
+function idbReadSnapshot(){
+  var read = idbOpen().then(function(db){
+    return new Promise(function(resolve, reject){
+      var tx, req;
+      try {
+        tx = db.transaction(IDB_STORE, "readonly");
+        req = tx.objectStore(IDB_STORE).get(IDB_KEY);
+      } catch(e){ reject(e); return; }
+      req.onsuccess = function(){
+        var v = req.result;
+        resolve({ ok: true, snap: (v && typeof v === "object") ? v : null });
+      };
+      req.onerror = function(){ reject(req.error || new Error("indexedDB get")); };
+    });
+  }).catch(function(){ return { ok: false, snap: null }; });
+  /* never let a hung IndexedDB (some in-app browsers) stall opening */
+  var timeout = new Promise(function(resolve){
+    setTimeout(function(){ resolve({ ok: false, snap: null, timedOut: true }); }, 1500);
+  });
+  return Promise.race([read, timeout]);
+}
+function idbWriteSnapshot(snap){
+  return idbOpen().then(function(db){
+    return new Promise(function(resolve, reject){
+      var tx;
+      try {
+        tx = db.transaction(IDB_STORE, "readwrite");
+        tx.objectStore(IDB_STORE).put(snap, IDB_KEY);
+      } catch(e){ reject(e); return; }
+      tx.oncomplete = function(){ resolve(); };
+      tx.onerror = function(){ reject(tx.error || new Error("indexedDB put")); };
+      tx.onabort = function(){ reject(tx.error || new Error("indexedDB abort")); };
+    });
+  });
+}
+function readLsSnapshot(){
+  try {
+    var v = JSON.parse(storageGet(STATE_LS_KEY) || "null");
+    return (v && typeof v === "object") ? v : null;
+  } catch(e){ return null; }
+}
+/* IndexedDB first; the localStorage mirror only wins when it is newer
+   (the previous session closed before its IndexedDB write landed).
+   Null means no snapshot yet: legacy localStorage values migrate. */
+function loadPersistedSnapshot(){
+  var lsSnap = readLsSnapshot();
+  return idbReadSnapshot().then(function(res){
+    idbUsable = !!res.ok;
+    if (res.snap && (!lsSnap || (res.snap.savedAt || 0) >= (lsSnap.savedAt || 0))){
+      return res.snap;
+    }
+    return lsSnap;
+  });
+}
+var persistedSnapshotPromise = null;
+function getPersistedSnapshot(){
+  if (!persistedSnapshotPromise) persistedSnapshotPromise = loadPersistedSnapshot();
+  return persistedSnapshotPromise;
+}
+
+function collectSettings(){
+  return {
+    speed: (typeof playbackSpeed === "number") ? playbackSpeed : 1,
+    theme: (typeof themePref === "string") ? themePref
+      : document.documentElement.getAttribute("data-theme"),
+    fontSize: (typeof fontSizePref === "string") ? fontSizePref
+      : document.documentElement.getAttribute("data-font-size"),
+    flipSoundOn: (typeof flipSoundOn === "boolean") ? flipSoundOn : true
+  };
+}
+function applySettings(s){
+  if (!s || typeof s !== "object") return;
+  if (typeof SPEEDS !== "undefined" && SPEEDS.indexOf(s.speed) >= 0){
+    playbackSpeed = s.speed;
+    storageSet(SPEED_KEY, String(s.speed));
+    refreshSpeedButtons();
+    applySpeed($("cardAudio"));
+  }
+  if (typeof THEMES !== "undefined" && THEMES.indexOf(s.theme) >= 0){
+    themePref = s.theme;
+    document.documentElement.setAttribute("data-theme", themePref);
+    storageSet(THEME_KEY, themePref);
+  }
+  if (typeof FONT_SIZES !== "undefined" && FONT_SIZES.indexOf(s.fontSize) >= 0){
+    fontSizePref = s.fontSize;
+    document.documentElement.setAttribute("data-font-size", fontSizePref);
+    storageSet(FONT_SIZE_KEY, fontSizePref);
+  }
+  if (typeof s.flipSoundOn === "boolean"){
+    flipSoundOn = s.flipSoundOn;
+    storageSet(FLIP_SOUND_KEY, flipSoundOn ? "on" : "off");
+    refreshSoundMenu();
+  }
+  refreshDisplayMenu();
+}
+function deckSnapshot(l){
+  var st = state[l] || { order: [], pos: 0, savedOrder: null };
+  return {
+    order: st.order.slice(),
+    pos: st.pos,
+    savedOrder: st.savedOrder ? st.savedOrder.slice() : null,
+    card: (st.order[st.pos] != null) ? st.order[st.pos] : null
+  };
+}
+function collectSnapshot(){
+  return {
+    version: 1,
+    savedAt: Date.now(),
+    lastVisitAt: sessionStartedAt,
+    lang: lang,
+    favOnly: (typeof favOnly === "boolean") ? favOnly : false,
+    decks: { en: deckSnapshot("en"), ja: deckSnapshot("ja") },
+    seen: {
+      en: Object.keys(seen.en).map(Number),
+      ja: Object.keys(seen.ja).map(Number)
+    },
+    known: Object.keys(knowns),
+    favorites: Object.keys(favs),
+    settings: collectSettings()
+  };
+}
+/* synchronous mirrors: the fallback snapshot plus the legacy keys
+   (theme/font-size are read before first paint; the rest keep a
+   localStorage-only environment working exactly as before) */
+function writeSnapshotMirrors(snap){
+  storageSet(STATE_LS_KEY, JSON.stringify(snap));
+  storageSet(LANG_KEY, snap.lang);
+  storageSet(SEEN_KEYS.en, JSON.stringify(snap.seen.en));
+  storageSet(SEEN_KEYS.ja, JSON.stringify(snap.seen.ja));
+  storageSet(KNOWN_KEY, JSON.stringify(snap.known));
+  storageSet(FAV_KEY, JSON.stringify(snap.favorites));
+  storageSet(SPEED_KEY, String(snap.settings.speed));
+  storageSet(THEME_KEY, snap.settings.theme);
+  storageSet(FONT_SIZE_KEY, snap.settings.fontSize);
+  storageSet(FLIP_SOUND_KEY, snap.settings.flipSoundOn ? "on" : "off");
+}
+function flushIdbPersist(){
+  persistTimer = null;
+  var snap = pendingIdbSnap;
+  pendingIdbSnap = null;
+  if (snap && idbUsable){
+    idbWriteSnapshot(snap).catch(function(){ idbUsable = false; });
+  }
+}
+/* call after every state change; the localStorage mirror lands
+   immediately, the IndexedDB write is debounced */
+function schedulePersist(userAction){
+  if (!restoreDone){
+    /* never overwrite the stored snapshot before it is restored;
+       remember explicit setting taps so they still win */
+    if (userAction) pendingUserSettings = collectSettings();
+    return;
+  }
+  if (!dataReady) return;
+  var snap = collectSnapshot();
+  writeSnapshotMirrors(snap);
+  pendingIdbSnap = snap;
+  if (persistTimer) clearTimeout(persistTimer);
+  persistTimer = setTimeout(flushIdbPersist, 200);
+}
+function persistNow(){
+  if (!restoreDone || !dataReady) return;
+  if (persistTimer){ clearTimeout(persistTimer); persistTimer = null; }
+  var snap = collectSnapshot();
+  writeSnapshotMirrors(snap);
+  pendingIdbSnap = snap;
+  flushIdbPersist();
+}
+window.addEventListener("pagehide", persistNow);
+document.addEventListener("visibilitychange", function(){
+  if (document.visibilityState === "hidden") persistNow();
+});
+
+/* validate a saved order against the current deck: drop stale or
+   duplicate indices, and slot cards added since (daily additions)
+   in right after the card that was left open, so the resumed card
+   and its position stay put and the next tap meets the new card */
+function sanitizeOrder(saved, l, afterCard){
+  var len = DECKS[l].length, present = {}, order = [];
+  if (Array.isArray(saved)) saved.forEach(function(i){
+    if (Number.isInteger(i) && i >= 0 && i < len && !present[i]){
+      present[i] = true;
+      order.push(i);
+    }
+  });
+  var missing = [];
+  for (var i = 0; i < len; i++) if (!present[i]) missing.push(i);
+  if (missing.length && order.length){
+    var at = (afterCard != null) ? order.indexOf(afterCard) : -1;
+    if (at >= 0) order.splice.apply(order, [at + 1, 0].concat(missing));
+    else order = missing.concat(order);
+  }
+  return order;
+}
+function restoreDeck(l, savedDeck, useFavOnly){
+  var len = DECKS[l].length;
+  if (!savedDeck || (!Array.isArray(savedDeck.order) &&
+      !Array.isArray(savedDeck.savedOrder))){
+    return { order: priorityOrder(l), pos: 0, savedOrder: null };
+  }
+  var card = (Number.isInteger(savedDeck.card) &&
+    savedDeck.card >= 0 && savedDeck.card < len) ? savedDeck.card : null;
+  var full = sanitizeOrder(savedDeck.savedOrder || savedDeck.order, l, card);
+  if (!full.length) full = priorityOrder(l);
+  var savedPos = Math.min(Math.max(savedDeck.pos | 0, 0), len - 1);
+  if (useFavOnly){
+    var filtered = full.filter(function(i){ return isFav(l, i); });
+    if (filtered.length){
+      var p = filtered.indexOf(card);
+      if (p < 0) p = Math.min(savedPos, filtered.length - 1);
+      return { order: filtered, pos: p, savedOrder: full };
+    }
+    /* no favorites in this language: fall back to the full deck */
+  }
+  var pos = full.indexOf(card);
+  if (pos < 0) pos = Math.min(savedPos, full.length - 1);
+  return { order: full, pos: pos, savedOrder: null };
+}
+/* seen / 알아요 / 즐겨찾기 / settings from the snapshot; the deck
+   order and language are restored in loadData(), once lengths and
+   any deep link are known */
+function applySnapshotCollections(snap){
+  previousVisitAt = snap.lastVisitAt || null;
+  seen = { en: {}, ja: {} };
+  ["en", "ja"].forEach(function(l){
+    var arr = snap.seen && snap.seen[l];
+    if (Array.isArray(arr)) arr.forEach(function(i){
+      if (Number.isInteger(i) && i >= 0 && i < DECKS[l].length) seen[l][i] = true;
+    });
+  });
+  knowns = {};
+  if (Array.isArray(snap.known)) snap.known.forEach(function(id){
+    if (typeof id === "string" && /^(en|ja)-\d+$/.test(id)) knowns[id] = true;
+  });
+  favs = {};
+  if (Array.isArray(snap.favorites)) snap.favorites.forEach(function(id){
+    if (typeof id === "string" && /^(en|ja)-\d+$/.test(id)) favs[id] = true;
+  });
+  applySettings(snap.settings);
+}
+
 function loadSeen(lang){
   var seen = {};
   try {
@@ -741,11 +1034,13 @@ function loadSeen(lang){
 var seen = { en: {}, ja: {} };   /* filled in loadData() */
 function saveSeen(lang){
   storageSet(SEEN_KEYS[lang], JSON.stringify(Object.keys(seen[lang]).map(Number)));
+  schedulePersist();
 }
 function seenCount(lang){ return Object.keys(seen[lang]).length; }
 
 /* ---------- known (알아요 ✓) ----------
-   Stored in localStorage as card ids ("en-07" / "ja-12" — language +
+   Stored in the IndexedDB snapshot (localStorage mirror/fallback)
+   as card ids ("en-07" / "ja-12" — language +
    card number, same scheme as favorites), so 알아요 marks survive
    reloads and daily card additions. Known cards sink to the back of
    the browsing order (see priorityOrder), after unseen and seen-but-
@@ -762,7 +1057,10 @@ var knowns = (function(){
   } catch(e){}
   return set;
 })();
-function saveKnowns(){ storageSet(KNOWN_KEY, JSON.stringify(Object.keys(knowns))); }
+function saveKnowns(){
+  storageSet(KNOWN_KEY, JSON.stringify(Object.keys(knowns)));
+  schedulePersist();
+}
 function isKnown(l, idx){
   var c = DECKS[l] && DECKS[l][idx];
   return !!(c && knowns[c.id]);
@@ -928,6 +1226,7 @@ function renderCard(){
   stopPlayback();
   preloadAudio();
   syncCardUrl();
+  schedulePersist();
 }
 
 function navigate(delta){
@@ -937,7 +1236,8 @@ function navigate(delta){
 }
 
 /* ---------- favorites (즐겨찾기 하트) ----------
-   Stored in localStorage as card ids ("en-07" / "ja-12" — language +
+   Stored in the IndexedDB snapshot (localStorage mirror/fallback)
+   as card ids ("en-07" / "ja-12" — language +
    card number), so favorites survive reloads and daily card additions.
    favOnly (더보기 · 즐겨찾기만 보기) filters the browsing order down
    to favorites; the full order is kept in state[lang].savedOrder and
@@ -957,7 +1257,10 @@ var favs = (function(){
 var favOnly = false;        /* card browsing: favorites only */
 var listFavOnly = false;    /* 전체 목록 filter */
 var searchFavOnly = false;  /* 단어 검색 filter */
-function saveFavs(){ storageSet(FAV_KEY, JSON.stringify(Object.keys(favs))); }
+function saveFavs(){
+  storageSet(FAV_KEY, JSON.stringify(Object.keys(favs)));
+  schedulePersist();
+}
 function isFav(l, idx){
   var c = DECKS[l] && DECKS[l][idx];
   return !!(c && favs[c.id]);
@@ -1447,6 +1750,7 @@ $("mSound").addEventListener("click", function(){
   flipSoundOn = !flipSoundOn;
   storageSet(FLIP_SOUND_KEY, flipSoundOn ? "on" : "off");
   refreshSoundMenu();
+  schedulePersist(true);
   if (flipSoundOn) playPageFlip(true);
 });
 refreshSoundMenu();
@@ -1454,9 +1758,10 @@ refreshSoundMenu();
 /* ---------- display settings: font size + theme (더보기) ----------
    Font size scales card body text via the --fs variable (작게 .9 /
    보통 1 / 크게 1.15 / 아주 크게 1.3); theme is 시스템 (follows the
-   OS) / 라이트 / 다크. Both are remembered in localStorage and applied
-   before first paint by the small script in <head>, so a reload keeps
-   them with no flash. The menu stays open while trying steps. */
+   OS) / 라이트 / 다크. Both are remembered in the IndexedDB snapshot
+   (mirrored to localStorage so the small script in <head> can apply
+   them before first paint, with no flash). The menu stays open while
+   trying steps. */
 var THEME_KEY = "english-japanese-cards:theme";
 var FONT_SIZE_KEY = "english-japanese-cards:font-size";
 var THEMES = ["system", "light", "dark"];
@@ -1481,6 +1786,7 @@ document.querySelectorAll("[data-theme-option]").forEach(function(btn){
     document.documentElement.setAttribute("data-theme", themePref);
     storageSet(THEME_KEY, themePref);
     refreshDisplayMenu();
+    schedulePersist(true);
   });
 });
 document.querySelectorAll("[data-font-size-option]").forEach(function(btn){
@@ -1489,6 +1795,7 @@ document.querySelectorAll("[data-font-size-option]").forEach(function(btn){
     document.documentElement.setAttribute("data-font-size", fontSizePref);
     storageSet(FONT_SIZE_KEY, fontSizePref);
     refreshDisplayMenu();
+    schedulePersist(true);
   });
 });
 refreshDisplayMenu();
@@ -1590,6 +1897,7 @@ function setSpeed(s){
   playbackSpeed = s;
   storageSet(SPEED_KEY, String(s));
   refreshSpeedButtons();
+  schedulePersist(true);
   applySpeed($("cardAudio"));   /* takes effect immediately, even mid-play */
 }
 Array.prototype.forEach.call(document.querySelectorAll(".speed-btn"), function(btn){
@@ -2425,15 +2733,21 @@ function renderScore(){
   body.appendChild(wrap);
 }
 
-/* ---------- init: load content from daily-expressions.json ---------- */
+/* ---------- init: load content from daily-expressions.json ----------
+   The IndexedDB snapshot is read in parallel, so the first card shown
+   is already the restored one (last language, order, position). */
 function loadData(){
   $("dataStatus").hidden = false;
   $("dataStatusText").textContent = "카드 데이터를 불러오는 중…";
   $("dataRetry").hidden = true;
-  fetch(DATA_URL, { cache: "no-cache" }).then(function(res){
-    if (!res.ok) throw new Error("data " + res.status);
-    return res.json();
-  }).then(function(data){
+  Promise.all([
+    fetch(DATA_URL, { cache: "no-cache" }).then(function(res){
+      if (!res.ok) throw new Error("data " + res.status);
+      return res.json();
+    }),
+    getPersistedSnapshot()
+  ]).then(function(results){
+    var data = results[0], snap = results[1];
     if (!data || !Array.isArray(data.en) || !Array.isArray(data.ja) ||
         !data.en.length || !data.ja.length) throw new Error("data shape");
     EN_CARDS = data.en;
@@ -2447,33 +2761,61 @@ function loadData(){
       });
     });
     ensureSimilarities();
-    /* drop favorites whose card no longer exists */
+    /* restore the saved session (IndexedDB, else its localStorage
+       mirror); with no snapshot yet, the legacy localStorage values
+       already loaded above migrate into one on the first save */
+    if (snap) applySnapshotCollections(snap);
+    else seen = { en: loadSeen("en"), ja: loadSeen("ja") };
+    /* drop favorites / 알아요 whose card no longer exists */
     Object.keys(favs).forEach(function(id){ if (!CARD_BY_ID[id]) delete favs[id]; });
     saveFavs();
     Object.keys(knowns).forEach(function(id){ if (!CARD_BY_ID[id]) delete knowns[id]; });
     saveKnowns();
-    seen = { en: loadSeen("en"), ja: loadSeen("ja") };
+    favOnly = !!(snap && snap.favOnly);
     state = {
-      en: { order: priorityOrder("en"), pos: 0, savedOrder: null },
-      ja: { order: priorityOrder("ja"), pos: 0, savedOrder: null }
+      en: restoreDeck("en", snap && snap.decks && snap.decks.en, favOnly),
+      ja: restoreDeck("ja", snap && snap.decks && snap.decks.ja, favOnly)
     };
+    if (favOnly && !state.en.savedOrder && !state.ja.savedOrder) favOnly = false;
     searchIndex = null;
     $("countEn").textContent = EN_CARDS.length;
     $("countJa").textContent = JA_CARDS.length;
-    /* deep link: ?lang=ja&card=34 opens that card directly */
+    /* language + card priority: deep link (?lang=ja&card=34) first,
+       then an explicit ?lang=, then the restored session, then the
+       legacy saved language already in `lang` */
     var target = deepLinkTarget(), targetMissed = false;
-    if (target){
-      if (target.num >= 1 && target.num <= DECKS[target.lang].length){
-        lang = target.lang;
-        state[lang].pos = state[lang].order.indexOf(target.num - 1);
-      } else {
-        targetMissed = true;
-      }
+    var urlLang = null;
+    try {
+      var q = new URLSearchParams(window.location.search).get("lang");
+      if (q === "en" || q === "ja") urlLang = q;
+    } catch(e){}
+    if (target && target.num >= 1 && target.num <= DECKS[target.lang].length){
+      lang = target.lang;
+      /* a non-favorite deep-link target leaves 즐겨찾기만 보기,
+         same as jumpToCard(), so the card is reachable */
+      if (favOnly && !isFav(lang, target.num - 1)) exitFavOnly();
+      var targetPos = state[lang].order.indexOf(target.num - 1);
+      if (targetPos >= 0) state[lang].pos = targetPos;
+    } else {
+      if (target) targetMissed = true;
+      if (urlLang) lang = urlLang;
+      else if (snap && (snap.lang === "en" || snap.lang === "ja")) lang = snap.lang;
+      /* restored 즐겨찾기만 보기 with no favorites in the opening
+         language: open the full deck quietly (no toast on load) */
+      if (favOnly && !favCount(lang)) exitFavOnly();
     }
     dataReady = true;
+    restoreDone = true;
     document.body.classList.remove("loading");
     $("dataStatus").hidden = true;
+    /* first render also persists: last-visit time, legacy migration,
+       and any deck corrections (new cards slotted in, clamping) */
     setLang(lang, false);
+    if (pendingUserSettings){
+      applySettings(pendingUserSettings);
+      pendingUserSettings = null;
+      schedulePersist();
+    }
     if (targetMissed) showToast("링크의 카드를 찾을 수 없어요.");
   }).catch(function(){
     $("dataStatus").hidden = false;
