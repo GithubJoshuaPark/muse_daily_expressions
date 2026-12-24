@@ -6,7 +6,7 @@ Daily expression multi language learning service made by muse agent, directed by
 
 **English & Japanese Cards** — 영어와 일본어 일상 표현을 카드 한 장씩 듣고 따라 말하며 익히는 다국어 학습 서비스입니다.
 
-- 영어 표현 57장, 일본어 문장 34장 (2026-12-24 기준)
+- 영어 표현 58장, 일본어 문장 35장 (2026-12-25 기준)
 - 1차 콘텐츠 목표: 영어 500개, 일본어 500개
 - 매일 아침 오늘의 성경 구절을 현대 일상 구어체로 각색한 영어·일본어 표현이 한 장씩 추가됩니다
 - 카드마다 신경망 음성(MP3) 듣기, 재생 속도 조절(×0.7 / ×1 / ×1.2), 예문 듣기 시 자동 뒤집기
@@ -19,7 +19,7 @@ Daily expression multi language learning service made by muse agent, directed by
 - 공개 링크 (muse.ai): https://muse.ai/s/english-japanese-cards-xdxk70x0xokimjf/GdAxVuHftjMFVLxAfUXfY8JnuhJimvc4_SEN1sEc5JQ
 - GitHub Pages: https://githubjoshuapark.github.io/muse_daily_expressions/
 - 저장소: https://github.com/GithubJoshuaPark/muse_daily_expressions
-- 카드 딥링크 예시: https://githubjoshuapark.github.io/muse_daily_expressions/?lang=ja&card=34
+- 카드 딥링크 예시: https://githubjoshuapark.github.io/muse_daily_expressions/?lang=ja&card=35
 
 ## 기술 스택
 
@@ -106,3 +106,4 @@ muse_daily_expressions/
 | 2026-12-24 | MP3를 `audio/` 폴더로 이동, 소스 상대경로 참조로 변경 |
 | 2026-12-24 | IndexedDB 상태 저장·복원 (다시 열면 보던 자리에서 시작) |
 | 2026-12-24 | 1차 콘텐츠 목표 설정: 영어 500개, 일본어 500개 |
+| 2026-12-25 | 요한계시록 3:20 구어체 카드 추가 (영어 58·일본어 35), 신경망 MP3 4개 추가 |
