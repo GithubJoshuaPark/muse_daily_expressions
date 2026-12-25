@@ -151,10 +151,9 @@ body[data-lang="ja"] .front-main{font-family:"Noto Sans JP","Noto Sans KR",sans-
 .front-sub.long{font-size:calc(14px*var(--fs));line-height:1.5}
 .tap-hint{position:absolute;bottom:17px;left:118px;right:56px;font-size:13px;color:var(--muted)}
 /* back */
-.back-main-row{display:flex;align-items:flex-start;gap:8px;margin:22px 0 4px}
-.back-main{flex:1 1 auto;min-width:0;font-size:calc(23px*var(--fs));overflow-wrap:break-word;font-weight:800;line-height:1.45;word-break:keep-all}
+.back-main{margin:22px 0 4px;font-size:calc(23px*var(--fs));overflow-wrap:break-word;font-weight:800;line-height:1.45;word-break:keep-all}
 body[data-lang="ja"] .back-main{font-family:"Noto Sans JP","Noto Sans KR",sans-serif}
-.back-sub{font-size:calc(16px*var(--fs));overflow-wrap:break-word;color:var(--muted);line-height:1.6;margin-bottom:14px}
+.back-sub{font-size:calc(16px*var(--fs));overflow-wrap:break-word;color:var(--muted);line-height:1.6;margin-bottom:6px}
 .meaning{font-size:calc(19px*var(--fs));overflow-wrap:break-word;font-weight:700;line-height:1.6;color:var(--accent);word-break:keep-all}
 .ko{font-size:calc(17.5px*var(--fs));overflow-wrap:break-word;line-height:1.65;margin-top:8px;word-break:keep-all}
 .section{margin-top:17px}
@@ -167,17 +166,18 @@ body[data-lang="ja"] .back-main{font-family:"Noto Sans JP","Noto Sans KR",sans-s
 .back-source{margin-top:20px;padding-top:11px;border-top:1px solid var(--rule);
   font-size:calc(12.5px*var(--fs));line-height:1.55;color:var(--card-back-muted);overflow-wrap:break-word;word-break:keep-all}
 .back-source b{font-weight:800}
-/* ---- copy buttons: one small quiet icon beside 표현 and 예문 ---- */
-.ex-row{display:flex;align-items:flex-start;gap:8px}
-#backExample{flex:1 1 auto;min-width:0}
-.copy-btn{flex:0 0 auto;width:34px;height:34px;min-height:34px;border-radius:999px;
-  border:1px solid var(--rule);padding:0;margin-top:1px;
+/* ---- copy buttons: small quiet pills below 표현 and 예문, never over the text ---- */
+.copy-row{display:flex;justify-content:flex-end;margin-top:8px}
+.copy-row-main{margin:4px 0 14px}
+.copy-btn{flex:0 0 auto;height:32px;min-height:32px;border-radius:999px;
+  border:1px solid var(--rule);padding:0 11px;gap:6px;
   background:color-mix(in srgb,var(--surface) 45%,transparent);
+  color:var(--card-back-muted);font-size:12.5px;font-weight:700;line-height:1;
   display:flex;align-items:center;justify-content:center;
   transition:background-color .18s ease,border-color .18s ease}
-.copy-btn svg{width:16px;height:16px;fill:none;stroke:var(--card-back-muted);stroke-width:2;
+.copy-btn svg{width:14px;height:14px;fill:none;stroke:var(--card-back-muted);stroke-width:2;
   stroke-linecap:round;stroke-linejoin:round}
-.copy-btn .copy-check{display:none;font-size:16px;font-weight:800;line-height:1;color:var(--good)}
+.copy-btn .copy-check{display:none;font-size:14px;font-weight:800;line-height:1;color:var(--good)}
 .copy-btn.copied{border-color:color-mix(in srgb,var(--good) 45%,transparent);background:var(--good-soft)}
 .copy-btn.copied svg{display:none}
 .copy-btn.copied .copy-check{display:block}
