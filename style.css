@@ -129,13 +129,15 @@ button:active{transform:scale(.98)}
   radial-gradient(var(--dot) 1.6px,transparent 1.7px),
   linear-gradient(160deg,var(--card-front-a),var(--card-front-b));
   background-size:19px 19px,100% 100%}
-/* back: warm ruled notebook paper — unmistakable at a glance */
+/* back: same faint dot grid as the front; the warm background color
+   alone distinguishes it from the front */
 .face.back{transform:rotateY(180deg);visibility:hidden;justify-content:flex-start;overflow-y:auto;text-align:left;
   align-items:stretch;padding:22px 24px 66px;gap:0;color:var(--card-back-ink);
   border-color:var(--card-back-border);
   background:
-  repeating-linear-gradient(to bottom,transparent 0 31px,var(--rule) 31px 32px),
-  linear-gradient(165deg,var(--card-back-a),var(--card-back-b))}
+  radial-gradient(var(--rule) 1.6px,transparent 1.7px),
+  linear-gradient(165deg,var(--card-back-a),var(--card-back-b));
+  background-size:19px 19px,100% 100%}
 .badge{position:absolute;top:14px;left:16px;font-size:11.5px;font-weight:800;color:var(--accent);
   background:var(--accent-soft);border-radius:999px;padding:4px 10px}
 .face.back .badge{color:var(--back-badge-ink);background:var(--back-badge-bg)}
