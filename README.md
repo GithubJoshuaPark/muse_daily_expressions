@@ -19,13 +19,13 @@ Daily expression multi language learning service made by muse agent, directed by
 - 공개 링크 (muse.ai): https://muse.ai/s/english-japanese-cards-xdxk70x0xokimjf/GdAxVuHftjMFVLxAfUXfY8JnuhJimvc4_SEN1sEc5JQ
 - GitHub Pages: https://githubjoshuapark.github.io/muse_daily_expressions/
 - 저장소: https://github.com/GithubJoshuaPark/muse_daily_expressions
-- 카드 딥링크 예시: https://githubjoshuapark.github.io/muse_daily_expressions/?lang=ja&card=36
+- 카드 딥링크 예시: https://githubjoshuapark.github.io/muse_daily_expressions/?lang=ja&card=35
 
 ## 기술 스택
 
 | 영역 | 기술 |
 |---|---|
-| 프론트엔드 | Vanilla HTML / CSS / JavaScript (프레임워크 없음, 단일 `index.html`) |
+| 프론트엔드 | Vanilla HTML / CSS / JavaScript (프레임워크 없음, `index.html` + `style.css` + `app.js` 분리) |
 | 콘텐츠 데이터 | `daily-expressions.json` 구조 (표현·뜻·설명·예문·로마자·출처·토큰·유사도·음성 경로) |
 | 음성 | 사전 생성 신경망 TTS MP3 (`audio/{en\|ja}-{번호}-{main\|ex}.mp3`, 상대경로 참조) |
 | 음성 캐시 | Cache Storage (cache-first), 현재/다음 카드 preload, 실패 시 Web Speech API 폴백 |
@@ -83,8 +83,11 @@ erDiagram
 
 ```
 muse_daily_expressions/
-├── index.html        # 앱 전체 (콘텐츠 데이터 포함)
+├── index.html        # 마크업 (콘텐츠 데이터는 app.js에 내장)
+├── style.css         # 스타일
+├── app.js            # 로직 + 카드 데이터
 ├── README.md
+├── assets/           # PWA 매니페스트·홈 화면 아이콘·공유 썸네일 (OG)
 └── audio/            # 신경망 MP3 (en/ja × main/ex)
     ├── en-01-main.mp3
     ├── en-01-ex.mp3
@@ -108,3 +111,5 @@ muse_daily_expressions/
 | 2026-12-24 | 1차 콘텐츠 목표 설정: 영어 500개, 일본어 500개 |
 | 2026-12-25 | 요한계시록 3:20 구어체 카드 추가 (영어 58·일본어 35), 신경망 MP3 4개 추가 |
 | 2026-12-26 | 요한일서 5:13 구어체 카드 추가 (영어 59·일본어 36), 신경망 MP3 4개 추가 |
+| 2026-12-26 | 단일 `index.html`을 `index.html`·`style.css`·`app.js`로 분리, 표현·예문 복사 버튼을 텍스트 아래로 이동 |
+| 2026-12-26 | GitHub Pages용 `assets/`(매니페스트·아이콘·OG 썸네일) 추가, OG 이미지 절대경로 적용 |
