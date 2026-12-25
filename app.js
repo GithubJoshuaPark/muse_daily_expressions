@@ -485,7 +485,7 @@ function setFlipped(f, silent){
 }
 
 function renderCard(){
-  var c = curCard(), idx = curIdx(), total = state[lang].order.length, pos = state[lang].pos;
+  var c = curCard(), idx = curIdx();
   /* a card shown while studying counts as seen */
   if (!seen[lang][idx]){ seen[lang][idx] = true; saveSeen(lang); }
 
@@ -495,7 +495,8 @@ function renderCard(){
   void cardEl.offsetWidth;
   cardEl.classList.remove("no-anim");
 
-  var badge = (idx + 1) + "번 카드" + (lang === "ja" && c.feedback ? " · 피드백" : "");
+  var badge = (idx + 1) + "번 카드" + (favOnly ? " · 즐겨찾기만" : "") +
+    (lang === "ja" && c.feedback ? " · 피드백" : "");
   $("badgeFront").textContent = badge;
   $("badgeBack").textContent = badge;
 
@@ -543,10 +544,18 @@ function renderCard(){
   }
   document.querySelector(".face.back").scrollTop = 0;
 
-  $("counter").innerHTML = "<b>" + (pos + 1) + "</b> / " + total +
-    " &nbsp;·&nbsp; <span class='seen-note'>본 카드 " + seenCount(lang) + "</span>" +
-    (favOnly ? " &nbsp;·&nbsp; <span class='fav-note'>즐겨찾기만</span>" : "");
-  $("bar").style.width = ((pos + 1) / total * 100) + "%";
+  /* 본 카드 tracker — same format as the 알아요 row below it:
+     라벨 N / 전체 [진행바] P%, both over the whole deck */
+  var deckTotal = DECKS[lang].length, seenN = seenCount(lang);
+  $("counter").innerHTML = "본 카드 <b>" + seenN + "</b> / " + deckTotal;
+  $("bar").style.width = (deckTotal ? seenN / deckTotal * 100 : 0) + "%";
+  $("seenPct").textContent =
+    (deckTotal ? Math.round(seenN / deckTotal * 100) : 0) + "%";
+  var seenWrap = $("seenBarWrap");
+  seenWrap.setAttribute("aria-valuemax", String(deckTotal));
+  seenWrap.setAttribute("aria-valuenow", String(seenN));
+  seenWrap.setAttribute("aria-valuetext",
+    "본 카드 " + seenN + "장 / 전체 " + deckTotal + "장");
   refreshMenuStats();
   refreshFavUI();
   refreshKnownUI();
