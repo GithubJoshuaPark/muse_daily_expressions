@@ -94,21 +94,25 @@ button:active{transform:scale(.98)}
   padding:5px 2px;font-size:12.5px;font-weight:700;color:var(--muted);white-space:nowrap;
   transition:background-color .2s ease,color .2s ease}
 .menu-seg button[aria-pressed="true"]{background:var(--accent);color:var(--on-accent)}
-/* ---- counter ---- */
-.hud-meta{display:flex;align-items:center;gap:10px;margin:6px 4px 3px;flex:0 0 auto}
-/* ---- known (알아요) thin progress: one quiet line under the HUD ---- */
-.known-row{display:flex;align-items:center;gap:8px;margin:0 4px 7px;flex:0 0 auto;
-  font-size:11.5px;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
-.known-row b{color:var(--good);font-size:12.5px}
-.known-bar{flex:1 1 auto;height:3px;border-radius:999px;background:var(--line);overflow:hidden}
-.known-bar>div{height:100%;width:0;background:var(--good);border-radius:999px;transition:width .35s ease}
-.known-pct{color:var(--good);font-weight:800}
-.counter{flex:0 0 auto;font-size:12.5px;font-weight:600;color:var(--muted);
-  letter-spacing:.03em;font-variant-numeric:tabular-nums;white-space:nowrap}
-.counter b{color:var(--ink);font-size:14.5px}
-.seen-note{color:var(--accent);font-weight:700}
-.progress{flex:1 1 auto;height:4px;border-radius:999px;background:var(--line);overflow:hidden}
-.progress>div{height:100%;background:var(--accent);border-radius:999px;transition:width .3s ease}
+/* ---- progress trackers (본 카드 / 알아요): one shared format ----
+   라벨 N / 전체 [진행바] P% — same type, bar height and column widths
+   on both rows so the bars start and end aligned. */
+.tracker-row{display:flex;align-items:center;gap:8px;margin:0 4px;flex:0 0 auto;
+  font-size:12px;font-weight:700;line-height:1.35;color:var(--muted);
+  font-variant-numeric:tabular-nums;white-space:nowrap}
+.tracker-row.seen-row{margin-top:6px;margin-bottom:3px}
+.tracker-row.known-row{margin-bottom:7px}
+.tracker-label{flex:0 0 auto;min-width:100px}
+.tracker-row b{font-size:12.5px}
+.seen-row b{color:var(--accent)}
+.known-row b{color:var(--good)}
+.tracker-bar{flex:1 1 auto;height:4px;border-radius:999px;background:var(--line);overflow:hidden}
+.tracker-bar>div{height:100%;width:0;border-radius:999px;transition:width .35s ease}
+.seen-row .tracker-bar>div{background:var(--accent)}
+.known-row .tracker-bar>div{background:var(--good)}
+.tracker-pct{flex:0 0 auto;min-width:34px;text-align:right;font-weight:800}
+.seen-pct{color:var(--accent)}
+.known-pct{color:var(--good)}
 /* ---- flashcard ---- */
 .panel{display:none}
 #panelCards.active{display:flex;flex-direction:column;flex:1 1 auto;min-height:0}
@@ -212,7 +216,6 @@ body[data-lang="ja"] .back-main{font-family:"Noto Sans JP","Noto Sans KR",sans-s
 .known-btn.pop .known-check{animation:favPop .38s cubic-bezier(.2,.9,.3,1.4)}
 .li-known{flex:0 0 auto;background:var(--good-soft);color:var(--good);border-radius:999px;
   padding:3px 8px;font-size:11px;font-weight:800;white-space:nowrap}
-.fav-note{color:var(--fav);font-weight:800}
 .fav-chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);
   background:var(--surface);border-radius:999px;min-height:40px;padding:8px 14px;
   font-size:14px;font-weight:700;color:var(--muted);white-space:nowrap}
@@ -401,8 +404,7 @@ mark{background:var(--accent-soft);color:var(--accent);border-radius:4px;padding
   .flashcard{transition-duration:.18s}
   .listen-pill.playing svg{animation:none}
   .fav-btn.pop svg,.known-btn.pop .known-check{animation:none}
-  .known-bar>div{transition:none}
   .toast,.copy-btn{transition:none}
-  .progress>div,.toggle button,.speed-toggle button,.menu-seg button,.primary{transition:none}
+  .tracker-bar>div,.toggle button,.speed-toggle button,.menu-seg button,.primary{transition:none}
   button:active{transform:none}
 }
