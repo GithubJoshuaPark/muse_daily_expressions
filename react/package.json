@@ -1,0 +1,19 @@
+{
+  "name": "daily-expressions",
+  "version": "1.0.0",
+  "description": "영어 · 日本語 · 中文 학습 카드 (Daily Expressions) — React + Vite",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "devDependencies": {
+    "vite": "^8.4.6"
+  },
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  }
+}
