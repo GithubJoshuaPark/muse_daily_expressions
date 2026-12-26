@@ -13,7 +13,7 @@ const THEME_OPTIONS = [
 export default function TopBar({
   lang, counts, onLang, onSearch, menuOpen, onMenuOpen,
   favOnly, favCount, onToggleFavOnly, onQuiz, onList, onShuffle,
-  flipSoundOn, onToggleSound, onCopyLink, onInstall,
+  flipSoundOn, onToggleSound, onShare, onCopyLink, onInstall,
   fontSize, onFontSize, theme, onTheme,
   resetArmed, onResetSeen, knownResetArmed, knownCount, onResetKnown,
   menuStats,
@@ -69,6 +69,7 @@ export default function TopBar({
             {flipSoundOn ? "페이지 소리 켜짐" : "페이지 소리 꺼짐"}
           </button>
           <div className="menu-sep"></div>
+          <button type="button" className="menu-item" onClick={close(onShare)}>공유하기</button>
           <button type="button" className="menu-item" onClick={close(onCopyLink)}>이 카드 링크 복사</button>
           <button type="button" className="menu-item" onClick={close(onInstall)}>홈 화면에 추가하기</button>
           <div className="menu-sep"></div>
