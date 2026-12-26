@@ -7,14 +7,14 @@
    Freshness: navigations and daily-expressions.json are
    network-first (daily cards show up immediately when online),
    hashed JS/CSS bundles are cache-first (immutable file names).
-   Version id: 20261226-170623 below is replaced with the build
+   Version id: 20261226-171611 below is replaced with the build
    time (KST) by vite.config.js on every build, so each deploy
    ships a byte-different sw.js and the browser update check on
    load always finds the new worker. The page then shows an
    "Updating..." toast, activates the new worker, and reloads
    (src/main.jsx). Activation deletes older ej-shell / ej-runtime
    caches so nobody is stuck on an old version. */
-const VERSION = "20261226-170623";
+const VERSION = "20261226-171611";
 const SHELL_CACHE = "ej-shell-" + VERSION;
 const RUNTIME_CACHE = "ej-runtime-" + VERSION;
 const KEEP = [SHELL_CACHE, RUNTIME_CACHE];
@@ -30,6 +30,7 @@ const PRECACHE = [
   "./assets/apple-touch-icon.png",
   "./assets/app-icon.png",
   "./assets/og-thumbnail.png",
+  "./assets/favicon-32.png",
 ];
 
 self.addEventListener("install", (event) => {
