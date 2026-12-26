@@ -185,3 +185,46 @@ export function initialSettings() {
     flipSoundOn: storageGet(FLIP_SOUND_KEY) !== "off",
   };
 }
+
+/* ---------- card-data backup in IndexedDB ----------
+   Role split (2026-12-26): service worker caches the app shell and
+   daily-expressions.json over HTTP; Cache Storage holds MP3s;
+   IndexedDB holds the user-state snapshot above plus this last-good
+   copy of the card data, so cards still open offline even where
+   the service worker is unavailable. Network data always wins. */
+const IDB_DATA_KEY = "cardData:v1";
+
+export function cacheCardData(data) {
+  if (!idbUsable) return;
+  idbOpen().then((db) => {
+    const tx = db.transaction(IDB_STORE, "readwrite");
+    tx.objectStore(IDB_STORE).put(
+      { savedAt: Date.now(), data }, IDB_DATA_KEY);
+  }).catch(() => {});
+}
+
+export async function loadCachedCardData() {
+  try {
+    const db = await idbOpen();
+    const v = await new Promise((resolve, reject) => {
+      const req = db.transaction(IDB_STORE, "readonly")
+        .objectStore(IDB_STORE).get(IDB_DATA_KEY);
+      req.onsuccess = () => resolve(req.result);
+      req.onerror = () => reject(req.error);
+    });
+    return v && v.data ? v.data : null;
+  } catch { return null; }
+}
+
+/* Ask the browser to keep this origin's IndexedDB + caches instead
+   of evicting them under storage pressure (granted silently for
+   installed / frequently used PWAs; harmless where unsupported). */
+export function requestPersistentStorage() {
+  try {
+    if (navigator.storage && navigator.storage.persist) {
+      navigator.storage.persisted()
+        .then((already) => { if (!already) return navigator.storage.persist(); })
+        .catch(() => {});
+    }
+  } catch { /* ignore */ }
+}
