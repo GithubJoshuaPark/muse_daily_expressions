@@ -18,17 +18,18 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="영어 · 日本語 · 中文 학습 카드">
 <meta property="og:description" content="영어 · 일본어 · 중국어 — 토글로 바꿔 보며 카드·퀴즈·단어 검색·유사 표현으로 연습해요.">
-<meta property="og:image" content="assets/og-thumbnail.png">
+<meta property="og:url" content="https://githubjoshuapark.github.io/muse_daily_expressions/">
+<meta property="og:image" content="https://githubjoshuapark.github.io/muse_daily_expressions/assets/og-thumbnail.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="영어 · 日本語 · 中文 학습 카드 — English · 日本語 · 中文">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="영어 · 日本語 · 中文 학습 카드">
 <meta name="twitter:description" content="영어 · 일본어 · 중국어 — 토글로 바꿔 보며 카드·퀴즈·단어 검색으로 연습해요.">
-<meta name="twitter:image" content="assets/og-thumbnail.png">
+<meta name="twitter:image" content="https://githubjoshuapark.github.io/muse_daily_expressions/assets/og-thumbnail.png">
 <script>
 /* Apply the saved theme / font size before first paint (no flash).
-   Keys must match THEME_KEY / FONT_SIZE_KEY in the main script. */
+   Keys must match THEME_KEY / FONT_SIZE_KEY in src/lib/storage.js. */
 (function(){
   var theme = "system", fontSize = "normal";
   try {
@@ -44,235 +45,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Noto+Sans+JP:wght@500;700&family=Noto+Sans+SC:wght@500;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+  <script type="module" crossorigin src="./assets/index-CXI57TJ6.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-BN-lfzcY.css">
 </head>
 <body data-lang="en" class="loading">
-<div class="wrap">
-  <div class="topbar">
-    <div class="toggle" role="group" aria-label="언어 선택">
-      <button type="button" id="tabEn" aria-pressed="true">EN<span class="n" id="countEn">109</span></button>
-      <button type="button" id="tabJa" aria-pressed="false">JP<span class="n" id="countJa">86</span></button>
-      <button type="button" id="tabCh" aria-pressed="false">CH<span class="n" id="countCh">21</span></button>
-    </div>
-    <button type="button" class="search-btn" id="searchBtn" aria-label="단어 검색">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg>
-    </button>
-    <div class="more-wrap">
-      <button type="button" class="more-btn" id="moreBtn" aria-haspopup="true" aria-expanded="false">⋯ 더보기</button>
-      <div class="more-menu" id="moreMenu" role="menu">
-        <button type="button" class="menu-item" id="mSearch">단어 검색 · 조회</button>
-        <button type="button" class="menu-item" id="mQuiz">퀴즈 풀기 · 10문항</button>
-        <button type="button" class="menu-item" id="mList">전체 목록</button>
-        <button type="button" class="menu-item" id="mFav" aria-pressed="false">즐겨찾기만 보기</button>
-        <button type="button" class="menu-item" id="mShuffle">카드 섞기</button>
-        <button type="button" class="menu-item" id="mSound">페이지 소리 켜짐</button>
-        <div class="menu-sep"></div>
-        <button type="button" class="menu-item" id="mCopyLink">이 카드 링크 복사</button>
-        <button type="button" class="menu-item" id="mInstall">홈 화면에 추가하기</button>
-        <div class="menu-sep"></div>
-        <div class="menu-setting">
-          <div class="menu-setting-label" id="fontSizeLabel">글자 크기</div>
-          <div class="menu-seg" role="group" aria-labelledby="fontSizeLabel">
-            <button type="button" data-font-size-option="small" aria-pressed="false">작게</button>
-            <button type="button" data-font-size-option="normal" aria-pressed="true">보통</button>
-            <button type="button" data-font-size-option="large" aria-pressed="false">크게</button>
-            <button type="button" data-font-size-option="xlarge" aria-pressed="false">아주 크게</button>
-          </div>
-        </div>
-        <div class="menu-setting">
-          <div class="menu-setting-label" id="themeLabel">테마</div>
-          <div class="menu-seg" role="group" aria-labelledby="themeLabel">
-            <button type="button" data-theme-option="system" aria-pressed="true">시스템</button>
-            <button type="button" data-theme-option="light" aria-pressed="false">라이트</button>
-            <button type="button" data-theme-option="dark" aria-pressed="false">다크</button>
-          </div>
-        </div>
-        <div class="menu-sep"></div>
-        <button type="button" class="menu-item danger" id="mReset">본 카드 초기화</button>
-        <button type="button" class="menu-item danger" id="mKnownReset">알아요 초기화</button>
-        <div class="menu-stats" id="menuStats"></div>
-      </div>
-    </div>
-  </div>
-
-  <div class="data-status" id="dataStatus" role="status">
-    <span id="dataStatusText">카드 데이터를 불러오는 중…</span>
-    <button type="button" class="retry" id="dataRetry" hidden>다시 시도</button>
-  </div>
-
-  <section class="panel active" id="panelCards">
-    <div class="tracker-row seen-row">
-      <span class="tracker-label" id="counter">본 카드 <b>0</b> / 0</span>
-      <div class="tracker-bar" id="seenBarWrap" role="progressbar" aria-label="본 카드 진도"
-        aria-valuemin="0" aria-valuemax="0" aria-valuenow="0"><div id="bar"></div></div>
-      <span class="tracker-pct seen-pct" id="seenPct">0%</span>
-    </div>
-    <div class="tracker-row known-row">
-      <span class="tracker-label" id="knownLabel">알아요 <b>0</b> / 0</span>
-      <div class="tracker-bar" id="knownBarWrap" role="progressbar" aria-label="알아요 진도"
-        aria-valuemin="0" aria-valuemax="0" aria-valuenow="0"><div id="knownBar"></div></div>
-      <span class="tracker-pct known-pct" id="knownPct">0%</span>
-    </div>
-    <div class="card-scene">
-      <div class="card-drag" id="cardDrag">
-        <div class="flashcard" id="flashcard" role="button" tabindex="0" aria-label="카드를 눌러 뒤집기">
-          <div class="face front">
-            <span class="badge" id="badgeFront"></span>
-            <span class="face-label">표현</span>
-            <div class="front-main" id="frontMain">불러오는 중…</div>
-            <div class="front-sub" id="frontSub"></div>
-            <div class="tap-hint">눌러 뜻 보기 · 밀어 넘기기</div>
-          </div>
-          <div class="face back" id="faceBack" inert>
-            <span class="badge" id="badgeBack"></span>
-            <span class="face-label">뜻 · 예문</span>
-            <div class="back-main" id="backMain"></div>
-            <div class="back-sub" id="backSub"></div>
-            <div class="copy-row copy-row-main">
-              <button type="button" class="copy-btn" id="copyMainBtn" tabindex="-1" aria-label="표현 복사" title="표현 복사">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-                <span class="copy-check" aria-hidden="true">✓</span><span class="copy-label">표현 복사</span>
-              </button>
-            </div>
-            <div class="meaning" id="backMeaning"></div>
-            <div class="ko" id="backKo"></div>
-            <div class="section">
-              <h3 id="whyLabel">왜 그런 뜻일까요?</h3>
-              <p id="backWhy"></p>
-            </div>
-            <div class="section" id="exampleSection">
-              <h3>예문</h3>
-              <div id="backExample"></div>
-              <div class="copy-row">
-                <button type="button" class="copy-btn" id="copyExBtn" tabindex="-1" aria-label="예문 복사" title="예문 복사">
-                  <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-                  <span class="copy-check" aria-hidden="true">✓</span><span class="copy-label">예문 복사</span>
-                </button>
-              </div>
-            </div>
-            <div class="back-source" id="backSource" hidden></div>
-          </div>
-        </div>
-      </div>
-      <button type="button" class="fav-btn" id="favBtn" aria-pressed="false" aria-label="즐겨찾기에 추가">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
-      </button>
-      <button type="button" class="known-btn" id="knownBtn" aria-pressed="false" aria-label="알아요로 표시">
-        <span class="known-check" aria-hidden="true">✓</span>알아요
-      </button>
-    </div>
-    <div class="wheel" id="wheelPicker">
-      <div class="wheel-head">
-        <span class="wheel-title">비슷한 표현</span>
-        <span class="wheel-hint">위아래로 돌려 가운데에 맞추고 눌러 이동</span>
-      </div>
-      <div class="wheel-box">
-        <div class="wheel-band" aria-hidden="true"></div>
-        <div class="wheel-scroll" id="wheelScroll" tabindex="0" role="listbox"
-          aria-label="비슷한 표현 선택"></div>
-      </div>
-    </div>
-    <div class="controls">
-      <div class="dock">
-        <button type="button" class="arrow" id="prevBtn" aria-label="이전 카드">←</button>
-        <button type="button" class="listen-pill" id="listenBtn" aria-label="문장 듣기">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor" stroke="none" style="color:var(--accent)"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/><path d="M19 6a8.5 8.5 0 0 1 0 12"/></svg>문장
-        </button>
-        <button type="button" class="ex-listen" id="exListen" aria-label="예문 듣기">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor" stroke="none" style="color:var(--accent)"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/><path d="M19 6a8.5 8.5 0 0 1 0 12"/></svg>예문
-        </button>
-        <span class="dock-sep" aria-hidden="true"></span>
-        <div class="speed-toggle" role="group" aria-label="재생 속도">
-          <button type="button" class="speed-btn" data-speed="0.7" aria-pressed="false" aria-label="재생 속도 0.7배">×0.7</button>
-          <button type="button" class="speed-btn" data-speed="1" aria-pressed="true" aria-label="재생 속도 1배">×1</button>
-          <button type="button" class="speed-btn" data-speed="1.2" aria-pressed="false" aria-label="재생 속도 1.2배">×1.2</button>
-        </div>
-        <button type="button" class="arrow next" id="nextBtn" aria-label="다음 카드">→</button>
-      </div>
-    </div>
-  </section>
-
-  <section class="panel" id="panelQuiz">
-    <div class="panel-head">
-      <h2 id="quizTitle">퀴즈</h2>
-      <button type="button" class="back-btn" data-back>카드로 돌아가기</button>
-    </div>
-    <div id="quizBody"></div>
-  </section>
-
-  <section class="panel" id="panelList">
-    <div class="panel-head">
-      <h2 id="listTitle">전체 목록</h2>
-      <button type="button" class="back-btn" data-back>카드로 돌아가기</button>
-    </div>
-    <div class="list-tools">
-      <div class="q-progress" id="listNote"></div>
-      <button type="button" class="fav-chip" id="listFavToggle" aria-pressed="false">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg><span id="listFavLabel">즐겨찾기만</span>
-      </button>
-    </div>
-    <div class="list-body" id="listBody"></div>
-  </section>
-
-  <section class="panel" id="panelSearch">
-    <div class="panel-head">
-      <h2>단어 검색</h2>
-      <button type="button" class="back-btn" data-back>카드로 돌아가기</button>
-    </div>
-    <div class="search-box">
-      <input id="searchInput" type="text" inputmode="search" autocomplete="off"
-        autocapitalize="none" spellcheck="false" enterkeyhint="search"
-        placeholder="영어 · 日本語 · 中文 · 한글 · 병음" aria-label="검색어">
-      <button type="button" class="search-clear" id="searchClear" aria-label="검색어 지우기" hidden>×</button>
-    </div>
-    <div class="scope-row">
-      <div class="speed-toggle scope-toggle" role="group" aria-label="검색 범위">
-        <button type="button" class="scope-btn" data-scope="all" aria-pressed="true">전체</button>
-        <button type="button" class="scope-btn" data-scope="en" aria-pressed="false">English</button>
-        <button type="button" class="scope-btn" data-scope="ja" aria-pressed="false" lang="ja">日本語</button>
-        <button type="button" class="scope-btn" data-scope="ch" aria-pressed="false" lang="zh-CN">中文</button>
-      </div>
-      <button type="button" class="fav-chip" id="searchFavToggle" aria-pressed="false">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg><span id="searchFavLabel">즐겨찾기만</span>
-      </button>
-    </div>
-    <div class="q-progress" id="searchNote" role="status"></div>
-    <div class="list-body" id="searchBody"></div>
-  </section>
-</div>
-<div class="sheet-backdrop" id="installBackdrop" hidden>
-  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="installTitle">
-    <div class="sheet-grab" aria-hidden="true"></div>
-    <div class="sheet-head">
-      <h2 id="installTitle">홈 화면에 추가하기</h2>
-      <button type="button" class="sheet-close" id="installClose" aria-label="닫기">✕</button>
-    </div>
-    <p class="sheet-intro">홈 화면 아이콘으로 열면 앱처럼 바로 카드를 공부할 수 있어요.</p>
-    <div id="installBlocks">
-      <div class="install-block" id="installIos">
-        <h3>iPhone · Safari</h3>
-        <ol class="install-steps">
-          <li>Safari에서 이 페이지를 열어요.</li>
-          <li>아래쪽 공유 버튼(⬆)을 눌러요.</li>
-          <li>“홈 화면에 추가”를 선택해요.</li>
-          <li>오른쪽 위 “추가”를 눌러요.</li>
-        </ol>
-      </div>
-      <div class="install-block" id="installAndroid">
-        <h3>Android · Chrome</h3>
-        <ol class="install-steps">
-          <li>Chrome에서 이 페이지를 열어요.</li>
-          <li>오른쪽 위 ⋮ 메뉴를 눌러요.</li>
-          <li>“앱 설치” 또는 “홈 화면에 추가”를 선택해요.</li>
-        </ol>
-      </div>
-    </div>
-    <p class="install-note">카카오톡 같은 앱 안 브라우저에서는 이 메뉴가 없을 수 있어요. 그럴 때는 Safari나 Chrome으로 페이지를 열어 주세요.</p>
-  </div>
-</div>
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
-<audio id="cardAudio" preload="auto"></audio>
-
-<script src="app.js"></script>
+<div id="root"></div>
 </body>
 </html>
