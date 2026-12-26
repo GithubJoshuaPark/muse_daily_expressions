@@ -8,7 +8,7 @@ Daily expression multi language learning service made by muse agent, directed by
 
 - 영어 표현 109장, 일본어 문장 86장, 중국어 문장 21장 (2026-12-26 기준, 중국어는 간체자+병음)
 - 1차 콘텐츠 목표: 영어 500개, 일본어 500개
-- 매일 아침 오늘의 성경 구절을 현대 일상 구어체로 각색한 영어·일본어 표현이 한 장씩 추가됩니다
+- 매일 아침 오늘의 성경 구절을 현대 일상 구어체로 각색한 영어·일본어·중국어 표현이 한 장씩 추가됩니다
 - 카드마다 신경망 음성(MP3) 듣기(앞면 문장은 남자 목소리, 뒷면 예문은 여성 목소리), 재생 속도 조절(×0.7 / ×1 / ×1.2), 예문 듣기 시 자동 뒤집기
 - 비슷한 표현을 유사도(%) 순으로 보여주는 wheel picker
 - 토큰화 검색, 즐겨찾기, 알아요/진도, 출처 표시, 복사, 글자 크기·테마, 카드 딥링크
@@ -25,8 +25,9 @@ Daily expression multi language learning service made by muse agent, directed by
 
 | 영역 | 기술 |
 |---|---|
-| 프론트엔드 | Vanilla HTML / CSS / JavaScript (프레임워크 없음, `index.html` + `style.css` + `app.js` 분리) |
-| 콘텐츠 데이터 | `daily-expressions.json` 구조 (표현·뜻·설명·예문·로마자/병음·출처·토큰·유사도·음성 경로) |
+| 프론트엔드 | React 19 + Vite 8 (컴포넌트 분리: 카드·토글·wheel picker·검색·퀴즈·목록 등, 소스는 `react/` 폴더) |
+| 빌드 | `react/`에서 `npm run build` → `dist/` 결과물을 저장소 루트에 배포 (상대경로 base `./`) |
+| 콘텐츠 데이터 | 루트 `daily-expressions.json`을 실행 시 fetch (표현·뜻·설명·예문·로마자/병음·출처·토큰·유사도·음성 경로). 카드 추가는 JSON + MP3만 갱신하면 되고 재빌드 불필요 |
 | 음성 | 사전 생성 신경망 TTS MP3 (`audio/{en\|ja\|ch}-{번호}-{main\|ex}.mp3`, 상대경로 참조) |
 | 음성 캐시 | Cache Storage (cache-first), 현재/다음 카드 preload, 실패 시 Web Speech API 폴백 |
 | 상태 저장 | IndexedDB (마지막 위치·설정·즐겨찾기·알아요·본 카드), localStorage 폴백 |
@@ -83,15 +84,22 @@ erDiagram
 
 ```
 muse_daily_expressions/
-├── index.html        # 앱 화면 구조
-├── style.css         # 스타일
-├── app.js            # 앱 로직 + 카드 콘텐츠 데이터(daily-expressions.json 임베드)
-├── assets/           # 매니페스트·아이콘·공유 썸네일
+├── index.html              # Vite 빌드 결과물 (배포본)
+├── assets/                 # 빌드된 JS/CSS + 매니페스트·아이콘·공유 썸네일(숫자 없음)
+├── daily-expressions.json  # 카드 콘텐츠 (매일 이 파일 + audio/만 갱신)
+├── audio/                  # 신경망 MP3 (en/ja/ch × main/ex)
 ├── README.md
-└── audio/            # 신경망 MP3 (en/ja/ch × main/ex)
-    ├── en-01-main.mp3
-    ├── en-01-ex.mp3
-    └── ...
+└── react/                  # React + Vite 소스
+    ├── index.html          # 소스 진입점 (OG 메타·PWA·테마 선적용)
+    ├── package.json        # react 19, vite 8
+    ├── vite.config.js      # base './' (GitHub Pages 하위 경로)
+    ├── public/             # 빌드 시 루트로 복사 (JSON·썸네일·아이콘)
+    └── src/
+        ├── App.jsx         # 상태·복원·재생·메뉴 액션
+        ├── components/     # TopBar·FlashCard·WheelPicker·Dock·Tracker·
+        │                   # SearchPanel·ListPanel·QuizPanel·InstallSheet
+        └── lib/            # cards·search·similarity·storage(IndexedDB)·
+                            # audio(캐시·폴백)·flipSound
 ```
 
 ## 수정이력
@@ -115,3 +123,4 @@ muse_daily_expressions/
 | 2026-12-26 | 앞면 문장 듣기(main) 195개를 남자 목소리로 교체(영어 남자 속도 85, 일본어 도쿄 남자 속도 80), 뒷면 예문(ex) 여성 목소리 유지, 음성 캐시 v2로 올려 옛 캐시 정리 |
 | 2026-12-26 | 중국어(CH) 콘텐츠 확장: 일상 표현 20장(간체자+병음·한글 뜻·설명·예문), EN/JP/CH 토글·?lang=ch 딥링크·검색 범위, 신경망 MP3 40개(앞면 중국 남자·뒷면 중국 여성, 속도 80), 토큰화·코사인 유사도 전체 재계산(215장), 공유 썸네일 109/86/20 |
 | 2026-12-26 | 요한일서 5:13 중국어 카드 추가 (중국어 21장), 신경망 MP3 2개 추가(앞면 중국 남자·뒷면 중국 여성), 토큰화·코사인 유사도 전체 재계산(216장) |
+| 2026-12-26 | GitHub 소스를 Vanilla JS에서 React 19 + Vite 8로 전환 (컴포넌트 분리, 기능·상태 키·음성 캐시 v2 그대로 유지), 카드 데이터는 루트 `daily-expressions.json` 실행 시 fetch로 분리해 매일 추가 시 재빌드 불필요, 공유 썸네일 숫자 제거 |
