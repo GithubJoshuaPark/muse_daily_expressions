@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { LANG_LABEL, cardMain, cardMeaning, htmlLang, shuffle } from "../lib/cards.js";
 
 /* Quiz: 10 questions, 4 choices, current language.
@@ -17,24 +17,31 @@ export default function QuizPanel({ active, lang, decks, seen, isKnown, onBack, 
     });
     return shuffle(
       shuffle(unseen).concat(shuffle(seenList), shuffle(knownList)).slice(0, 10));
-    // pool is fixed for this quiz run (remount to restart)
+    /* pool is fixed for this quiz run (remount to restart), but MUST
+       be recomputed when the language changes: indices from a larger
+       deck (EN 109) are out of range for JP/CH and crashed the whole
+       app on language switch (2026-12-26 bug). App also remounts
+       this panel per language via key. */
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [lang]);
 
   const [q, setQ] = useState(0);
   const [score, setScore] = useState(0);
   const [picked, setPicked] = useState(null);
 
+  useEffect(() => { setQ(0); setScore(0); setPicked(null); }, [lang]);
+
   const options = useMemo(() => {
     if (q >= pool.length) return [];
     const idx = pool[q];
+    if (idx == null || !cards[idx]) return [];
     const others = shuffle(cards.map((_, i) => i).filter((i) => i !== idx)).slice(0, 3);
-    return shuffle([idx, ...others]);
+    return shuffle([idx, ...others]).filter((i) => cards[i]);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [q]);
+  }, [q, lang, pool]);
 
   let body;
-  if (q >= pool.length) {
+  if (q >= pool.length || !cards[pool[q]]) {
     const msg = score === 10 ? "완벽해요! 10문제 전부 맞혔어요."
       : score >= 8 ? "아주 잘했어요. 틀린 카드만 한 번 더 보면 돼요."
       : score >= 5 ? "좋아요. 카드를 한 바퀴 더 보고 다시 도전해 보세요."
