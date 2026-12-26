@@ -126,3 +126,4 @@ muse_daily_expressions/
 | 2026-12-26 | GitHub 소스를 Vanilla JS에서 React 19 + Vite 8로 전환 (컴포넌트 분리, 기능·상태 키·음성 캐시 v2 그대로 유지), 카드 데이터는 루트 `daily-expressions.json` 실행 시 fetch로 분리해 매일 추가 시 재빌드 불필요, 공유 썸네일 숫자 제거 |
 | 2026-12-26 | PWA 강화: manifest(아이콘 192·512·maskable, standalone, lang·설명), service worker(앱 셸·카드 데이터 캐시로 오프라인 공부, 음성 캐시와 분리, 옛 캐시 자동 정리), 홈 화면 추가 안내에 설치 버튼·오프라인 안내 |
 | 2026-12-26 | IndexedDB 보강: 사용자 상태 스냅샷(언어·순서·위치·즐겨찾기·본 카드·알아요·속도·글자 크기·테마·페이지 소리·마지막 방문) + 카드 데이터 백업, 영구 저장 요청, localStorage 폴백 유지 |
+| 2026-12-26 | 그룹 Shuffle: G1 Unseen·G2 Seen·G3 알아요 각 그룹 Fisher-Yates 후 G1+G2+G3 노출, 언어 독립 모듈(groupShuffle.js)로 분리해 언어팩 추가 시 재사용, 순서 IndexedDB 저장 |
