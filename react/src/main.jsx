@@ -2,6 +2,7 @@ import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import App from "./App.jsx";
 import "./style.css";
+import { requestPersistentStorage } from "./lib/storage.js";
 
 createRoot(document.getElementById("root")).render(
   <StrictMode>
@@ -31,6 +32,8 @@ if (import.meta.env.PROD && "serviceWorker" in navigator) {
     }).catch(() => { /* offline support is progressive enhancement */ });
   });
 }
+
+requestPersistentStorage();
 
 /* Capture Chrome's install prompt so the 홈 화면에 추가 sheet can
    offer a one-tap "앱 설치하기" button where supported. */
