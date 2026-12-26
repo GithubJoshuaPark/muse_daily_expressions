@@ -13,6 +13,7 @@ import {
   storageGet, storageRemove, storageSet, syncCardUrl, urlLang,
 } from "./lib/cards.js";
 import { ensureSimilarities } from "./lib/similarity.js";
+import { groupOrder, groupShuffleOrder } from "./lib/groupShuffle.js";
 import {
   FLIP_SOUND_KEY, FONT_SIZE_KEY, FAV_KEY, KNOWN_KEY, LANG_KEY, SEEN_KEYS,
   SPEED_KEY, THEME_KEY, initialSettings, loadIdSetLegacy, loadPersistedSnapshot,
@@ -21,15 +22,12 @@ import {
 import { applySpeed, audioPath, cacheAudio, speakFallback } from "./lib/audio.js";
 import { playPageFlip, unlockFlipAudio } from "./lib/flipSound.js";
 
-/* unseen first, then seen-but-not-known, then 알아요 cards last */
+/* G1 unseen → G2 seen-not-known → G3 알아요 (groupShuffle.js,
+   language-independent: a pack is just { code, cards }) */
 function priorityOrder(decks, seen, knowns, lang) {
-  const unseen = [], seenList = [], knownList = [];
-  decks[lang].forEach((c, i) => {
-    if (knowns[c.id]) knownList.push(i);
-    else if (seen[lang][i]) seenList.push(i);
-    else unseen.push(i);
-  });
-  return unseen.concat(seenList, knownList);
+  return groupOrder(
+    { code: lang, cards: decks[lang] },
+    { seen: seen[lang], known: knowns });
 }
 
 /* validate a saved order: drop stale/duplicate indices, slot cards
@@ -890,10 +888,28 @@ export default function App() {
           }}
           onList={() => { stopPlayback(); setPanel("list"); window.scrollTo(0, 0); }}
           onShuffle={() => {
-            setDeckState((prev) => ({
-              ...prev,
-              [lang]: { ...prev[lang], order: shuffle(prev[lang].order), pos: 0 },
-            }));
+            /* Group shuffle: shuffle inside G1 unseen / G2 seen /
+               G3 알아요, then expose G1+G2+G3. Saved to IndexedDB
+               with the rest of the deck state, per language. */
+            const shuffled = groupShuffleOrder(
+              { code: lang, cards: decks[lang] },
+              { seen: seen[lang], known: knowns });
+            setDeckState((prev) => {
+              const st = prev[lang];
+              if (st.savedOrder) {
+                /* favorites-only view: keep the filtered view in
+                   group-shuffle order, full order as savedOrder */
+                const order = shuffled.filter((i) => favs[decks[lang][i].id]);
+                return { ...prev, [lang]: {
+                  order: order.length ? order : shuffled,
+                  pos: 0,
+                  savedOrder: order.length ? shuffled : null,
+                } };
+              }
+              return { ...prev, [lang]: {
+                ...st, order: shuffled, pos: 0, savedOrder: null,
+              } };
+            });
             showCards();
           }}
           flipSoundOn={settings.flipSoundOn}
