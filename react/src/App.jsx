@@ -942,6 +942,7 @@ export default function App() {
               } };
             });
             showCards();
+            showToast("Shuffle 완료 · 카드 순서를 섞었어요");
           }}
           flipSoundOn={settings.flipSoundOn}
           onToggleSound={() => {
