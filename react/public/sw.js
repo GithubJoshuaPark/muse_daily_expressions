@@ -7,10 +7,14 @@
    Freshness: navigations and daily-expressions.json are
    network-first (daily cards show up immediately when online),
    hashed JS/CSS bundles are cache-first (immutable file names).
-   Bump VERSION when this file's caching logic changes; activation
-   deletes older ej-shell / ej-runtime caches so nobody is stuck
-   on an old version. */
-const VERSION = "v1-20261226";
+   Version id: __SW_VERSION__ below is replaced with the build
+   time (KST) by vite.config.js on every build, so each deploy
+   ships a byte-different sw.js and the browser update check on
+   load always finds the new worker. The page then shows an
+   "Updating..." toast, activates the new worker, and reloads
+   (src/main.jsx). Activation deletes older ej-shell / ej-runtime
+   caches so nobody is stuck on an old version. */
+const VERSION = "__SW_VERSION__";
 const SHELL_CACHE = "ej-shell-" + VERSION;
 const RUNTIME_CACHE = "ej-runtime-" + VERSION;
 const KEEP = [SHELL_CACHE, RUNTIME_CACHE];
@@ -58,6 +62,12 @@ self.addEventListener("activate", (event) => {
 
 self.addEventListener("message", (event) => {
   if (event.data === "SKIP_WAITING") self.skipWaiting();
+  /* The page asks the controlling worker for its version id on
+     load and compares it with the build version baked into the
+     bundle; a mismatch means a newer deploy is waiting. */
+  if (event.data === "GET_VERSION" && event.ports && event.ports[0]) {
+    event.ports[0].postMessage({ type: "SW_VERSION", version: VERSION });
+  }
 });
 
 function networkFirst(request, cacheName, fallbackUrl) {
