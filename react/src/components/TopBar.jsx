@@ -64,7 +64,7 @@ export default function TopBar({
             aria-pressed={favOnly ? "true" : "false"} onClick={close(onToggleFavOnly)}>
             {(favOnly ? "✓ " : "") + "즐겨찾기만 보기 · " + favCount + "장" + (favOnly ? " 켜짐" : "")}
           </button>
-          <button type="button" className="menu-item" onClick={close(onShuffle)}>카드 섞기</button>
+          <button type="button" className="menu-item" onClick={close(onShuffle)}>Shuffle · 카드 섞기</button>
           <button type="button" className="menu-item" onClick={onToggleSound}>
             {flipSoundOn ? "페이지 소리 켜짐" : "페이지 소리 꺼짐"}
           </button>
