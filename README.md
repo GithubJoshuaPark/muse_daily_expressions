@@ -4,9 +4,9 @@ Daily expression multi language learning service made by muse agent, directed by
 
 ## 서비스 소개
 
-**English & Japanese Cards** — 영어와 일본어 일상 표현을 카드 한 장씩 듣고 따라 말하며 익히는 다국어 학습 서비스입니다.
+**English, Japanese & Chinese Cards** — 영어·일본어·중국어 일상 표현을 카드 한 장씩 듣고 따라 말하며 익히는 다국어 학습 서비스입니다.
 
-- 영어 표현 109장, 일본어 문장 86장 (2026-12-26 기준)
+- 영어 표현 109장, 일본어 문장 86장, 중국어 문장 20장 (2026-12-26 기준, 중국어는 간체자+병음)
 - 1차 콘텐츠 목표: 영어 500개, 일본어 500개
 - 매일 아침 오늘의 성경 구절을 현대 일상 구어체로 각색한 영어·일본어 표현이 한 장씩 추가됩니다
 - 카드마다 신경망 음성(MP3) 듣기(앞면 문장은 남자 목소리, 뒷면 예문은 여성 목소리), 재생 속도 조절(×0.7 / ×1 / ×1.2), 예문 듣기 시 자동 뒤집기
@@ -19,18 +19,18 @@ Daily expression multi language learning service made by muse agent, directed by
 - 공개 링크 (muse.ai): https://muse.ai/s/english-japanese-cards-xdxk70x0xokimjf/GdAxVuHftjMFVLxAfUXfY8JnuhJimvc4_SEN1sEc5JQ
 - GitHub Pages: https://githubjoshuapark.github.io/muse_daily_expressions/
 - 저장소: https://github.com/GithubJoshuaPark/muse_daily_expressions
-- 카드 딥링크 예시: https://githubjoshuapark.github.io/muse_daily_expressions/?lang=ja&card=35
+- 카드 딥링크 예시: https://githubjoshuapark.github.io/muse_daily_expressions/?lang=ja&card=35 (중국어: ?lang=ch&card=1)
 
 ## 기술 스택
 
 | 영역 | 기술 |
 |---|---|
 | 프론트엔드 | Vanilla HTML / CSS / JavaScript (프레임워크 없음, `index.html` + `style.css` + `app.js` 분리) |
-| 콘텐츠 데이터 | `daily-expressions.json` 구조 (표현·뜻·설명·예문·로마자·출처·토큰·유사도·음성 경로) |
-| 음성 | 사전 생성 신경망 TTS MP3 (`audio/{en\|ja}-{번호}-{main\|ex}.mp3`, 상대경로 참조) |
+| 콘텐츠 데이터 | `daily-expressions.json` 구조 (표현·뜻·설명·예문·로마자/병음·출처·토큰·유사도·음성 경로) |
+| 음성 | 사전 생성 신경망 TTS MP3 (`audio/{en\|ja\|ch}-{번호}-{main\|ex}.mp3`, 상대경로 참조) |
 | 음성 캐시 | Cache Storage (cache-first), 현재/다음 카드 preload, 실패 시 Web Speech API 폴백 |
 | 상태 저장 | IndexedDB (마지막 위치·설정·즐겨찾기·알아요·본 카드), localStorage 폴백 |
-| 검색 | 표현·예문·설명·한글 뜻·로마자 토큰화 인덱스 |
+| 검색 | 표현·예문·설명·한글 뜻·로마자/병음 토큰화 인덱스 (한자 바이그램 포함) |
 | 유사도 | TF-IDF 코사인 유사도 (전 카드 대상, 상위 5개 저장) |
 | 효과음 | Web Audio API 합성 페이지 넘김 소리 (iOS AudioContext 잠금 해제 포함) |
 | 배포 | muse.ai 공개 링크 + GitHub Pages (main 브랜치 루트) |
@@ -52,19 +52,19 @@ erDiagram
         string source "출처"
     }
     CARD {
-        string lang "en 또는 ja"
+        string lang "en, ja 또는 ch"
         int number "카드 번호"
         string expression "표현·문장"
         string meaning "뜻"
         string korean "한글 뜻"
         string explanation "쉬운 설명"
         string example "예문"
-        string romaji "로마자 (일본어)"
+        string romaji "로마자 (일본어) / 병음 (중국어)"
         string source "출처"
     }
     AUDIO_FILE {
         string path "audio 파일 상대경로"
-        string voice "앞면 main 남자(영어·일본어 도쿄) / 뒷면 ex 여성(영어·일본어 도쿄)"
+        string voice "앞면 main 남자(영어·일본어 도쿄·중국) / 뒷면 ex 여성(영어·일본어 도쿄·중국)"
     }
     TOKEN {
         string token "정규화된 토큰"
@@ -88,7 +88,7 @@ muse_daily_expressions/
 ├── app.js            # 앱 로직 + 카드 콘텐츠 데이터(daily-expressions.json 임베드)
 ├── assets/           # 매니페스트·아이콘·공유 썸네일
 ├── README.md
-└── audio/            # 신경망 MP3 (en/ja × main/ex)
+└── audio/            # 신경망 MP3 (en/ja/ch × main/ex)
     ├── en-01-main.mp3
     ├── en-01-ex.mp3
     └── ...
@@ -113,3 +113,4 @@ muse_daily_expressions/
 | 2026-12-26 | 요한일서 5:13 구어체 카드 추가 (영어 59·일본어 36), html/css/js 분리, 복사 버튼·점박이 뒷면·EN/JP 토글·진도 tracker·예문 스크롤 개선 |
 | 2026-12-26 | DailyEnglishExpress 가져오기 첫 배치 100장 등록 (영어 +50 → 109, 일본어 +50 → 86), 신경망 MP3 200개 추가, 토큰화·코사인 유사도 전체 재계산 |
 | 2026-12-26 | 앞면 문장 듣기(main) 195개를 남자 목소리로 교체(영어 남자 속도 85, 일본어 도쿄 남자 속도 80), 뒷면 예문(ex) 여성 목소리 유지, 음성 캐시 v2로 올려 옛 캐시 정리 |
+| 2026-12-26 | 중국어(CH) 콘텐츠 확장: 일상 표현 20장(간체자+병음·한글 뜻·설명·예문), EN/JP/CH 토글·?lang=ch 딥링크·검색 범위, 신경망 MP3 40개(앞면 중국 남자·뒷면 중국 여성, 속도 80), 토큰화·코사인 유사도 전체 재계산(215장), 공유 썸네일 109/86/20 |
