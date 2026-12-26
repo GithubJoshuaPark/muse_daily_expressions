@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 
 /* 홈 화면에 추가하기: short step sheet (iPhone Safari / Android
    Chrome); the manifest + PWA meta in <head> let Chrome offer its
@@ -6,6 +6,22 @@ import { useEffect, useRef } from "react";
    come first, tagged "이 기기". */
 export default function InstallSheet({ open, onClose }) {
   const closeRef = useRef(null);
+  const [canInstall, setCanInstall] = useState(
+    () => typeof window !== "undefined" && !!window.__deferredInstallPrompt);
+
+  useEffect(() => {
+    if (!open) return;
+    setCanInstall(!!window.__deferredInstallPrompt);
+  }, [open]);
+
+  const installNow = async () => {
+    const prompt = window.__deferredInstallPrompt;
+    if (!prompt) return;
+    prompt.prompt();
+    try { await prompt.userChoice; } catch (e) { /* dismissed */ }
+    window.__deferredInstallPrompt = null;
+    setCanInstall(false);
+  };
 
   useEffect(() => {
     if (open && closeRef.current) closeRef.current.focus();
@@ -56,7 +72,12 @@ export default function InstallSheet({ open, onClose }) {
           <button type="button" className="sheet-close" ref={closeRef}
             aria-label="닫기" onClick={onClose}>✕</button>
         </div>
-        <p className="sheet-intro">홈 화면 아이콘으로 열면 앱처럼 바로 카드를 공부할 수 있어요.</p>
+        <p className="sheet-intro">홈 화면 아이콘으로 열면 앱처럼 바로 카드를 공부할 수 있어요. 한 번 열어 두면 인터넷이 없어도 카드와 들었던 음성을 볼 수 있어요.</p>
+        {canInstall && (
+          <button type="button" className="install-now" onClick={installNow}>
+            앱 설치하기
+          </button>
+        )}
         <div>
           {device === "android" ? [androidBlock, iosBlock] : [iosBlock, androidBlock]}
         </div>
