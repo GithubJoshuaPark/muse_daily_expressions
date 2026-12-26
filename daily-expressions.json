@@ -5,8 +5,8 @@
     "counts": {
       "en": 109,
       "ja": 86,
-      "ch": 22,
-      "total": 217
+      "ch": 23,
+      "total": 218
     },
     "cardFields": {
       "en": "id, lang, e(표현), m(쉬운 뜻), k(한글 뜻), w(설명), x(예문), source(출처), audio{main,ex}, tokens, similar",
@@ -46,35 +46,35 @@
           "id": "en-02",
           "lang": "en",
           "index": 1,
-          "score": 0.307,
+          "score": 0.3079,
           "percent": 31
         },
         {
           "id": "en-20",
           "lang": "en",
           "index": 19,
-          "score": 0.286,
+          "score": 0.2861,
           "percent": 29
         },
         {
           "id": "en-19",
           "lang": "en",
           "index": 18,
-          "score": 0.2046,
+          "score": 0.2047,
           "percent": 20
         },
         {
           "id": "en-105",
           "lang": "en",
           "index": 104,
-          "score": 0.184,
+          "score": 0.1841,
           "percent": 18
         },
         {
           "id": "en-03",
           "lang": "en",
           "index": 2,
-          "score": 0.0919,
+          "score": 0.092,
           "percent": 9
         }
       ]
@@ -98,35 +98,35 @@
           "id": "en-01",
           "lang": "en",
           "index": 0,
-          "score": 0.307,
+          "score": 0.3079,
           "percent": 31
         },
         {
           "id": "en-19",
           "lang": "en",
           "index": 18,
-          "score": 0.194,
+          "score": 0.1946,
           "percent": 19
         },
         {
           "id": "en-20",
           "lang": "en",
           "index": 19,
-          "score": 0.1879,
+          "score": 0.1885,
           "percent": 19
         },
         {
           "id": "en-105",
           "lang": "en",
           "index": 104,
-          "score": 0.1726,
+          "score": 0.1731,
           "percent": 17
         },
         {
           "id": "en-43",
           "lang": "en",
           "index": 42,
-          "score": 0.1129,
+          "score": 0.1133,
           "percent": 11
         }
       ]
@@ -150,35 +150,35 @@
           "id": "en-98",
           "lang": "en",
           "index": 97,
-          "score": 0.1047,
+          "score": 0.1048,
           "percent": 10
         },
         {
           "id": "en-01",
           "lang": "en",
           "index": 0,
-          "score": 0.0919,
+          "score": 0.092,
           "percent": 9
         },
         {
           "id": "en-72",
           "lang": "en",
           "index": 71,
-          "score": 0.0874,
+          "score": 0.0875,
           "percent": 9
         },
         {
           "id": "en-33",
           "lang": "en",
           "index": 32,
-          "score": 0.0812,
+          "score": 0.0813,
           "percent": 8
         },
         {
           "id": "en-15",
           "lang": "en",
           "index": 14,
-          "score": 0.079,
+          "score": 0.0791,
           "percent": 8
         }
       ]
@@ -202,35 +202,35 @@
           "id": "en-40",
           "lang": "en",
           "index": 39,
-          "score": 0.0987,
+          "score": 0.099,
           "percent": 10
         },
         {
           "id": "en-69",
           "lang": "en",
           "index": 68,
-          "score": 0.0743,
+          "score": 0.0746,
           "percent": 7
         },
         {
           "id": "en-103",
           "lang": "en",
           "index": 102,
-          "score": 0.0721,
+          "score": 0.0724,
           "percent": 7
         },
         {
           "id": "en-66",
           "lang": "en",
           "index": 65,
-          "score": 0.0661,
+          "score": 0.0662,
           "percent": 7
         },
         {
           "id": "en-31",
           "lang": "en",
           "index": 30,
-          "score": 0.0567,
+          "score": 0.057,
           "percent": 6
         }
       ]
@@ -254,35 +254,35 @@
           "id": "en-39",
           "lang": "en",
           "index": 38,
-          "score": 0.1468,
+          "score": 0.1473,
           "percent": 15
         },
         {
           "id": "en-41",
           "lang": "en",
           "index": 40,
-          "score": 0.1442,
+          "score": 0.1443,
           "percent": 14
         },
         {
           "id": "en-106",
           "lang": "en",
           "index": 105,
-          "score": 0.1284,
+          "score": 0.1286,
           "percent": 13
         },
         {
           "id": "en-48",
           "lang": "en",
           "index": 47,
-          "score": 0.1159,
+          "score": 0.1161,
           "percent": 12
         },
         {
           "id": "en-104",
           "lang": "en",
           "index": 103,
-          "score": 0.1108,
+          "score": 0.1109,
           "percent": 11
         }
       ]
@@ -306,35 +306,35 @@
           "id": "en-15",
           "lang": "en",
           "index": 14,
-          "score": 0.1249,
+          "score": 0.125,
           "percent": 12
         },
         {
           "id": "en-91",
           "lang": "en",
           "index": 90,
-          "score": 0.1189,
+          "score": 0.119,
           "percent": 12
-        },
-        {
-          "id": "en-105",
-          "lang": "en",
-          "index": 104,
-          "score": 0.0943,
-          "percent": 9
         },
         {
           "id": "en-13",
           "lang": "en",
           "index": 12,
-          "score": 0.0943,
+          "score": 0.0944,
+          "percent": 9
+        },
+        {
+          "id": "en-105",
+          "lang": "en",
+          "index": 104,
+          "score": 0.0944,
           "percent": 9
         },
         {
           "id": "en-12",
           "lang": "en",
           "index": 11,
-          "score": 0.0831,
+          "score": 0.0832,
           "percent": 8
         }
       ]
@@ -372,7 +372,7 @@
           "id": "en-103",
           "lang": "en",
           "index": 102,
-          "score": 0.0946,
+          "score": 0.0947,
           "percent": 9
         },
         {
@@ -424,7 +424,7 @@
           "id": "en-28",
           "lang": "en",
           "index": 27,
-          "score": 0.0793,
+          "score": 0.0794,
           "percent": 8
         },
         {
@@ -438,7 +438,7 @@
           "id": "en-83",
           "lang": "en",
           "index": 82,
-          "score": 0.0718,
+          "score": 0.0719,
           "percent": 7
         }
       ]
@@ -462,35 +462,35 @@
           "id": "en-24",
           "lang": "en",
           "index": 23,
-          "score": 0.1321,
+          "score": 0.1322,
           "percent": 13
         },
         {
           "id": "en-22",
           "lang": "en",
           "index": 21,
-          "score": 0.1285,
+          "score": 0.1286,
           "percent": 13
         },
         {
           "id": "en-61",
           "lang": "en",
           "index": 60,
-          "score": 0.0974,
+          "score": 0.0975,
           "percent": 10
         },
         {
           "id": "en-76",
           "lang": "en",
           "index": 75,
-          "score": 0.0948,
+          "score": 0.0949,
           "percent": 9
         },
         {
           "id": "en-49",
           "lang": "en",
           "index": 48,
-          "score": 0.0912,
+          "score": 0.0913,
           "percent": 9
         }
       ]
@@ -521,21 +521,21 @@
           "id": "en-47",
           "lang": "en",
           "index": 46,
-          "score": 0.1254,
+          "score": 0.1255,
           "percent": 13
         },
         {
           "id": "en-96",
           "lang": "en",
           "index": 95,
-          "score": 0.1081,
+          "score": 0.1082,
           "percent": 11
         },
         {
           "id": "en-59",
           "lang": "en",
           "index": 58,
-          "score": 0.1031,
+          "score": 0.1035,
           "percent": 10
         },
         {
@@ -573,14 +573,14 @@
           "id": "en-70",
           "lang": "en",
           "index": 69,
-          "score": 0.0694,
+          "score": 0.0695,
           "percent": 7
         },
         {
           "id": "en-101",
           "lang": "en",
           "index": 100,
-          "score": 0.0675,
+          "score": 0.0676,
           "percent": 7
         },
         {
@@ -625,28 +625,28 @@
           "id": "en-13",
           "lang": "en",
           "index": 12,
-          "score": 0.1214,
+          "score": 0.1215,
           "percent": 12
         },
         {
           "id": "en-35",
           "lang": "en",
           "index": 34,
-          "score": 0.1198,
+          "score": 0.1199,
           "percent": 12
         },
         {
           "id": "en-47",
           "lang": "en",
           "index": 46,
-          "score": 0.1189,
+          "score": 0.119,
           "percent": 12
         },
         {
           "id": "en-39",
           "lang": "en",
           "index": 38,
-          "score": 0.1178,
+          "score": 0.1182,
           "percent": 12
         }
       ]
@@ -670,35 +670,35 @@
           "id": "en-30",
           "lang": "en",
           "index": 29,
-          "score": 0.264,
+          "score": 0.2641,
           "percent": 26
         },
         {
           "id": "en-42",
           "lang": "en",
           "index": 41,
-          "score": 0.1689,
+          "score": 0.1694,
           "percent": 17
         },
         {
           "id": "en-26",
           "lang": "en",
           "index": 25,
-          "score": 0.1372,
+          "score": 0.1373,
           "percent": 14
         },
         {
           "id": "en-12",
           "lang": "en",
           "index": 11,
-          "score": 0.1214,
+          "score": 0.1215,
           "percent": 12
         },
         {
           "id": "en-63",
           "lang": "en",
           "index": 62,
-          "score": 0.1073,
+          "score": 0.1074,
           "percent": 11
         }
       ]
@@ -743,14 +743,14 @@
           "id": "en-65",
           "lang": "en",
           "index": 64,
-          "score": 0.0557,
+          "score": 0.0558,
           "percent": 6
         },
         {
           "id": "en-53",
           "lang": "en",
           "index": 52,
-          "score": 0.0547,
+          "score": 0.0548,
           "percent": 5
         }
       ]
@@ -774,14 +774,14 @@
           "id": "en-06",
           "lang": "en",
           "index": 5,
-          "score": 0.1249,
+          "score": 0.125,
           "percent": 12
         },
         {
           "id": "en-64",
           "lang": "en",
           "index": 63,
-          "score": 0.1129,
+          "score": 0.113,
           "percent": 11
         },
         {
@@ -795,14 +795,14 @@
           "id": "en-03",
           "lang": "en",
           "index": 2,
-          "score": 0.079,
+          "score": 0.0791,
           "percent": 8
         },
         {
           "id": "en-68",
           "lang": "en",
           "index": 67,
-          "score": 0.0749,
+          "score": 0.075,
           "percent": 7
         }
       ]
@@ -826,7 +826,7 @@
           "id": "en-65",
           "lang": "en",
           "index": 64,
-          "score": 0.1236,
+          "score": 0.1237,
           "percent": 12
         },
         {
@@ -840,21 +840,21 @@
           "id": "en-93",
           "lang": "en",
           "index": 92,
-          "score": 0.0952,
+          "score": 0.0954,
           "percent": 10
         },
         {
           "id": "en-98",
           "lang": "en",
           "index": 97,
-          "score": 0.0904,
+          "score": 0.0905,
           "percent": 9
         },
         {
           "id": "en-30",
           "lang": "en",
           "index": 29,
-          "score": 0.0903,
+          "score": 0.0904,
           "percent": 9
         }
       ]
@@ -878,21 +878,21 @@
           "id": "en-98",
           "lang": "en",
           "index": 97,
-          "score": 0.1311,
+          "score": 0.1312,
           "percent": 13
         },
         {
           "id": "en-66",
           "lang": "en",
           "index": 65,
-          "score": 0.1152,
+          "score": 0.1153,
           "percent": 12
         },
         {
           "id": "en-62",
           "lang": "en",
           "index": 61,
-          "score": 0.1074,
+          "score": 0.1076,
           "percent": 11
         },
         {
@@ -906,7 +906,7 @@
           "id": "en-16",
           "lang": "en",
           "index": 15,
-          "score": 0.0757,
+          "score": 0.0758,
           "percent": 8
         }
       ]
@@ -930,35 +930,35 @@
           "id": "en-70",
           "lang": "en",
           "index": 69,
-          "score": 0.1069,
+          "score": 0.1071,
           "percent": 11
         },
         {
           "id": "en-61",
           "lang": "en",
           "index": 60,
-          "score": 0.1032,
+          "score": 0.1033,
           "percent": 10
         },
         {
           "id": "en-52",
           "lang": "en",
           "index": 51,
-          "score": 0.0974,
+          "score": 0.0975,
           "percent": 10
         },
         {
           "id": "en-38",
           "lang": "en",
           "index": 37,
-          "score": 0.0958,
+          "score": 0.0961,
           "percent": 10
         },
         {
           "id": "en-97",
           "lang": "en",
           "index": 96,
-          "score": 0.0932,
+          "score": 0.0933,
           "percent": 9
         }
       ]
@@ -982,35 +982,35 @@
           "id": "en-105",
           "lang": "en",
           "index": 104,
-          "score": 0.2219,
+          "score": 0.222,
           "percent": 22
         },
         {
           "id": "en-01",
           "lang": "en",
           "index": 0,
-          "score": 0.2046,
+          "score": 0.2047,
           "percent": 20
         },
         {
           "id": "en-02",
           "lang": "en",
           "index": 1,
-          "score": 0.194,
+          "score": 0.1946,
           "percent": 19
         },
         {
           "id": "en-20",
           "lang": "en",
           "index": 19,
-          "score": 0.1757,
+          "score": 0.1758,
           "percent": 18
         },
         {
           "id": "en-24",
           "lang": "en",
           "index": 23,
-          "score": 0.1318,
+          "score": 0.1319,
           "percent": 13
         }
       ]
@@ -1034,35 +1034,35 @@
           "id": "en-01",
           "lang": "en",
           "index": 0,
-          "score": 0.286,
+          "score": 0.2861,
           "percent": 29
         },
         {
           "id": "en-02",
           "lang": "en",
           "index": 1,
-          "score": 0.1879,
+          "score": 0.1885,
           "percent": 19
         },
         {
           "id": "en-19",
           "lang": "en",
           "index": 18,
-          "score": 0.1757,
+          "score": 0.1758,
           "percent": 18
         },
         {
           "id": "en-105",
           "lang": "en",
           "index": 104,
-          "score": 0.1608,
+          "score": 0.1609,
           "percent": 16
         },
         {
           "id": "en-62",
           "lang": "en",
           "index": 61,
-          "score": 0.0925,
+          "score": 0.0927,
           "percent": 9
         }
       ]
@@ -1086,35 +1086,35 @@
           "id": "en-22",
           "lang": "en",
           "index": 21,
-          "score": 0.1372,
+          "score": 0.1373,
           "percent": 14
         },
         {
           "id": "en-29",
           "lang": "en",
           "index": 28,
-          "score": 0.1184,
+          "score": 0.1186,
           "percent": 12
         },
         {
           "id": "en-23",
           "lang": "en",
           "index": 22,
-          "score": 0.1086,
+          "score": 0.1087,
           "percent": 11
         },
         {
           "id": "en-60",
           "lang": "en",
           "index": 59,
-          "score": 0.0917,
+          "score": 0.0918,
           "percent": 9
         },
         {
           "id": "en-58",
           "lang": "en",
           "index": 57,
-          "score": 0.0901,
+          "score": 0.0904,
           "percent": 9
         }
       ]
@@ -1138,35 +1138,35 @@
           "id": "en-60",
           "lang": "en",
           "index": 59,
-          "score": 0.2915,
+          "score": 0.2916,
           "percent": 29
         },
         {
           "id": "en-24",
           "lang": "en",
           "index": 23,
-          "score": 0.1426,
+          "score": 0.1427,
           "percent": 14
         },
         {
           "id": "en-21",
           "lang": "en",
           "index": 20,
-          "score": 0.1372,
+          "score": 0.1373,
           "percent": 14
         },
         {
           "id": "en-45",
           "lang": "en",
           "index": 44,
-          "score": 0.1317,
+          "score": 0.1318,
           "percent": 13
         },
         {
           "id": "en-09",
           "lang": "en",
           "index": 8,
-          "score": 0.1285,
+          "score": 0.1286,
           "percent": 13
         }
       ]
@@ -1190,14 +1190,14 @@
           "id": "en-25",
           "lang": "en",
           "index": 24,
-          "score": 0.1134,
+          "score": 0.1135,
           "percent": 11
         },
         {
           "id": "en-21",
           "lang": "en",
           "index": 20,
-          "score": 0.1086,
+          "score": 0.1087,
           "percent": 11
         },
         {
@@ -1242,7 +1242,7 @@
           "id": "en-22",
           "lang": "en",
           "index": 21,
-          "score": 0.1426,
+          "score": 0.1427,
           "percent": 14
         },
         {
@@ -1256,14 +1256,14 @@
           "id": "en-09",
           "lang": "en",
           "index": 8,
-          "score": 0.1321,
+          "score": 0.1322,
           "percent": 13
         },
         {
           "id": "en-19",
           "lang": "en",
           "index": 18,
-          "score": 0.1318,
+          "score": 0.1319,
           "percent": 13
         },
         {
@@ -1294,14 +1294,14 @@
           "id": "en-77",
           "lang": "en",
           "index": 76,
-          "score": 0.1401,
+          "score": 0.1402,
           "percent": 14
         },
         {
           "id": "en-23",
           "lang": "en",
           "index": 22,
-          "score": 0.1134,
+          "score": 0.1135,
           "percent": 11
         },
         {
@@ -1315,14 +1315,14 @@
           "id": "en-29",
           "lang": "en",
           "index": 28,
-          "score": 0.0714,
+          "score": 0.0715,
           "percent": 7
         },
         {
           "id": "en-47",
           "lang": "en",
           "index": 46,
-          "score": 0.0682,
+          "score": 0.0683,
           "percent": 7
         }
       ]
@@ -1346,28 +1346,28 @@
           "id": "en-13",
           "lang": "en",
           "index": 12,
-          "score": 0.1372,
+          "score": 0.1373,
           "percent": 14
         },
         {
           "id": "en-27",
           "lang": "en",
           "index": 26,
-          "score": 0.1063,
+          "score": 0.1064,
           "percent": 11
         },
         {
           "id": "en-47",
           "lang": "en",
           "index": 46,
-          "score": 0.0995,
+          "score": 0.0996,
           "percent": 10
         },
         {
           "id": "en-31",
           "lang": "en",
           "index": 30,
-          "score": 0.0951,
+          "score": 0.0955,
           "percent": 10
         },
         {
@@ -1398,35 +1398,35 @@
           "id": "en-98",
           "lang": "en",
           "index": 97,
-          "score": 0.1292,
+          "score": 0.1293,
           "percent": 13
         },
         {
           "id": "en-96",
           "lang": "en",
           "index": 95,
-          "score": 0.1097,
+          "score": 0.1098,
           "percent": 11
         },
         {
           "id": "en-59",
           "lang": "en",
           "index": 58,
-          "score": 0.1069,
+          "score": 0.1073,
           "percent": 11
         },
         {
           "id": "en-26",
           "lang": "en",
           "index": 25,
-          "score": 0.1063,
+          "score": 0.1064,
           "percent": 11
         },
         {
           "id": "en-28",
           "lang": "en",
           "index": 27,
-          "score": 0.1061,
+          "score": 0.1062,
           "percent": 11
         }
       ]
@@ -1450,35 +1450,35 @@
           "id": "en-31",
           "lang": "en",
           "index": 30,
-          "score": 0.1063,
+          "score": 0.1067,
           "percent": 11
         },
         {
           "id": "en-27",
           "lang": "en",
           "index": 26,
-          "score": 0.1061,
+          "score": 0.1062,
           "percent": 11
         },
         {
           "id": "en-44",
           "lang": "en",
           "index": 43,
-          "score": 0.099,
+          "score": 0.0991,
           "percent": 10
         },
         {
           "id": "en-90",
           "lang": "en",
           "index": 89,
-          "score": 0.0968,
+          "score": 0.0969,
           "percent": 10
         },
         {
           "id": "en-58",
           "lang": "en",
           "index": 57,
-          "score": 0.0871,
+          "score": 0.0872,
           "percent": 9
         }
       ]
@@ -1502,35 +1502,35 @@
           "id": "en-31",
           "lang": "en",
           "index": 30,
-          "score": 0.2842,
-          "percent": 28
+          "score": 0.2851,
+          "percent": 29
         },
         {
           "id": "en-21",
           "lang": "en",
           "index": 20,
-          "score": 0.1184,
+          "score": 0.1186,
           "percent": 12
         },
         {
           "id": "en-22",
           "lang": "en",
           "index": 21,
-          "score": 0.1061,
+          "score": 0.1062,
           "percent": 11
         },
         {
           "id": "en-05",
           "lang": "en",
           "index": 4,
-          "score": 0.1013,
+          "score": 0.1014,
           "percent": 10
         },
         {
           "id": "en-70",
           "lang": "en",
           "index": 69,
-          "score": 0.1009,
+          "score": 0.101,
           "percent": 10
         }
       ]
@@ -1554,28 +1554,28 @@
           "id": "en-13",
           "lang": "en",
           "index": 12,
-          "score": 0.264,
+          "score": 0.2641,
           "percent": 26
         },
         {
           "id": "en-31",
           "lang": "en",
           "index": 30,
-          "score": 0.134,
+          "score": 0.1345,
           "percent": 13
         },
         {
           "id": "en-68",
           "lang": "en",
           "index": 67,
-          "score": 0.1286,
+          "score": 0.1287,
           "percent": 13
         },
         {
           "id": "en-22",
           "lang": "en",
           "index": 21,
-          "score": 0.126,
+          "score": 0.1261,
           "percent": 13
         },
         {
@@ -1606,35 +1606,35 @@
           "id": "en-29",
           "lang": "en",
           "index": 28,
-          "score": 0.2842,
-          "percent": 28
+          "score": 0.2851,
+          "percent": 29
         },
         {
           "id": "en-30",
           "lang": "en",
           "index": 29,
-          "score": 0.134,
+          "score": 0.1345,
           "percent": 13
         },
         {
           "id": "en-100",
           "lang": "en",
           "index": 99,
-          "score": 0.1288,
+          "score": 0.1292,
           "percent": 13
         },
         {
           "id": "en-28",
           "lang": "en",
           "index": 27,
-          "score": 0.1063,
+          "score": 0.1067,
           "percent": 11
         },
         {
           "id": "en-13",
           "lang": "en",
           "index": 12,
-          "score": 0.106,
+          "score": 0.1064,
           "percent": 11
         }
       ]
@@ -1672,21 +1672,21 @@
           "id": "en-33",
           "lang": "en",
           "index": 32,
-          "score": 0.0776,
-          "percent": 8
-        },
-        {
-          "id": "en-51",
-          "lang": "en",
-          "index": 50,
-          "score": 0.0762,
+          "score": 0.0777,
           "percent": 8
         },
         {
           "id": "en-96",
           "lang": "en",
           "index": 95,
-          "score": 0.0762,
+          "score": 0.0763,
+          "percent": 8
+        },
+        {
+          "id": "en-51",
+          "lang": "en",
+          "index": 50,
+          "score": 0.0763,
           "percent": 8
         }
       ]
@@ -1710,28 +1710,28 @@
           "id": "en-03",
           "lang": "en",
           "index": 2,
-          "score": 0.0812,
+          "score": 0.0813,
           "percent": 8
         },
         {
           "id": "en-21",
           "lang": "en",
           "index": 20,
-          "score": 0.0789,
+          "score": 0.079,
           "percent": 8
         },
         {
           "id": "en-29",
           "lang": "en",
           "index": 28,
-          "score": 0.0778,
+          "score": 0.0779,
           "percent": 8
         },
         {
           "id": "en-32",
           "lang": "en",
           "index": 31,
-          "score": 0.0776,
+          "score": 0.0777,
           "percent": 8
         },
         {
@@ -1769,7 +1769,7 @@
           "id": "en-96",
           "lang": "en",
           "index": 95,
-          "score": 0.1229,
+          "score": 0.123,
           "percent": 12
         },
         {
@@ -1783,14 +1783,14 @@
           "id": "en-98",
           "lang": "en",
           "index": 97,
-          "score": 0.1042,
+          "score": 0.1043,
           "percent": 10
         },
         {
           "id": "en-27",
           "lang": "en",
           "index": 26,
-          "score": 0.0947,
+          "score": 0.0948,
           "percent": 9
         }
       ]
@@ -1814,14 +1814,14 @@
           "id": "en-39",
           "lang": "en",
           "index": 38,
-          "score": 0.1278,
+          "score": 0.1282,
           "percent": 13
         },
         {
           "id": "en-12",
           "lang": "en",
           "index": 11,
-          "score": 0.1198,
+          "score": 0.1199,
           "percent": 12
         },
         {
@@ -1835,7 +1835,7 @@
           "id": "en-53",
           "lang": "en",
           "index": 52,
-          "score": 0.0795,
+          "score": 0.0796,
           "percent": 8
         },
         {
@@ -1866,7 +1866,7 @@
           "id": "en-109",
           "lang": "en",
           "index": 108,
-          "score": 0.0884,
+          "score": 0.0885,
           "percent": 9
         },
         {
@@ -1880,7 +1880,7 @@
           "id": "en-39",
           "lang": "en",
           "index": 38,
-          "score": 0.0798,
+          "score": 0.08,
           "percent": 8
         },
         {
@@ -1894,7 +1894,7 @@
           "id": "en-42",
           "lang": "en",
           "index": 41,
-          "score": 0.0686,
+          "score": 0.0688,
           "percent": 7
         }
       ]
@@ -1932,14 +1932,14 @@
           "id": "en-30",
           "lang": "en",
           "index": 29,
-          "score": 0.069,
+          "score": 0.0691,
           "percent": 7
         },
         {
           "id": "en-39",
           "lang": "en",
           "index": 38,
-          "score": 0.0671,
+          "score": 0.0672,
           "percent": 7
         },
         {
@@ -1970,35 +1970,35 @@
           "id": "en-42",
           "lang": "en",
           "index": 41,
-          "score": 0.2802,
+          "score": 0.2774,
           "percent": 28
         },
         {
           "id": "en-93",
           "lang": "en",
           "index": 92,
-          "score": 0.1606,
+          "score": 0.1575,
           "percent": 16
         },
         {
           "id": "en-13",
           "lang": "en",
           "index": 12,
-          "score": 0.099,
+          "score": 0.0992,
           "percent": 10
         },
         {
           "id": "en-18",
           "lang": "en",
           "index": 17,
-          "score": 0.0958,
+          "score": 0.0961,
           "percent": 10
         },
         {
           "id": "en-48",
           "lang": "en",
           "index": 47,
-          "score": 0.0832,
+          "score": 0.0834,
           "percent": 8
         }
       ]
@@ -2022,35 +2022,35 @@
           "id": "en-05",
           "lang": "en",
           "index": 4,
-          "score": 0.1468,
+          "score": 0.1473,
           "percent": 15
         },
         {
           "id": "en-73",
           "lang": "en",
           "index": 72,
-          "score": 0.1303,
+          "score": 0.1307,
           "percent": 13
         },
         {
           "id": "en-35",
           "lang": "en",
           "index": 34,
-          "score": 0.1278,
+          "score": 0.1282,
           "percent": 13
         },
         {
           "id": "en-12",
           "lang": "en",
           "index": 11,
-          "score": 0.1178,
+          "score": 0.1182,
           "percent": 12
         },
         {
           "id": "en-55",
           "lang": "en",
           "index": 54,
-          "score": 0.1116,
+          "score": 0.112,
           "percent": 11
         }
       ]
@@ -2081,28 +2081,28 @@
           "id": "en-04",
           "lang": "en",
           "index": 3,
-          "score": 0.0987,
+          "score": 0.099,
           "percent": 10
         },
         {
           "id": "en-53",
           "lang": "en",
           "index": 52,
-          "score": 0.077,
+          "score": 0.0771,
           "percent": 8
         },
         {
           "id": "en-58",
           "lang": "en",
           "index": 57,
-          "score": 0.0743,
+          "score": 0.0745,
           "percent": 7
         },
         {
           "id": "en-73",
           "lang": "en",
           "index": 72,
-          "score": 0.0728,
+          "score": 0.0729,
           "percent": 7
         }
       ]
@@ -2126,28 +2126,28 @@
           "id": "en-05",
           "lang": "en",
           "index": 4,
-          "score": 0.1442,
+          "score": 0.1443,
           "percent": 14
         },
         {
           "id": "en-96",
           "lang": "en",
           "index": 95,
-          "score": 0.1204,
+          "score": 0.1205,
           "percent": 12
         },
         {
           "id": "en-59",
           "lang": "en",
           "index": 58,
-          "score": 0.1116,
+          "score": 0.112,
           "percent": 11
         },
         {
           "id": "en-56",
           "lang": "en",
           "index": 55,
-          "score": 0.1088,
+          "score": 0.1089,
           "percent": 11
         },
         {
@@ -2178,35 +2178,35 @@
           "id": "en-38",
           "lang": "en",
           "index": 37,
-          "score": 0.2802,
+          "score": 0.2774,
           "percent": 28
         },
         {
           "id": "en-93",
           "lang": "en",
           "index": 92,
-          "score": 0.2009,
+          "score": 0.1979,
           "percent": 20
         },
         {
           "id": "en-13",
           "lang": "en",
           "index": 12,
-          "score": 0.1689,
+          "score": 0.1694,
           "percent": 17
         },
         {
           "id": "en-54",
           "lang": "en",
           "index": 53,
-          "score": 0.1245,
+          "score": 0.1248,
           "percent": 12
         },
         {
           "id": "en-59",
           "lang": "en",
           "index": 58,
-          "score": 0.116,
+          "score": 0.1167,
           "percent": 12
         }
       ]
@@ -2230,35 +2230,35 @@
           "id": "en-106",
           "lang": "en",
           "index": 105,
-          "score": 0.1273,
+          "score": 0.1274,
           "percent": 13
         },
         {
           "id": "en-22",
           "lang": "en",
           "index": 21,
-          "score": 0.1269,
+          "score": 0.1271,
           "percent": 13
         },
         {
           "id": "en-19",
           "lang": "en",
           "index": 18,
-          "score": 0.1206,
+          "score": 0.1207,
           "percent": 12
         },
         {
           "id": "en-02",
           "lang": "en",
           "index": 1,
-          "score": 0.1129,
+          "score": 0.1133,
           "percent": 11
         },
         {
           "id": "en-45",
           "lang": "en",
           "index": 44,
-          "score": 0.0991,
+          "score": 0.0992,
           "percent": 10
         }
       ]
@@ -2282,21 +2282,21 @@
           "id": "en-106",
           "lang": "en",
           "index": 105,
-          "score": 0.1323,
+          "score": 0.1324,
           "percent": 13
         },
         {
           "id": "en-55",
           "lang": "en",
           "index": 54,
-          "score": 0.1205,
+          "score": 0.1206,
           "percent": 12
         },
         {
           "id": "en-58",
           "lang": "en",
           "index": 57,
-          "score": 0.105,
+          "score": 0.1052,
           "percent": 11
         },
         {
@@ -2310,7 +2310,7 @@
           "id": "en-28",
           "lang": "en",
           "index": 27,
-          "score": 0.099,
+          "score": 0.0991,
           "percent": 10
         }
       ]
@@ -2334,35 +2334,35 @@
           "id": "en-22",
           "lang": "en",
           "index": 21,
-          "score": 0.1317,
+          "score": 0.1318,
           "percent": 13
         },
         {
           "id": "en-62",
           "lang": "en",
           "index": 61,
-          "score": 0.1194,
+          "score": 0.1197,
           "percent": 12
         },
         {
           "id": "en-65",
           "lang": "en",
           "index": 64,
-          "score": 0.1175,
+          "score": 0.1176,
           "percent": 12
         },
         {
           "id": "en-105",
           "lang": "en",
           "index": 104,
-          "score": 0.1127,
+          "score": 0.1128,
           "percent": 11
         },
         {
           "id": "en-48",
           "lang": "en",
           "index": 47,
-          "score": 0.1005,
+          "score": 0.1007,
           "percent": 10
         }
       ]
@@ -2386,35 +2386,35 @@
           "id": "en-67",
           "lang": "en",
           "index": 66,
-          "score": 0.0945,
+          "score": 0.0949,
           "percent": 9
         },
         {
           "id": "en-96",
           "lang": "en",
           "index": 95,
-          "score": 0.091,
+          "score": 0.0911,
           "percent": 9
         },
         {
           "id": "en-84",
           "lang": "en",
           "index": 83,
-          "score": 0.0898,
+          "score": 0.0899,
           "percent": 9
         },
         {
           "id": "en-52",
           "lang": "en",
           "index": 51,
-          "score": 0.0876,
+          "score": 0.0877,
           "percent": 9
         },
         {
           "id": "en-94",
           "lang": "en",
           "index": 93,
-          "score": 0.0825,
+          "score": 0.0826,
           "percent": 8
         }
       ]
@@ -2438,35 +2438,35 @@
           "id": "en-10",
           "lang": "en",
           "index": 9,
-          "score": 0.1254,
+          "score": 0.1255,
           "percent": 13
         },
         {
           "id": "en-12",
           "lang": "en",
           "index": 11,
-          "score": 0.1189,
+          "score": 0.119,
           "percent": 12
         },
         {
           "id": "en-53",
           "lang": "en",
           "index": 52,
-          "score": 0.1044,
+          "score": 0.1046,
           "percent": 10
         },
         {
           "id": "en-26",
           "lang": "en",
           "index": 25,
-          "score": 0.0995,
+          "score": 0.0996,
           "percent": 10
         },
         {
           "id": "en-56",
           "lang": "en",
           "index": 55,
-          "score": 0.0937,
+          "score": 0.0938,
           "percent": 9
         }
       ]
@@ -2490,35 +2490,35 @@
           "id": "en-64",
           "lang": "en",
           "index": 63,
-          "score": 0.1171,
+          "score": 0.1172,
           "percent": 12
         },
         {
           "id": "en-05",
           "lang": "en",
           "index": 4,
-          "score": 0.1159,
+          "score": 0.1161,
           "percent": 12
         },
         {
           "id": "en-54",
           "lang": "en",
           "index": 53,
-          "score": 0.1138,
+          "score": 0.1139,
           "percent": 11
         },
         {
           "id": "en-106",
           "lang": "en",
           "index": 105,
-          "score": 0.1121,
+          "score": 0.1122,
           "percent": 11
         },
         {
           "id": "en-73",
           "lang": "en",
           "index": 72,
-          "score": 0.1029,
+          "score": 0.1031,
           "percent": 10
         }
       ]
@@ -2542,7 +2542,7 @@
           "id": "en-54",
           "lang": "en",
           "index": 53,
-          "score": 0.1712,
+          "score": 0.1713,
           "percent": 17
         },
         {
@@ -2563,14 +2563,14 @@
           "id": "en-53",
           "lang": "en",
           "index": 52,
-          "score": 0.0967,
+          "score": 0.0969,
           "percent": 10
         },
         {
           "id": "en-45",
           "lang": "en",
           "index": 44,
-          "score": 0.0953,
+          "score": 0.0954,
           "percent": 10
         }
       ]
@@ -2594,7 +2594,7 @@
           "id": "en-51",
           "lang": "en",
           "index": 50,
-          "score": 0.3068,
+          "score": 0.3069,
           "percent": 31
         },
         {
@@ -2608,14 +2608,14 @@
           "id": "en-59",
           "lang": "en",
           "index": 58,
-          "score": 0.1518,
+          "score": 0.1523,
           "percent": 15
         },
         {
           "id": "en-57",
           "lang": "en",
           "index": 56,
-          "score": 0.1164,
+          "score": 0.1165,
           "percent": 12
         },
         {
@@ -2646,7 +2646,7 @@
           "id": "en-50",
           "lang": "en",
           "index": 49,
-          "score": 0.3068,
+          "score": 0.3069,
           "percent": 31
         },
         {
@@ -2660,14 +2660,14 @@
           "id": "en-52",
           "lang": "en",
           "index": 51,
-          "score": 0.138,
+          "score": 0.1381,
           "percent": 14
         },
         {
           "id": "en-59",
           "lang": "en",
           "index": 58,
-          "score": 0.1237,
+          "score": 0.1241,
           "percent": 12
         },
         {
@@ -2705,14 +2705,14 @@
           "id": "en-51",
           "lang": "en",
           "index": 50,
-          "score": 0.138,
+          "score": 0.1381,
           "percent": 14
         },
         {
           "id": "en-87",
           "lang": "en",
           "index": 86,
-          "score": 0.1321,
+          "score": 0.1322,
           "percent": 13
         },
         {
@@ -2726,7 +2726,7 @@
           "id": "en-67",
           "lang": "en",
           "index": 66,
-          "score": 0.1109,
+          "score": 0.1112,
           "percent": 11
         }
       ]
@@ -2750,35 +2750,35 @@
           "id": "en-56",
           "lang": "en",
           "index": 55,
-          "score": 0.235,
+          "score": 0.2354,
           "percent": 24
         },
         {
           "id": "en-54",
           "lang": "en",
           "index": 53,
-          "score": 0.2337,
+          "score": 0.234,
           "percent": 23
         },
         {
           "id": "en-58",
           "lang": "en",
           "index": 57,
-          "score": 0.1901,
+          "score": 0.1906,
           "percent": 19
         },
         {
           "id": "en-57",
           "lang": "en",
           "index": 56,
-          "score": 0.1613,
+          "score": 0.1616,
           "percent": 16
         },
         {
           "id": "en-59",
           "lang": "en",
           "index": 58,
-          "score": 0.158,
+          "score": 0.1587,
           "percent": 16
         }
       ]
@@ -2802,28 +2802,28 @@
           "id": "en-53",
           "lang": "en",
           "index": 52,
-          "score": 0.2337,
+          "score": 0.234,
           "percent": 23
         },
         {
           "id": "en-49",
           "lang": "en",
           "index": 48,
-          "score": 0.1712,
+          "score": 0.1713,
           "percent": 17
         },
         {
           "id": "en-57",
           "lang": "en",
           "index": 56,
-          "score": 0.1496,
+          "score": 0.1497,
           "percent": 15
         },
         {
           "id": "en-56",
           "lang": "en",
           "index": 55,
-          "score": 0.1413,
+          "score": 0.1414,
           "percent": 14
         },
         {
@@ -2861,7 +2861,7 @@
           "id": "en-56",
           "lang": "en",
           "index": 55,
-          "score": 0.1951,
+          "score": 0.1952,
           "percent": 20
         },
         {
@@ -2875,14 +2875,14 @@
           "id": "ja-32",
           "lang": "ja",
           "index": 31,
-          "score": 0.1878,
+          "score": 0.1879,
           "percent": 19
         },
         {
           "id": "en-53",
           "lang": "en",
           "index": 52,
-          "score": 0.1456,
+          "score": 0.1459,
           "percent": 15
         }
       ]
@@ -2906,35 +2906,35 @@
           "id": "en-53",
           "lang": "en",
           "index": 52,
-          "score": 0.235,
+          "score": 0.2354,
           "percent": 24
         },
         {
           "id": "en-55",
           "lang": "en",
           "index": 54,
-          "score": 0.1951,
+          "score": 0.1952,
           "percent": 20
         },
         {
           "id": "en-54",
           "lang": "en",
           "index": 53,
-          "score": 0.1413,
+          "score": 0.1414,
           "percent": 14
         },
         {
           "id": "en-57",
           "lang": "en",
           "index": 56,
-          "score": 0.1316,
+          "score": 0.1317,
           "percent": 13
         },
         {
           "id": "en-12",
           "lang": "en",
           "index": 11,
-          "score": 0.1171,
+          "score": 0.1172,
           "percent": 12
         }
       ]
@@ -2958,35 +2958,35 @@
           "id": "en-58",
           "lang": "en",
           "index": 57,
-          "score": 0.2098,
+          "score": 0.2097,
           "percent": 21
         },
         {
           "id": "en-53",
           "lang": "en",
           "index": 52,
-          "score": 0.1613,
+          "score": 0.1616,
           "percent": 16
         },
         {
           "id": "en-54",
           "lang": "en",
           "index": 53,
-          "score": 0.1496,
+          "score": 0.1497,
           "percent": 15
         },
         {
           "id": "en-56",
           "lang": "en",
           "index": 55,
-          "score": 0.1316,
+          "score": 0.1317,
           "percent": 13
         },
         {
           "id": "en-59",
           "lang": "en",
           "index": 58,
-          "score": 0.1293,
+          "score": 0.1292,
           "percent": 13
         }
       ]
@@ -3010,35 +3010,35 @@
           "id": "en-57",
           "lang": "en",
           "index": 56,
-          "score": 0.2098,
+          "score": 0.2097,
           "percent": 21
         },
         {
           "id": "en-53",
           "lang": "en",
           "index": 52,
-          "score": 0.1901,
+          "score": 0.1906,
           "percent": 19
         },
         {
           "id": "en-59",
           "lang": "en",
           "index": 58,
-          "score": 0.1746,
+          "score": 0.175,
           "percent": 17
         },
         {
           "id": "en-54",
           "lang": "en",
           "index": 53,
-          "score": 0.1069,
+          "score": 0.1071,
           "percent": 11
         },
         {
           "id": "en-44",
           "lang": "en",
           "index": 43,
-          "score": 0.105,
+          "score": 0.1052,
           "percent": 11
         }
       ]
@@ -3062,35 +3062,35 @@
           "id": "en-58",
           "lang": "en",
           "index": 57,
-          "score": 0.1746,
+          "score": 0.175,
           "percent": 17
         },
         {
           "id": "en-53",
           "lang": "en",
           "index": 52,
-          "score": 0.158,
+          "score": 0.1587,
           "percent": 16
         },
         {
           "id": "en-50",
           "lang": "en",
           "index": 49,
-          "score": 0.1518,
+          "score": 0.1523,
           "percent": 15
         },
         {
           "id": "en-57",
           "lang": "en",
           "index": 56,
-          "score": 0.1293,
+          "score": 0.1292,
           "percent": 13
         },
         {
           "id": "en-51",
           "lang": "en",
           "index": 50,
-          "score": 0.1237,
+          "score": 0.1241,
           "percent": 12
         }
       ]
@@ -3114,35 +3114,35 @@
           "id": "en-22",
           "lang": "en",
           "index": 21,
-          "score": 0.2915,
+          "score": 0.2916,
           "percent": 29
         },
         {
           "id": "en-61",
           "lang": "en",
           "index": 60,
-          "score": 0.1008,
+          "score": 0.1009,
           "percent": 10
         },
         {
           "id": "en-43",
           "lang": "en",
           "index": 42,
-          "score": 0.0973,
+          "score": 0.0974,
           "percent": 10
         },
         {
           "id": "en-105",
           "lang": "en",
           "index": 104,
-          "score": 0.0947,
+          "score": 0.0948,
           "percent": 9
         },
         {
           "id": "en-21",
           "lang": "en",
           "index": 20,
-          "score": 0.0917,
+          "score": 0.0918,
           "percent": 9
         }
       ]
@@ -3166,35 +3166,35 @@
           "id": "en-22",
           "lang": "en",
           "index": 21,
-          "score": 0.117,
+          "score": 0.1171,
           "percent": 12
         },
         {
           "id": "en-18",
           "lang": "en",
           "index": 17,
-          "score": 0.1032,
+          "score": 0.1033,
           "percent": 10
         },
         {
           "id": "en-60",
           "lang": "en",
           "index": 59,
-          "score": 0.1008,
+          "score": 0.1009,
           "percent": 10
         },
         {
           "id": "en-09",
           "lang": "en",
           "index": 8,
-          "score": 0.0974,
+          "score": 0.0975,
           "percent": 10
         },
         {
           "id": "en-29",
           "lang": "en",
           "index": 28,
-          "score": 0.0946,
+          "score": 0.0947,
           "percent": 9
         }
       ]
@@ -3218,35 +3218,35 @@
           "id": "en-105",
           "lang": "en",
           "index": 104,
-          "score": 0.1285,
+          "score": 0.1288,
           "percent": 13
         },
         {
           "id": "en-45",
           "lang": "en",
           "index": 44,
-          "score": 0.1194,
+          "score": 0.1197,
           "percent": 12
         },
         {
           "id": "en-17",
           "lang": "en",
           "index": 16,
-          "score": 0.1074,
+          "score": 0.1076,
           "percent": 11
         },
         {
           "id": "en-20",
           "lang": "en",
           "index": 19,
-          "score": 0.0925,
+          "score": 0.0927,
           "percent": 9
         },
         {
           "id": "en-43",
           "lang": "en",
           "index": 42,
-          "score": 0.0848,
+          "score": 0.0849,
           "percent": 8
         }
       ]
@@ -3270,7 +3270,7 @@
           "id": "en-13",
           "lang": "en",
           "index": 12,
-          "score": 0.1073,
+          "score": 0.1074,
           "percent": 11
         },
         {
@@ -3291,7 +3291,7 @@
           "id": "en-31",
           "lang": "en",
           "index": 30,
-          "score": 0.0978,
+          "score": 0.0982,
           "percent": 10
         },
         {
@@ -3329,28 +3329,28 @@
           "id": "en-48",
           "lang": "en",
           "index": 47,
-          "score": 0.1171,
+          "score": 0.1172,
           "percent": 12
         },
         {
           "id": "en-15",
           "lang": "en",
           "index": 14,
-          "score": 0.1129,
+          "score": 0.113,
           "percent": 11
         },
         {
           "id": "en-22",
           "lang": "en",
           "index": 21,
-          "score": 0.1071,
+          "score": 0.1073,
           "percent": 11
         },
         {
           "id": "en-39",
           "lang": "en",
           "index": 38,
-          "score": 0.1039,
+          "score": 0.1043,
           "percent": 10
         }
       ]
@@ -3374,21 +3374,21 @@
           "id": "en-106",
           "lang": "en",
           "index": 105,
-          "score": 0.1443,
+          "score": 0.1444,
           "percent": 14
         },
         {
           "id": "en-16",
           "lang": "en",
           "index": 15,
-          "score": 0.1236,
+          "score": 0.1237,
           "percent": 12
         },
         {
           "id": "en-45",
           "lang": "en",
           "index": 44,
-          "score": 0.1175,
+          "score": 0.1176,
           "percent": 12
         },
         {
@@ -3402,7 +3402,7 @@
           "id": "en-31",
           "lang": "en",
           "index": 30,
-          "score": 0.0933,
+          "score": 0.0937,
           "percent": 9
         }
       ]
@@ -3426,14 +3426,14 @@
           "id": "en-17",
           "lang": "en",
           "index": 16,
-          "score": 0.1152,
+          "score": 0.1153,
           "percent": 12
         },
         {
           "id": "en-107",
           "lang": "en",
           "index": 106,
-          "score": 0.0961,
+          "score": 0.0962,
           "percent": 10
         },
         {
@@ -3447,14 +3447,14 @@
           "id": "en-64",
           "lang": "en",
           "index": 63,
-          "score": 0.0838,
+          "score": 0.0839,
           "percent": 8
         },
         {
           "id": "en-60",
           "lang": "en",
           "index": 59,
-          "score": 0.0832,
+          "score": 0.0833,
           "percent": 8
         }
       ]
@@ -3478,35 +3478,35 @@
           "id": "en-68",
           "lang": "en",
           "index": 67,
-          "score": 0.1132,
+          "score": 0.1135,
           "percent": 11
         },
         {
           "id": "en-52",
           "lang": "en",
           "index": 51,
-          "score": 0.1109,
+          "score": 0.1112,
           "percent": 11
         },
         {
           "id": "en-46",
           "lang": "en",
           "index": 45,
-          "score": 0.0945,
+          "score": 0.0949,
           "percent": 9
         },
         {
           "id": "en-102",
           "lang": "en",
           "index": 101,
-          "score": 0.0835,
+          "score": 0.0838,
           "percent": 8
         },
         {
           "id": "en-18",
           "lang": "en",
           "index": 17,
-          "score": 0.0831,
+          "score": 0.0834,
           "percent": 8
         }
       ]
@@ -3530,14 +3530,14 @@
           "id": "en-30",
           "lang": "en",
           "index": 29,
-          "score": 0.1286,
+          "score": 0.1287,
           "percent": 13
         },
         {
           "id": "en-67",
           "lang": "en",
           "index": 66,
-          "score": 0.1132,
+          "score": 0.1135,
           "percent": 11
         },
         {
@@ -3551,14 +3551,14 @@
           "id": "en-93",
           "lang": "en",
           "index": 92,
-          "score": 0.0977,
+          "score": 0.0979,
           "percent": 10
         },
         {
           "id": "en-48",
           "lang": "en",
           "index": 47,
-          "score": 0.0924,
+          "score": 0.0925,
           "percent": 9
         }
       ]
@@ -3596,14 +3596,14 @@
           "id": "en-13",
           "lang": "en",
           "index": 12,
-          "score": 0.09,
+          "score": 0.0901,
           "percent": 9
         },
         {
           "id": "en-55",
           "lang": "en",
           "index": 54,
-          "score": 0.0764,
+          "score": 0.0765,
           "percent": 8
         },
         {
@@ -3634,7 +3634,7 @@
           "id": "en-79",
           "lang": "en",
           "index": 78,
-          "score": 0.1617,
+          "score": 0.1618,
           "percent": 16
         },
         {
@@ -3648,14 +3648,14 @@
           "id": "en-109",
           "lang": "en",
           "index": 108,
-          "score": 0.1451,
+          "score": 0.1452,
           "percent": 15
         },
         {
           "id": "en-18",
           "lang": "en",
           "index": 17,
-          "score": 0.1069,
+          "score": 0.1071,
           "percent": 11
         },
         {
@@ -3693,7 +3693,7 @@
           "id": "en-70",
           "lang": "en",
           "index": 69,
-          "score": 0.0733,
+          "score": 0.0734,
           "percent": 7
         },
         {
@@ -3707,7 +3707,7 @@
           "id": "en-96",
           "lang": "en",
           "index": 95,
-          "score": 0.0613,
+          "score": 0.0614,
           "percent": 6
         },
         {
@@ -3745,28 +3745,28 @@
           "id": "en-79",
           "lang": "en",
           "index": 78,
-          "score": 0.0876,
+          "score": 0.0877,
           "percent": 9
         },
         {
           "id": "en-03",
           "lang": "en",
           "index": 2,
-          "score": 0.0874,
+          "score": 0.0875,
           "percent": 9
         },
         {
           "id": "en-29",
           "lang": "en",
           "index": 28,
-          "score": 0.0832,
+          "score": 0.0833,
           "percent": 8
         },
         {
           "id": "en-21",
           "lang": "en",
           "index": 20,
-          "score": 0.0826,
+          "score": 0.0827,
           "percent": 8
         }
       ]
@@ -3790,21 +3790,21 @@
           "id": "en-39",
           "lang": "en",
           "index": 38,
-          "score": 0.1303,
+          "score": 0.1307,
           "percent": 13
         },
         {
           "id": "en-48",
           "lang": "en",
           "index": 47,
-          "score": 0.1029,
+          "score": 0.1031,
           "percent": 10
         },
         {
           "id": "en-53",
           "lang": "en",
           "index": 52,
-          "score": 0.0922,
+          "score": 0.0924,
           "percent": 9
         },
         {
@@ -3818,7 +3818,7 @@
           "id": "en-43",
           "lang": "en",
           "index": 42,
-          "score": 0.0898,
+          "score": 0.0899,
           "percent": 9
         }
       ]
@@ -3849,21 +3849,21 @@
           "id": "en-39",
           "lang": "en",
           "index": 38,
-          "score": 0.0842,
+          "score": 0.0845,
           "percent": 8
         },
         {
           "id": "en-70",
           "lang": "en",
           "index": 69,
-          "score": 0.0824,
+          "score": 0.0825,
           "percent": 8
         },
         {
           "id": "en-109",
           "lang": "en",
           "index": 108,
-          "score": 0.0805,
+          "score": 0.0806,
           "percent": 8
         },
         {
@@ -3894,7 +3894,7 @@
           "id": "en-107",
           "lang": "en",
           "index": 106,
-          "score": 0.1176,
+          "score": 0.1177,
           "percent": 12
         },
         {
@@ -3908,14 +3908,14 @@
           "id": "en-29",
           "lang": "en",
           "index": 28,
-          "score": 0.0726,
+          "score": 0.0727,
           "percent": 7
         },
         {
           "id": "en-56",
           "lang": "en",
           "index": 55,
-          "score": 0.0711,
+          "score": 0.0712,
           "percent": 7
         },
         {
@@ -3953,14 +3953,14 @@
           "id": "en-09",
           "lang": "en",
           "index": 8,
-          "score": 0.0948,
+          "score": 0.0949,
           "percent": 9
         },
         {
           "id": "en-81",
           "lang": "en",
           "index": 80,
-          "score": 0.0891,
+          "score": 0.0892,
           "percent": 9
         },
         {
@@ -3974,7 +3974,7 @@
           "id": "en-22",
           "lang": "en",
           "index": 21,
-          "score": 0.074,
+          "score": 0.0741,
           "percent": 7
         }
       ]
@@ -3998,21 +3998,21 @@
           "id": "en-25",
           "lang": "en",
           "index": 24,
-          "score": 0.1401,
+          "score": 0.1402,
           "percent": 14
         },
         {
           "id": "en-90",
           "lang": "en",
           "index": 89,
-          "score": 0.1199,
+          "score": 0.12,
           "percent": 12
         },
         {
           "id": "en-104",
           "lang": "en",
           "index": 103,
-          "score": 0.1121,
+          "score": 0.1122,
           "percent": 11
         },
         {
@@ -4050,21 +4050,21 @@
           "id": "en-46",
           "lang": "en",
           "index": 45,
-          "score": 0.0711,
+          "score": 0.0712,
           "percent": 7
         },
         {
           "id": "en-70",
           "lang": "en",
           "index": 69,
-          "score": 0.0701,
+          "score": 0.0702,
           "percent": 7
         },
         {
           "id": "en-52",
           "lang": "en",
           "index": 51,
-          "score": 0.0641,
+          "score": 0.0642,
           "percent": 6
         },
         {
@@ -4102,14 +4102,14 @@
           "id": "en-70",
           "lang": "en",
           "index": 69,
-          "score": 0.1617,
+          "score": 0.1618,
           "percent": 16
         },
         {
           "id": "en-109",
           "lang": "en",
           "index": 108,
-          "score": 0.1222,
+          "score": 0.1223,
           "percent": 12
         },
         {
@@ -4130,7 +4130,7 @@
           "id": "en-72",
           "lang": "en",
           "index": 71,
-          "score": 0.0876,
+          "score": 0.0877,
           "percent": 9
         }
       ]
@@ -4168,7 +4168,7 @@
           "id": "en-90",
           "lang": "en",
           "index": 89,
-          "score": 0.0856,
+          "score": 0.0857,
           "percent": 9
         },
         {
@@ -4182,7 +4182,7 @@
           "id": "en-33",
           "lang": "en",
           "index": 32,
-          "score": 0.0668,
+          "score": 0.0669,
           "percent": 7
         }
       ]
@@ -4206,14 +4206,14 @@
           "id": "en-76",
           "lang": "en",
           "index": 75,
-          "score": 0.0891,
+          "score": 0.0892,
           "percent": 9
         },
         {
           "id": "en-40",
           "lang": "en",
           "index": 39,
-          "score": 0.0681,
+          "score": 0.0682,
           "percent": 7
         },
         {
@@ -4227,14 +4227,14 @@
           "id": "en-07",
           "lang": "en",
           "index": 6,
-          "score": 0.0485,
+          "score": 0.0486,
           "percent": 5
         },
         {
           "id": "en-41",
           "lang": "en",
           "index": 40,
-          "score": 0.0477,
+          "score": 0.0478,
           "percent": 5
         }
       ]
@@ -4265,21 +4265,21 @@
           "id": "en-79",
           "lang": "en",
           "index": 78,
-          "score": 0.0662,
+          "score": 0.0663,
           "percent": 7
         },
         {
           "id": "en-97",
           "lang": "en",
           "index": 96,
-          "score": 0.0522,
+          "score": 0.0523,
           "percent": 5
         },
         {
           "id": "en-53",
           "lang": "en",
           "index": 52,
-          "score": 0.0509,
+          "score": 0.051,
           "percent": 5
         },
         {
@@ -4324,14 +4324,14 @@
           "id": "en-27",
           "lang": "en",
           "index": 26,
-          "score": 0.0908,
+          "score": 0.0909,
           "percent": 9
         },
         {
           "id": "en-73",
           "lang": "en",
           "index": 72,
-          "score": 0.0858,
+          "score": 0.0859,
           "percent": 9
         },
         {
@@ -4369,28 +4369,28 @@
           "id": "en-90",
           "lang": "en",
           "index": 89,
-          "score": 0.0903,
+          "score": 0.0904,
           "percent": 9
         },
         {
           "id": "en-46",
           "lang": "en",
           "index": 45,
-          "score": 0.0898,
+          "score": 0.0899,
           "percent": 9
         },
         {
           "id": "en-38",
           "lang": "en",
           "index": 37,
-          "score": 0.0829,
+          "score": 0.0832,
           "percent": 8
         },
         {
           "id": "en-91",
           "lang": "en",
           "index": 90,
-          "score": 0.0814,
+          "score": 0.0815,
           "percent": 8
         }
       ]
@@ -4421,7 +4421,7 @@
           "id": "en-90",
           "lang": "en",
           "index": 89,
-          "score": 0.086,
+          "score": 0.0861,
           "percent": 9
         },
         {
@@ -4466,14 +4466,14 @@
           "id": "en-70",
           "lang": "en",
           "index": 69,
-          "score": 0.0869,
+          "score": 0.087,
           "percent": 9
         },
         {
           "id": "en-44",
           "lang": "en",
           "index": 43,
-          "score": 0.0726,
+          "score": 0.0727,
           "percent": 7
         },
         {
@@ -4487,7 +4487,7 @@
           "id": "en-74",
           "lang": "en",
           "index": 73,
-          "score": 0.0633,
+          "score": 0.0634,
           "percent": 6
         },
         {
@@ -4518,14 +4518,14 @@
           "id": "en-52",
           "lang": "en",
           "index": 51,
-          "score": 0.1321,
+          "score": 0.1322,
           "percent": 13
         },
         {
           "id": "en-70",
           "lang": "en",
           "index": 69,
-          "score": 0.0937,
+          "score": 0.0938,
           "percent": 9
         },
         {
@@ -4539,14 +4539,14 @@
           "id": "en-63",
           "lang": "en",
           "index": 62,
-          "score": 0.0858,
+          "score": 0.0859,
           "percent": 9
         },
         {
           "id": "en-109",
           "lang": "en",
           "index": 108,
-          "score": 0.0849,
+          "score": 0.085,
           "percent": 8
         }
       ]
@@ -4570,35 +4570,35 @@
           "id": "en-91",
           "lang": "en",
           "index": 90,
-          "score": 0.1279,
+          "score": 0.128,
           "percent": 13
         },
         {
           "id": "en-107",
           "lang": "en",
           "index": 106,
-          "score": 0.1084,
+          "score": 0.1085,
           "percent": 11
         },
         {
           "id": "en-102",
           "lang": "en",
           "index": 101,
-          "score": 0.104,
+          "score": 0.1041,
           "percent": 10
-        },
-        {
-          "id": "en-109",
-          "lang": "en",
-          "index": 108,
-          "score": 0.0843,
-          "percent": 8
         },
         {
           "id": "en-42",
           "lang": "en",
           "index": 41,
-          "score": 0.0841,
+          "score": 0.0844,
+          "percent": 8
+        },
+        {
+          "id": "en-109",
+          "lang": "en",
+          "index": 108,
+          "score": 0.0844,
           "percent": 8
         }
       ]
@@ -4622,21 +4622,21 @@
           "id": "en-79",
           "lang": "en",
           "index": 78,
-          "score": 0.0783,
+          "score": 0.0784,
           "percent": 8
         },
         {
           "id": "en-49",
           "lang": "en",
           "index": 48,
-          "score": 0.0752,
+          "score": 0.0753,
           "percent": 8
         },
         {
           "id": "en-72",
           "lang": "en",
           "index": 71,
-          "score": 0.0713,
+          "score": 0.0714,
           "percent": 7
         },
         {
@@ -4650,7 +4650,7 @@
           "id": "en-39",
           "lang": "en",
           "index": 38,
-          "score": 0.067,
+          "score": 0.0672,
           "percent": 7
         }
       ]
@@ -4674,35 +4674,35 @@
           "id": "en-77",
           "lang": "en",
           "index": 76,
-          "score": 0.1199,
+          "score": 0.12,
           "percent": 12
         },
         {
           "id": "en-28",
           "lang": "en",
           "index": 27,
-          "score": 0.0968,
+          "score": 0.0969,
           "percent": 10
         },
         {
           "id": "en-84",
           "lang": "en",
           "index": 83,
-          "score": 0.0903,
+          "score": 0.0904,
           "percent": 9
         },
         {
           "id": "en-68",
           "lang": "en",
           "index": 67,
-          "score": 0.09,
+          "score": 0.0901,
           "percent": 9
         },
         {
           "id": "en-85",
           "lang": "en",
           "index": 84,
-          "score": 0.086,
+          "score": 0.0861,
           "percent": 9
         }
       ]
@@ -4726,21 +4726,21 @@
           "id": "en-88",
           "lang": "en",
           "index": 87,
-          "score": 0.1279,
+          "score": 0.128,
           "percent": 13
         },
         {
           "id": "en-06",
           "lang": "en",
           "index": 5,
-          "score": 0.1189,
+          "score": 0.119,
           "percent": 12
         },
         {
           "id": "en-70",
           "lang": "en",
           "index": 69,
-          "score": 0.0873,
+          "score": 0.0874,
           "percent": 9
         },
         {
@@ -4754,7 +4754,7 @@
           "id": "en-84",
           "lang": "en",
           "index": 83,
-          "score": 0.0814,
+          "score": 0.0815,
           "percent": 8
         }
       ]
@@ -4806,7 +4806,7 @@
           "id": "en-18",
           "lang": "en",
           "index": 17,
-          "score": 0.0658,
+          "score": 0.0659,
           "percent": 7
         }
       ]
@@ -4830,35 +4830,35 @@
           "id": "en-42",
           "lang": "en",
           "index": 41,
-          "score": 0.2009,
+          "score": 0.1979,
           "percent": 20
         },
         {
           "id": "en-38",
           "lang": "en",
           "index": 37,
-          "score": 0.1606,
+          "score": 0.1575,
           "percent": 16
         },
         {
           "id": "en-109",
           "lang": "en",
           "index": 108,
-          "score": 0.1002,
+          "score": 0.1004,
           "percent": 10
         },
         {
           "id": "en-68",
           "lang": "en",
           "index": 67,
-          "score": 0.0977,
+          "score": 0.0979,
           "percent": 10
         },
         {
           "id": "en-16",
           "lang": "en",
           "index": 15,
-          "score": 0.0952,
+          "score": 0.0954,
           "percent": 10
         }
       ]
@@ -4889,28 +4889,28 @@
           "id": "en-97",
           "lang": "en",
           "index": 96,
-          "score": 0.0851,
+          "score": 0.0852,
           "percent": 9
         },
         {
           "id": "en-46",
           "lang": "en",
           "index": 45,
-          "score": 0.0825,
+          "score": 0.0826,
           "percent": 8
         },
         {
           "id": "en-56",
           "lang": "en",
           "index": 55,
-          "score": 0.078,
+          "score": 0.0781,
           "percent": 8
         },
         {
           "id": "en-101",
           "lang": "en",
           "index": 100,
-          "score": 0.0767,
+          "score": 0.0769,
           "percent": 8
         }
       ]
@@ -4948,14 +4948,14 @@
           "id": "en-70",
           "lang": "en",
           "index": 69,
-          "score": 0.0795,
+          "score": 0.0796,
           "percent": 8
         },
         {
           "id": "en-51",
           "lang": "en",
           "index": 50,
-          "score": 0.0784,
+          "score": 0.0785,
           "percent": 8
         },
         {
@@ -4986,35 +4986,35 @@
           "id": "en-34",
           "lang": "en",
           "index": 33,
-          "score": 0.1229,
+          "score": 0.123,
           "percent": 12
         },
         {
           "id": "en-41",
           "lang": "en",
           "index": 40,
-          "score": 0.1204,
+          "score": 0.1205,
           "percent": 12
         },
         {
           "id": "en-27",
           "lang": "en",
           "index": 26,
-          "score": 0.1097,
+          "score": 0.1098,
           "percent": 11
         },
         {
           "id": "en-10",
           "lang": "en",
           "index": 9,
-          "score": 0.1081,
+          "score": 0.1082,
           "percent": 11
         },
         {
           "id": "en-13",
           "lang": "en",
           "index": 12,
-          "score": 0.1053,
+          "score": 0.1055,
           "percent": 11
         }
       ]
@@ -5038,35 +5038,35 @@
           "id": "en-18",
           "lang": "en",
           "index": 17,
-          "score": 0.0932,
+          "score": 0.0933,
           "percent": 9
         },
         {
           "id": "en-102",
           "lang": "en",
           "index": 101,
-          "score": 0.0919,
+          "score": 0.092,
           "percent": 9
         },
         {
           "id": "en-22",
           "lang": "en",
           "index": 21,
-          "score": 0.0872,
+          "score": 0.0873,
           "percent": 9
         },
         {
           "id": "en-94",
           "lang": "en",
           "index": 93,
-          "score": 0.0851,
+          "score": 0.0852,
           "percent": 9
         },
         {
           "id": "en-62",
           "lang": "en",
           "index": 61,
-          "score": 0.0795,
+          "score": 0.0797,
           "percent": 8
         }
       ]
@@ -5090,35 +5090,35 @@
           "id": "en-17",
           "lang": "en",
           "index": 16,
-          "score": 0.1311,
+          "score": 0.1312,
           "percent": 13
         },
         {
           "id": "en-27",
           "lang": "en",
           "index": 26,
-          "score": 0.1292,
+          "score": 0.1293,
           "percent": 13
         },
         {
           "id": "en-59",
           "lang": "en",
           "index": 58,
-          "score": 0.1174,
+          "score": 0.1178,
           "percent": 12
         },
         {
           "id": "en-03",
           "lang": "en",
           "index": 2,
-          "score": 0.1047,
+          "score": 0.1048,
           "percent": 10
         },
         {
           "id": "en-34",
           "lang": "en",
           "index": 33,
-          "score": 0.1042,
+          "score": 0.1043,
           "percent": 10
         }
       ]
@@ -5142,7 +5142,7 @@
           "id": "en-67",
           "lang": "en",
           "index": 66,
-          "score": 0.0794,
+          "score": 0.0797,
           "percent": 8
         },
         {
@@ -5156,7 +5156,7 @@
           "id": "en-68",
           "lang": "en",
           "index": 67,
-          "score": 0.0662,
+          "score": 0.0663,
           "percent": 7
         },
         {
@@ -5194,35 +5194,35 @@
           "id": "en-31",
           "lang": "en",
           "index": 30,
-          "score": 0.1288,
+          "score": 0.1292,
           "percent": 13
         },
         {
           "id": "en-19",
           "lang": "en",
           "index": 18,
-          "score": 0.0929,
+          "score": 0.093,
           "percent": 9
         },
         {
           "id": "en-22",
           "lang": "en",
           "index": 21,
-          "score": 0.0894,
+          "score": 0.0895,
           "percent": 9
         },
         {
           "id": "en-105",
           "lang": "en",
           "index": 104,
-          "score": 0.0841,
+          "score": 0.0842,
           "percent": 8
         },
         {
           "id": "en-24",
           "lang": "en",
           "index": 23,
-          "score": 0.0792,
+          "score": 0.0793,
           "percent": 8
         }
       ]
@@ -5246,35 +5246,35 @@
           "id": "en-39",
           "lang": "en",
           "index": 38,
-          "score": 0.0906,
+          "score": 0.091,
           "percent": 9
         },
         {
           "id": "en-83",
           "lang": "en",
           "index": 82,
-          "score": 0.0795,
+          "score": 0.0797,
           "percent": 8
         },
         {
           "id": "en-94",
           "lang": "en",
           "index": 93,
-          "score": 0.0767,
+          "score": 0.0769,
           "percent": 8
-        },
-        {
-          "id": "en-55",
-          "lang": "en",
-          "index": 54,
-          "score": 0.0724,
-          "percent": 7
         },
         {
           "id": "en-107",
           "lang": "en",
           "index": 106,
-          "score": 0.0721,
+          "score": 0.0723,
+          "percent": 7
+        },
+        {
+          "id": "en-55",
+          "lang": "en",
+          "index": 54,
+          "score": 0.0715,
           "percent": 7
         }
       ]
@@ -5298,35 +5298,35 @@
           "id": "en-88",
           "lang": "en",
           "index": 87,
-          "score": 0.104,
+          "score": 0.1041,
           "percent": 10
-        },
-        {
-          "id": "en-97",
-          "lang": "en",
-          "index": 96,
-          "score": 0.0919,
-          "percent": 9
         },
         {
           "id": "en-42",
           "lang": "en",
           "index": 41,
-          "score": 0.0919,
+          "score": 0.0921,
+          "percent": 9
+        },
+        {
+          "id": "en-97",
+          "lang": "en",
+          "index": 96,
+          "score": 0.092,
           "percent": 9
         },
         {
           "id": "en-13",
           "lang": "en",
           "index": 12,
-          "score": 0.0916,
+          "score": 0.0917,
           "percent": 9
         },
         {
           "id": "en-107",
           "lang": "en",
           "index": 106,
-          "score": 0.0872,
+          "score": 0.0873,
           "percent": 9
         }
       ]
@@ -5357,7 +5357,7 @@
           "id": "en-07",
           "lang": "en",
           "index": 6,
-          "score": 0.0946,
+          "score": 0.0947,
           "percent": 9
         },
         {
@@ -5371,14 +5371,14 @@
           "id": "en-22",
           "lang": "en",
           "index": 21,
-          "score": 0.0773,
+          "score": 0.0774,
           "percent": 8
         },
         {
           "id": "en-04",
           "lang": "en",
           "index": 3,
-          "score": 0.0721,
+          "score": 0.0724,
           "percent": 7
         }
       ]
@@ -5402,14 +5402,14 @@
           "id": "en-77",
           "lang": "en",
           "index": 76,
-          "score": 0.1121,
+          "score": 0.1122,
           "percent": 11
         },
         {
           "id": "en-05",
           "lang": "en",
           "index": 4,
-          "score": 0.1108,
+          "score": 0.1109,
           "percent": 11
         },
         {
@@ -5430,7 +5430,7 @@
           "id": "en-98",
           "lang": "en",
           "index": 97,
-          "score": 0.0845,
+          "score": 0.0846,
           "percent": 8
         }
       ]
@@ -5454,35 +5454,35 @@
           "id": "en-19",
           "lang": "en",
           "index": 18,
-          "score": 0.2219,
+          "score": 0.222,
           "percent": 22
         },
         {
           "id": "en-01",
           "lang": "en",
           "index": 0,
-          "score": 0.184,
+          "score": 0.1841,
           "percent": 18
         },
         {
           "id": "en-02",
           "lang": "en",
           "index": 1,
-          "score": 0.1726,
+          "score": 0.1731,
           "percent": 17
         },
         {
           "id": "en-20",
           "lang": "en",
           "index": 19,
-          "score": 0.1608,
+          "score": 0.1609,
           "percent": 16
         },
         {
           "id": "en-62",
           "lang": "en",
           "index": 61,
-          "score": 0.1285,
+          "score": 0.1288,
           "percent": 13
         }
       ]
@@ -5506,35 +5506,35 @@
           "id": "en-65",
           "lang": "en",
           "index": 64,
-          "score": 0.1443,
+          "score": 0.1444,
           "percent": 14
         },
         {
           "id": "en-44",
           "lang": "en",
           "index": 43,
-          "score": 0.1323,
+          "score": 0.1324,
           "percent": 13
         },
         {
           "id": "en-05",
           "lang": "en",
           "index": 4,
-          "score": 0.1284,
+          "score": 0.1286,
           "percent": 13
         },
         {
           "id": "en-43",
           "lang": "en",
           "index": 42,
-          "score": 0.1273,
+          "score": 0.1274,
           "percent": 13
         },
         {
           "id": "en-48",
           "lang": "en",
           "index": 47,
-          "score": 0.1121,
+          "score": 0.1122,
           "percent": 11
         }
       ]
@@ -5558,35 +5558,35 @@
           "id": "en-75",
           "lang": "en",
           "index": 74,
-          "score": 0.1176,
+          "score": 0.1177,
           "percent": 12
         },
         {
           "id": "en-88",
           "lang": "en",
           "index": 87,
-          "score": 0.1084,
+          "score": 0.1085,
           "percent": 11
         },
         {
           "id": "en-66",
           "lang": "en",
           "index": 65,
-          "score": 0.0961,
+          "score": 0.0962,
           "percent": 10
         },
         {
           "id": "en-22",
           "lang": "en",
           "index": 21,
-          "score": 0.0914,
+          "score": 0.0916,
           "percent": 9
         },
         {
           "id": "en-64",
           "lang": "en",
           "index": 63,
-          "score": 0.0895,
+          "score": 0.0896,
           "percent": 9
         }
       ]
@@ -5610,28 +5610,28 @@
           "id": "en-109",
           "lang": "en",
           "index": 108,
-          "score": 0.108,
+          "score": 0.1081,
           "percent": 11
         },
         {
           "id": "en-39",
           "lang": "en",
           "index": 38,
-          "score": 0.0903,
+          "score": 0.0906,
           "percent": 9
         },
         {
           "id": "en-73",
           "lang": "en",
           "index": 72,
-          "score": 0.0892,
+          "score": 0.0893,
           "percent": 9
         },
         {
           "id": "en-48",
           "lang": "en",
           "index": 47,
-          "score": 0.0888,
+          "score": 0.0889,
           "percent": 9
         },
         {
@@ -5662,35 +5662,35 @@
           "id": "en-70",
           "lang": "en",
           "index": 69,
-          "score": 0.1451,
+          "score": 0.1452,
           "percent": 15
         },
         {
           "id": "en-79",
           "lang": "en",
           "index": 78,
-          "score": 0.1222,
+          "score": 0.1223,
           "percent": 12
         },
         {
           "id": "en-108",
           "lang": "en",
           "index": 107,
-          "score": 0.108,
+          "score": 0.1081,
           "percent": 11
         },
         {
           "id": "en-93",
           "lang": "en",
           "index": 92,
-          "score": 0.1002,
+          "score": 0.1004,
           "percent": 10
         },
         {
           "id": "en-36",
           "lang": "en",
           "index": 35,
-          "score": 0.0884,
+          "score": 0.0885,
           "percent": 9
         }
       ]
@@ -5720,35 +5720,35 @@
           "id": "ja-23",
           "lang": "ja",
           "index": 22,
-          "score": 0.3603,
+          "score": 0.3612,
           "percent": 36
         },
         {
           "id": "ja-58",
           "lang": "ja",
           "index": 57,
-          "score": 0.1972,
+          "score": 0.1977,
           "percent": 20
         },
         {
           "id": "ja-59",
           "lang": "ja",
           "index": 58,
-          "score": 0.1803,
+          "score": 0.1808,
           "percent": 18
         },
         {
           "id": "ja-16",
           "lang": "ja",
           "index": 15,
-          "score": 0.0727,
+          "score": 0.0728,
           "percent": 7
         },
         {
           "id": "ja-02",
           "lang": "ja",
           "index": 1,
-          "score": 0.0685,
+          "score": 0.0686,
           "percent": 7
         }
       ]
@@ -5776,14 +5776,14 @@
           "id": "ja-16",
           "lang": "ja",
           "index": 15,
-          "score": 0.2118,
+          "score": 0.2117,
           "percent": 21
         },
         {
           "id": "ja-38",
           "lang": "ja",
           "index": 37,
-          "score": 0.1921,
+          "score": 0.1923,
           "percent": 19
         },
         {
@@ -5797,14 +5797,14 @@
           "id": "ja-19",
           "lang": "ja",
           "index": 18,
-          "score": 0.1319,
+          "score": 0.1318,
           "percent": 13
         },
         {
           "id": "ja-14",
           "lang": "ja",
           "index": 13,
-          "score": 0.1295,
+          "score": 0.1292,
           "percent": 13
         }
       ]
@@ -5853,14 +5853,14 @@
           "id": "ja-41",
           "lang": "ja",
           "index": 40,
-          "score": 0.0926,
+          "score": 0.0927,
           "percent": 9
         },
         {
           "id": "ja-42",
           "lang": "ja",
           "index": 41,
-          "score": 0.0877,
+          "score": 0.0878,
           "percent": 9
         }
       ]
@@ -5916,7 +5916,7 @@
           "id": "ja-15",
           "lang": "ja",
           "index": 14,
-          "score": 0.0992,
+          "score": 0.0991,
           "percent": 10
         }
       ]
@@ -5944,7 +5944,7 @@
           "id": "ja-15",
           "lang": "ja",
           "index": 14,
-          "score": 0.2549,
+          "score": 0.2548,
           "percent": 25
         },
         {
@@ -5965,7 +5965,7 @@
           "id": "ja-18",
           "lang": "ja",
           "index": 17,
-          "score": 0.1815,
+          "score": 0.1814,
           "percent": 18
         },
         {
@@ -6000,7 +6000,7 @@
           "id": "ja-15",
           "lang": "ja",
           "index": 14,
-          "score": 0.1566,
+          "score": 0.1567,
           "percent": 16
         },
         {
@@ -6070,21 +6070,21 @@
           "id": "ja-45",
           "lang": "ja",
           "index": 44,
-          "score": 0.2018,
+          "score": 0.2019,
           "percent": 20
         },
         {
           "id": "ja-08",
           "lang": "ja",
           "index": 7,
-          "score": 0.1989,
+          "score": 0.199,
           "percent": 20
         },
         {
           "id": "ja-05",
           "lang": "ja",
           "index": 4,
-          "score": 0.1123,
+          "score": 0.1122,
           "percent": 11
         }
       ]
@@ -6119,21 +6119,21 @@
           "id": "ja-07",
           "lang": "ja",
           "index": 6,
-          "score": 0.1989,
+          "score": 0.199,
           "percent": 20
         },
         {
           "id": "ja-11",
           "lang": "ja",
           "index": 10,
-          "score": 0.1934,
+          "score": 0.1935,
           "percent": 19
         },
         {
           "id": "ja-47",
           "lang": "ja",
           "index": 46,
-          "score": 0.1874,
+          "score": 0.1875,
           "percent": 19
         },
         {
@@ -6196,7 +6196,7 @@
           "id": "ja-11",
           "lang": "ja",
           "index": 10,
-          "score": 0.0865,
+          "score": 0.0864,
           "percent": 9
         }
       ]
@@ -6221,6 +6221,13 @@
       "tokens": "体調 調は は大 大丈 丈夫 夫で です 몸 상태는 괜찮아요 taicho wa daijobu desu 心配 配し しな ない いで でく くだ ださ さい 는 상태 괜찮다는 뜻이에요 たい いち ちょ ょう だい いじ じょ うぶ shinpai shinaide kudasai 걱정하지 마세요 大丈夫",
       "similar": [
         {
+          "id": "ja-44",
+          "lang": "ja",
+          "index": 43,
+          "score": 0.1169,
+          "percent": 12
+        },
+        {
           "id": "ja-80",
           "lang": "ja",
           "index": 79,
@@ -6228,17 +6235,10 @@
           "percent": 12
         },
         {
-          "id": "ja-44",
-          "lang": "ja",
-          "index": 43,
-          "score": 0.1167,
-          "percent": 12
-        },
-        {
           "id": "ch-05",
           "lang": "ch",
           "index": 4,
-          "score": 0.0759,
+          "score": 0.0765,
           "percent": 8
         },
         {
@@ -6294,7 +6294,7 @@
           "id": "ja-08",
           "lang": "ja",
           "index": 7,
-          "score": 0.1934,
+          "score": 0.1935,
           "percent": 19
         },
         {
@@ -6308,7 +6308,7 @@
           "id": "ja-09",
           "lang": "ja",
           "index": 8,
-          "score": 0.0865,
+          "score": 0.0864,
           "percent": 9
         }
       ]
@@ -6336,35 +6336,35 @@
           "id": "ja-57",
           "lang": "ja",
           "index": 56,
-          "score": 0.4312,
+          "score": 0.4292,
           "percent": 43
         },
         {
           "id": "ja-38",
           "lang": "ja",
           "index": 37,
-          "score": 0.1217,
+          "score": 0.122,
           "percent": 12
         },
         {
           "id": "ja-14",
           "lang": "ja",
           "index": 13,
-          "score": 0.1168,
+          "score": 0.1171,
           "percent": 12
         },
         {
           "id": "ja-02",
           "lang": "ja",
           "index": 1,
-          "score": 0.1168,
+          "score": 0.1171,
           "percent": 12
         },
         {
           "id": "ja-15",
           "lang": "ja",
           "index": 14,
-          "score": 0.1099,
+          "score": 0.1101,
           "percent": 11
         }
       ]
@@ -6392,14 +6392,14 @@
           "id": "ja-38",
           "lang": "ja",
           "index": 37,
-          "score": 0.3037,
+          "score": 0.3039,
           "percent": 30
         },
         {
           "id": "ja-37",
           "lang": "ja",
           "index": 36,
-          "score": 0.1175,
+          "score": 0.1176,
           "percent": 12
         },
         {
@@ -6448,21 +6448,21 @@
           "id": "ja-15",
           "lang": "ja",
           "index": 14,
-          "score": 0.1519,
+          "score": 0.152,
           "percent": 15
         },
         {
           "id": "ja-02",
           "lang": "ja",
           "index": 1,
-          "score": 0.1295,
+          "score": 0.1292,
           "percent": 13
         },
         {
           "id": "ja-12",
           "lang": "ja",
           "index": 11,
-          "score": 0.1168,
+          "score": 0.1171,
           "percent": 12
         },
         {
@@ -6476,7 +6476,7 @@
           "id": "ja-57",
           "lang": "ja",
           "index": 56,
-          "score": 0.0926,
+          "score": 0.0927,
           "percent": 9
         }
       ]
@@ -6511,28 +6511,28 @@
           "id": "ja-05",
           "lang": "ja",
           "index": 4,
-          "score": 0.2549,
+          "score": 0.2548,
           "percent": 25
         },
         {
           "id": "ja-71",
           "lang": "ja",
           "index": 70,
-          "score": 0.1765,
+          "score": 0.1766,
           "percent": 18
         },
         {
           "id": "ja-06",
           "lang": "ja",
           "index": 5,
-          "score": 0.1566,
+          "score": 0.1567,
           "percent": 16
         },
         {
           "id": "ja-14",
           "lang": "ja",
           "index": 13,
-          "score": 0.1519,
+          "score": 0.152,
           "percent": 15
         }
       ]
@@ -6560,35 +6560,35 @@
           "id": "ja-02",
           "lang": "ja",
           "index": 1,
-          "score": 0.2118,
+          "score": 0.2117,
           "percent": 21
         },
         {
           "id": "ja-18",
           "lang": "ja",
           "index": 17,
-          "score": 0.0876,
+          "score": 0.0877,
           "percent": 9
         },
         {
           "id": "ja-01",
           "lang": "ja",
           "index": 0,
-          "score": 0.0727,
+          "score": 0.0728,
           "percent": 7
         },
         {
           "id": "ja-15",
           "lang": "ja",
           "index": 14,
-          "score": 0.0672,
+          "score": 0.0673,
           "percent": 7
         },
         {
           "id": "ja-13",
           "lang": "ja",
           "index": 12,
-          "score": 0.0656,
+          "score": 0.0657,
           "percent": 7
         }
       ]
@@ -6637,14 +6637,14 @@
           "id": "ja-37",
           "lang": "ja",
           "index": 36,
-          "score": 0.0578,
+          "score": 0.0579,
           "percent": 6
         },
         {
           "id": "ja-44",
           "lang": "ja",
           "index": 43,
-          "score": 0.0531,
+          "score": 0.0532,
           "percent": 5
         }
       ]
@@ -6680,7 +6680,7 @@
           "id": "ja-19",
           "lang": "ja",
           "index": 18,
-          "score": 0.2199,
+          "score": 0.22,
           "percent": 22
         },
         {
@@ -6694,14 +6694,14 @@
           "id": "ja-05",
           "lang": "ja",
           "index": 4,
-          "score": 0.1815,
+          "score": 0.1814,
           "percent": 18
         },
         {
           "id": "ja-35",
           "lang": "ja",
           "index": 34,
-          "score": 0.1742,
+          "score": 0.1743,
           "percent": 17
         }
       ]
@@ -6730,14 +6730,14 @@
           "id": "ja-30",
           "lang": "ja",
           "index": 29,
-          "score": 0.5523,
+          "score": 0.5524,
           "percent": 55
         },
         {
           "id": "ja-18",
           "lang": "ja",
           "index": 17,
-          "score": 0.2199,
+          "score": 0.22,
           "percent": 22
         },
         {
@@ -6751,7 +6751,7 @@
           "id": "ja-02",
           "lang": "ja",
           "index": 1,
-          "score": 0.1319,
+          "score": 0.1318,
           "percent": 13
         },
         {
@@ -6808,14 +6808,14 @@
           "id": "ja-12",
           "lang": "ja",
           "index": 11,
-          "score": 0.0888,
+          "score": 0.089,
           "percent": 9
         },
         {
           "id": "ja-02",
           "lang": "ja",
           "index": 1,
-          "score": 0.0784,
+          "score": 0.0785,
           "percent": 8
         }
       ]
@@ -6843,7 +6843,7 @@
           "id": "ja-77",
           "lang": "ja",
           "index": 76,
-          "score": 0.1787,
+          "score": 0.1781,
           "percent": 18
         },
         {
@@ -6857,7 +6857,7 @@
           "id": "ja-19",
           "lang": "ja",
           "index": 18,
-          "score": 0.0888,
+          "score": 0.0887,
           "percent": 9
         },
         {
@@ -6927,7 +6927,7 @@
           "id": "ja-12",
           "lang": "ja",
           "index": 11,
-          "score": 0.109,
+          "score": 0.1093,
           "percent": 11
         }
       ]
@@ -6955,21 +6955,21 @@
           "id": "ja-01",
           "lang": "ja",
           "index": 0,
-          "score": 0.3603,
+          "score": 0.3612,
           "percent": 36
         },
         {
           "id": "ja-58",
           "lang": "ja",
           "index": 57,
-          "score": 0.1647,
+          "score": 0.1648,
           "percent": 16
         },
         {
           "id": "ja-59",
           "lang": "ja",
           "index": 58,
-          "score": 0.1513,
+          "score": 0.1514,
           "percent": 15
         },
         {
@@ -7018,7 +7018,7 @@
           "id": "ja-45",
           "lang": "ja",
           "index": 44,
-          "score": 0.0868,
+          "score": 0.0869,
           "percent": 9
         },
         {
@@ -7039,7 +7039,7 @@
           "id": "ja-02",
           "lang": "ja",
           "index": 1,
-          "score": 0.0777,
+          "score": 0.0776,
           "percent": 8
         }
       ]
@@ -7067,7 +7067,7 @@
           "id": "ja-31",
           "lang": "ja",
           "index": 30,
-          "score": 0.17,
+          "score": 0.1701,
           "percent": 17
         },
         {
@@ -7081,7 +7081,7 @@
           "id": "ja-29",
           "lang": "ja",
           "index": 28,
-          "score": 0.1298,
+          "score": 0.1299,
           "percent": 13
         },
         {
@@ -7123,7 +7123,7 @@
           "id": "ja-27",
           "lang": "ja",
           "index": 26,
-          "score": 0.4379,
+          "score": 0.438,
           "percent": 44
         },
         {
@@ -7179,7 +7179,7 @@
           "id": "ja-26",
           "lang": "ja",
           "index": 25,
-          "score": 0.4379,
+          "score": 0.438,
           "percent": 44
         },
         {
@@ -7200,7 +7200,7 @@
           "id": "ja-32",
           "lang": "ja",
           "index": 31,
-          "score": 0.1657,
+          "score": 0.1658,
           "percent": 17
         },
         {
@@ -7235,7 +7235,7 @@
           "id": "ja-32",
           "lang": "ja",
           "index": 31,
-          "score": 0.1295,
+          "score": 0.1296,
           "percent": 13
         },
         {
@@ -7305,7 +7305,7 @@
           "id": "ja-25",
           "lang": "ja",
           "index": 24,
-          "score": 0.1298,
+          "score": 0.1299,
           "percent": 13
         },
         {
@@ -7347,7 +7347,7 @@
           "id": "ja-19",
           "lang": "ja",
           "index": 18,
-          "score": 0.5523,
+          "score": 0.5524,
           "percent": 55
         },
         {
@@ -7403,14 +7403,14 @@
           "id": "ja-25",
           "lang": "ja",
           "index": 24,
-          "score": 0.17,
+          "score": 0.1701,
           "percent": 17
         },
         {
           "id": "ja-34",
           "lang": "ja",
           "index": 33,
-          "score": 0.1597,
+          "score": 0.1598,
           "percent": 16
         },
         {
@@ -7459,14 +7459,14 @@
           "id": "ja-33",
           "lang": "ja",
           "index": 32,
-          "score": 0.2087,
+          "score": 0.2088,
           "percent": 21
         },
         {
           "id": "en-55",
           "lang": "en",
           "index": 54,
-          "score": 0.1878,
+          "score": 0.1879,
           "percent": 19
         },
         {
@@ -7480,7 +7480,7 @@
           "id": "ja-27",
           "lang": "ja",
           "index": 26,
-          "score": 0.1657,
+          "score": 0.1658,
           "percent": 17
         },
         {
@@ -7522,7 +7522,7 @@
           "id": "ja-32",
           "lang": "ja",
           "index": 31,
-          "score": 0.2087,
+          "score": 0.2088,
           "percent": 21
         },
         {
@@ -7571,14 +7571,14 @@
           "id": "ja-35",
           "lang": "ja",
           "index": 34,
-          "score": 0.1917,
+          "score": 0.1918,
           "percent": 19
         },
         {
           "id": "ja-31",
           "lang": "ja",
           "index": 30,
-          "score": 0.1597,
+          "score": 0.1598,
           "percent": 16
         },
         {
@@ -7592,7 +7592,7 @@
           "id": "ja-32",
           "lang": "ja",
           "index": 31,
-          "score": 0.1293,
+          "score": 0.1294,
           "percent": 13
         },
         {
@@ -7627,14 +7627,14 @@
           "id": "ja-34",
           "lang": "ja",
           "index": 33,
-          "score": 0.1917,
+          "score": 0.1918,
           "percent": 19
         },
         {
           "id": "ja-18",
           "lang": "ja",
           "index": 17,
-          "score": 0.1742,
+          "score": 0.1743,
           "percent": 17
         },
         {
@@ -7739,7 +7739,7 @@
           "id": "ja-38",
           "lang": "ja",
           "index": 37,
-          "score": 0.1421,
+          "score": 0.1423,
           "percent": 14
         },
         {
@@ -7753,7 +7753,7 @@
           "id": "ja-13",
           "lang": "ja",
           "index": 12,
-          "score": 0.1175,
+          "score": 0.1176,
           "percent": 12
         },
         {
@@ -7767,7 +7767,7 @@
           "id": "ja-02",
           "lang": "ja",
           "index": 1,
-          "score": 0.085,
+          "score": 0.0851,
           "percent": 9
         }
       ]
@@ -7795,35 +7795,35 @@
           "id": "ja-13",
           "lang": "ja",
           "index": 12,
-          "score": 0.3037,
+          "score": 0.3039,
           "percent": 30
         },
         {
           "id": "ja-02",
           "lang": "ja",
           "index": 1,
-          "score": 0.1921,
+          "score": 0.1923,
           "percent": 19
         },
         {
           "id": "ja-37",
           "lang": "ja",
           "index": 36,
-          "score": 0.1421,
+          "score": 0.1423,
           "percent": 14
         },
         {
           "id": "ja-57",
           "lang": "ja",
           "index": 56,
-          "score": 0.1245,
+          "score": 0.1241,
           "percent": 12
         },
         {
           "id": "ja-12",
           "lang": "ja",
           "index": 11,
-          "score": 0.1217,
+          "score": 0.122,
           "percent": 12
         }
       ]
@@ -7858,7 +7858,7 @@
           "id": "ja-01",
           "lang": "ja",
           "index": 0,
-          "score": 0.0633,
+          "score": 0.0635,
           "percent": 6
         },
         {
@@ -7879,7 +7879,7 @@
           "id": "ja-58",
           "lang": "ja",
           "index": 57,
-          "score": 0.0499,
+          "score": 0.05,
           "percent": 5
         }
       ]
@@ -7907,7 +7907,7 @@
           "id": "ja-14",
           "lang": "ja",
           "index": 13,
-          "score": 0.0673,
+          "score": 0.0671,
           "percent": 7
         },
         {
@@ -7963,7 +7963,7 @@
           "id": "ja-03",
           "lang": "ja",
           "index": 2,
-          "score": 0.0926,
+          "score": 0.0927,
           "percent": 9
         },
         {
@@ -7984,7 +7984,7 @@
           "id": "ja-33",
           "lang": "ja",
           "index": 32,
-          "score": 0.0514,
+          "score": 0.0515,
           "percent": 5
         },
         {
@@ -8019,7 +8019,7 @@
           "id": "ja-03",
           "lang": "ja",
           "index": 2,
-          "score": 0.0877,
+          "score": 0.0878,
           "percent": 9
         },
         {
@@ -8040,13 +8040,13 @@
           "id": "ja-02",
           "lang": "ja",
           "index": 1,
-          "score": 0.043,
+          "score": 0.0431,
           "percent": 4
         },
         {
-          "id": "ja-41",
+          "id": "ja-57",
           "lang": "ja",
-          "index": 40,
+          "index": 56,
           "score": 0.0428,
           "percent": 4
         }
@@ -8082,7 +8082,7 @@
           "id": "ja-06",
           "lang": "ja",
           "index": 5,
-          "score": 0.0589,
+          "score": 0.059,
           "percent": 6
         },
         {
@@ -8131,35 +8131,35 @@
           "id": "ja-50",
           "lang": "ja",
           "index": 49,
-          "score": 0.1824,
+          "score": 0.1828,
           "percent": 18
         },
         {
           "id": "ja-85",
           "lang": "ja",
           "index": 84,
-          "score": 0.1269,
+          "score": 0.1272,
           "percent": 13
         },
         {
           "id": "ja-80",
           "lang": "ja",
           "index": 79,
-          "score": 0.1259,
+          "score": 0.1262,
           "percent": 13
         },
         {
           "id": "ja-10",
           "lang": "ja",
           "index": 9,
-          "score": 0.1167,
+          "score": 0.1169,
           "percent": 12
         },
         {
           "id": "ja-48",
           "lang": "ja",
           "index": 47,
-          "score": 0.0796,
+          "score": 0.0798,
           "percent": 8
         }
       ]
@@ -8187,7 +8187,7 @@
           "id": "ja-07",
           "lang": "ja",
           "index": 6,
-          "score": 0.2018,
+          "score": 0.2019,
           "percent": 20
         },
         {
@@ -8257,14 +8257,14 @@
           "id": "ja-82",
           "lang": "ja",
           "index": 81,
-          "score": 0.1048,
+          "score": 0.1047,
           "percent": 10
         },
         {
           "id": "ja-77",
           "lang": "ja",
           "index": 76,
-          "score": 0.0793,
+          "score": 0.0794,
           "percent": 8
         },
         {
@@ -8313,7 +8313,7 @@
           "id": "ja-08",
           "lang": "ja",
           "index": 7,
-          "score": 0.1874,
+          "score": 0.1875,
           "percent": 19
         },
         {
@@ -8355,14 +8355,14 @@
           "id": "ja-44",
           "lang": "ja",
           "index": 43,
-          "score": 0.0796,
+          "score": 0.0798,
           "percent": 8
         },
         {
           "id": "ja-03",
           "lang": "ja",
           "index": 2,
-          "score": 0.0662,
+          "score": 0.0663,
           "percent": 7
         },
         {
@@ -8376,7 +8376,7 @@
           "id": "ja-57",
           "lang": "ja",
           "index": 56,
-          "score": 0.0627,
+          "score": 0.0629,
           "percent": 6
         },
         {
@@ -8467,7 +8467,7 @@
           "id": "ja-44",
           "lang": "ja",
           "index": 43,
-          "score": 0.1824,
+          "score": 0.1828,
           "percent": 18
         },
         {
@@ -8495,7 +8495,7 @@
           "id": "ja-52",
           "lang": "ja",
           "index": 51,
-          "score": 0.0746,
+          "score": 0.0745,
           "percent": 7
         }
       ]
@@ -8530,14 +8530,14 @@
           "id": "ja-55",
           "lang": "ja",
           "index": 54,
-          "score": 0.0533,
+          "score": 0.0534,
           "percent": 5
         },
         {
           "id": "ja-53",
           "lang": "ja",
           "index": 52,
-          "score": 0.0502,
+          "score": 0.0501,
           "percent": 5
         },
         {
@@ -8551,7 +8551,7 @@
           "id": "ja-50",
           "lang": "ja",
           "index": 49,
-          "score": 0.0448,
+          "score": 0.0447,
           "percent": 4
         }
       ]
@@ -8579,35 +8579,35 @@
           "id": "ja-50",
           "lang": "ja",
           "index": 49,
-          "score": 0.0746,
+          "score": 0.0745,
           "percent": 7
         },
         {
           "id": "ja-55",
           "lang": "ja",
           "index": 54,
-          "score": 0.0624,
+          "score": 0.0623,
           "percent": 6
         },
         {
           "id": "ja-56",
           "lang": "ja",
           "index": 55,
-          "score": 0.0489,
+          "score": 0.0488,
           "percent": 5
         },
         {
           "id": "ja-58",
           "lang": "ja",
           "index": 57,
-          "score": 0.0463,
+          "score": 0.046,
           "percent": 5
         },
         {
           "id": "ja-06",
           "lang": "ja",
           "index": 5,
-          "score": 0.0415,
+          "score": 0.0416,
           "percent": 4
         }
       ]
@@ -8656,7 +8656,7 @@
           "id": "ja-51",
           "lang": "ja",
           "index": 50,
-          "score": 0.0502,
+          "score": 0.0501,
           "percent": 5
         },
         {
@@ -8698,7 +8698,7 @@
           "id": "ja-85",
           "lang": "ja",
           "index": 84,
-          "score": 0.0839,
+          "score": 0.0838,
           "percent": 8
         },
         {
@@ -8712,7 +8712,7 @@
           "id": "ja-62",
           "lang": "ja",
           "index": 61,
-          "score": 0.0704,
+          "score": 0.0705,
           "percent": 7
         },
         {
@@ -8754,21 +8754,21 @@
           "id": "ja-33",
           "lang": "ja",
           "index": 32,
-          "score": 0.0744,
+          "score": 0.0743,
           "percent": 7
         },
         {
           "id": "ja-06",
           "lang": "ja",
           "index": 5,
-          "score": 0.0661,
+          "score": 0.0662,
           "percent": 7
         },
         {
           "id": "ja-52",
           "lang": "ja",
           "index": 51,
-          "score": 0.0624,
+          "score": 0.0623,
           "percent": 6
         },
         {
@@ -8800,13 +8800,6 @@
       "tokens": "にぎ ぎる 握る 쥐다 주무르다 nigiru 職人 人が が手 手で で寿 寿司 司を をに ぎり りま ます sushiman japanese 니기리 스시처럼 손으로 밥을 꾹 쥐어 모양을 잡을 때 써요 握り shokunin ga te de sushi o nigirimasu 장인이 초밥을 쥐어요",
       "similar": [
         {
-          "id": "ja-58",
-          "lang": "ja",
-          "index": 57,
-          "score": 0.0559,
-          "percent": 6
-        },
-        {
           "id": "ja-45",
           "lang": "ja",
           "index": 44,
@@ -8814,10 +8807,17 @@
           "percent": 6
         },
         {
+          "id": "ja-58",
+          "lang": "ja",
+          "index": 57,
+          "score": 0.0557,
+          "percent": 6
+        },
+        {
           "id": "ja-55",
           "lang": "ja",
           "index": 54,
-          "score": 0.0553,
+          "score": 0.0552,
           "percent": 6
         },
         {
@@ -8831,7 +8831,7 @@
           "id": "ja-52",
           "lang": "ja",
           "index": 51,
-          "score": 0.0489,
+          "score": 0.0488,
           "percent": 5
         }
       ]
@@ -8859,35 +8859,35 @@
           "id": "ja-12",
           "lang": "ja",
           "index": 11,
-          "score": 0.4312,
+          "score": 0.4292,
           "percent": 43
         },
         {
           "id": "ja-38",
           "lang": "ja",
           "index": 37,
-          "score": 0.1245,
+          "score": 0.1241,
           "percent": 12
         },
         {
           "id": "ja-02",
           "lang": "ja",
           "index": 1,
-          "score": 0.0994,
+          "score": 0.0995,
           "percent": 10
         },
         {
           "id": "ja-14",
           "lang": "ja",
           "index": 13,
-          "score": 0.0926,
+          "score": 0.0927,
           "percent": 9
         },
         {
           "id": "ja-15",
           "lang": "ja",
           "index": 14,
-          "score": 0.0863,
+          "score": 0.0866,
           "percent": 9
         }
       ]
@@ -8922,28 +8922,28 @@
           "id": "ja-01",
           "lang": "ja",
           "index": 0,
-          "score": 0.1972,
+          "score": 0.1977,
           "percent": 20
         },
         {
           "id": "ja-23",
           "lang": "ja",
           "index": 22,
-          "score": 0.1647,
+          "score": 0.1648,
           "percent": 16
         },
         {
           "id": "ja-56",
           "lang": "ja",
           "index": 55,
-          "score": 0.0559,
+          "score": 0.0557,
           "percent": 6
         },
         {
           "id": "ja-57",
           "lang": "ja",
           "index": 56,
-          "score": 0.0526,
+          "score": 0.0525,
           "percent": 5
         }
       ]
@@ -8978,28 +8978,28 @@
           "id": "ja-01",
           "lang": "ja",
           "index": 0,
-          "score": 0.1803,
+          "score": 0.1808,
           "percent": 18
         },
         {
           "id": "ja-23",
           "lang": "ja",
           "index": 22,
-          "score": 0.1513,
+          "score": 0.1514,
           "percent": 15
         },
         {
           "id": "ja-21",
           "lang": "ja",
           "index": 20,
-          "score": 0.0736,
+          "score": 0.0734,
           "percent": 7
         },
         {
           "id": "ja-47",
           "lang": "ja",
           "index": 46,
-          "score": 0.0497,
+          "score": 0.0498,
           "percent": 5
         }
       ]
@@ -9027,7 +9027,7 @@
           "id": "ja-14",
           "lang": "ja",
           "index": 13,
-          "score": 0.0668,
+          "score": 0.0666,
           "percent": 7
         },
         {
@@ -9041,7 +9041,7 @@
           "id": "ja-31",
           "lang": "ja",
           "index": 30,
-          "score": 0.0596,
+          "score": 0.0597,
           "percent": 6
         },
         {
@@ -9139,35 +9139,35 @@
           "id": "ja-65",
           "lang": "ja",
           "index": 64,
-          "score": 0.1186,
+          "score": 0.1187,
           "percent": 12
         },
         {
           "id": "ja-63",
           "lang": "ja",
           "index": 62,
-          "score": 0.1017,
+          "score": 0.1018,
           "percent": 10
         },
         {
           "id": "ja-64",
           "lang": "ja",
           "index": 63,
-          "score": 0.0741,
+          "score": 0.0742,
           "percent": 7
         },
         {
           "id": "ja-54",
           "lang": "ja",
           "index": 53,
-          "score": 0.0704,
+          "score": 0.0705,
           "percent": 7
         },
         {
           "id": "ja-67",
           "lang": "ja",
           "index": 66,
-          "score": 0.0693,
+          "score": 0.0694,
           "percent": 7
         }
       ]
@@ -9202,28 +9202,28 @@
           "id": "ja-62",
           "lang": "ja",
           "index": 61,
-          "score": 0.1017,
+          "score": 0.1018,
           "percent": 10
         },
         {
           "id": "ja-24",
           "lang": "ja",
           "index": 23,
-          "score": 0.0764,
+          "score": 0.0765,
           "percent": 8
         },
         {
           "id": "ja-02",
           "lang": "ja",
           "index": 1,
-          "score": 0.0746,
+          "score": 0.0747,
           "percent": 7
         },
         {
           "id": "ja-21",
           "lang": "ja",
           "index": 20,
-          "score": 0.0644,
+          "score": 0.0645,
           "percent": 6
         }
       ]
@@ -9258,21 +9258,21 @@
           "id": "ja-62",
           "lang": "ja",
           "index": 61,
-          "score": 0.0741,
+          "score": 0.0742,
           "percent": 7
         },
         {
           "id": "ja-84",
           "lang": "ja",
           "index": 83,
-          "score": 0.0441,
+          "score": 0.044,
           "percent": 4
         },
         {
           "id": "ja-60",
           "lang": "ja",
           "index": 59,
-          "score": 0.043,
+          "score": 0.0431,
           "percent": 4
         },
         {
@@ -9314,14 +9314,14 @@
           "id": "ja-62",
           "lang": "ja",
           "index": 61,
-          "score": 0.1186,
+          "score": 0.1187,
           "percent": 12
         },
         {
           "id": "ja-77",
           "lang": "ja",
           "index": 76,
-          "score": 0.0899,
+          "score": 0.09,
           "percent": 9
         },
         {
@@ -9384,7 +9384,7 @@
           "id": "ja-28",
           "lang": "ja",
           "index": 27,
-          "score": 0.0483,
+          "score": 0.0484,
           "percent": 5
         },
         {
@@ -9426,14 +9426,14 @@
           "id": "ja-62",
           "lang": "ja",
           "index": 61,
-          "score": 0.0693,
+          "score": 0.0694,
           "percent": 7
         },
         {
           "id": "ja-65",
           "lang": "ja",
           "index": 64,
-          "score": 0.0631,
+          "score": 0.0632,
           "percent": 6
         },
         {
@@ -9482,7 +9482,7 @@
           "id": "ja-20",
           "lang": "ja",
           "index": 19,
-          "score": 0.0416,
+          "score": 0.0417,
           "percent": 4
         },
         {
@@ -9552,14 +9552,14 @@
           "id": "ja-24",
           "lang": "ja",
           "index": 23,
-          "score": 0.0496,
+          "score": 0.0497,
           "percent": 5
         },
         {
           "id": "ja-06",
           "lang": "ja",
           "index": 5,
-          "score": 0.0466,
+          "score": 0.0467,
           "percent": 5
         }
       ]
@@ -9587,14 +9587,14 @@
           "id": "ja-84",
           "lang": "ja",
           "index": 83,
-          "score": 0.0702,
+          "score": 0.0703,
           "percent": 7
         },
         {
           "id": "ja-04",
           "lang": "ja",
           "index": 3,
-          "score": 0.0687,
+          "score": 0.0688,
           "percent": 7
         },
         {
@@ -9643,14 +9643,14 @@
           "id": "ja-15",
           "lang": "ja",
           "index": 14,
-          "score": 0.1765,
+          "score": 0.1766,
           "percent": 18
         },
         {
           "id": "ja-18",
           "lang": "ja",
           "index": 17,
-          "score": 0.1238,
+          "score": 0.1239,
           "percent": 12
         },
         {
@@ -9713,7 +9713,7 @@
           "id": "ja-67",
           "lang": "ja",
           "index": 66,
-          "score": 0.0494,
+          "score": 0.0495,
           "percent": 5
         },
         {
@@ -9783,7 +9783,7 @@
           "id": "ja-85",
           "lang": "ja",
           "index": 84,
-          "score": 0.058,
+          "score": 0.0581,
           "percent": 6
         }
       ]
@@ -9811,14 +9811,14 @@
           "id": "ja-06",
           "lang": "ja",
           "index": 5,
-          "score": 0.0847,
+          "score": 0.0848,
           "percent": 8
         },
         {
           "id": "ja-50",
           "lang": "ja",
           "index": 49,
-          "score": 0.0657,
+          "score": 0.0658,
           "percent": 7
         },
         {
@@ -9874,7 +9874,7 @@
           "id": "ja-12",
           "lang": "ja",
           "index": 11,
-          "score": 0.0716,
+          "score": 0.0717,
           "percent": 7
         },
         {
@@ -9888,7 +9888,7 @@
           "id": "ja-06",
           "lang": "ja",
           "index": 5,
-          "score": 0.0538,
+          "score": 0.0539,
           "percent": 5
         },
         {
@@ -9937,7 +9937,7 @@
           "id": "ja-12",
           "lang": "ja",
           "index": 11,
-          "score": 0.0341,
+          "score": 0.0342,
           "percent": 3
         },
         {
@@ -9979,28 +9979,28 @@
           "id": "ja-21",
           "lang": "ja",
           "index": 20,
-          "score": 0.1787,
+          "score": 0.1781,
           "percent": 18
         },
         {
           "id": "ja-65",
           "lang": "ja",
           "index": 64,
-          "score": 0.0899,
+          "score": 0.09,
           "percent": 9
         },
         {
           "id": "ja-46",
           "lang": "ja",
           "index": 45,
-          "score": 0.0793,
+          "score": 0.0794,
           "percent": 8
         },
         {
           "id": "ja-20",
           "lang": "ja",
           "index": 19,
-          "score": 0.0463,
+          "score": 0.0462,
           "percent": 5
         },
         {
@@ -10042,7 +10042,7 @@
           "id": "ja-84",
           "lang": "ja",
           "index": 83,
-          "score": 0.0575,
+          "score": 0.0576,
           "percent": 6
         },
         {
@@ -10056,7 +10056,7 @@
           "id": "ja-06",
           "lang": "ja",
           "index": 5,
-          "score": 0.0469,
+          "score": 0.047,
           "percent": 5
         },
         {
@@ -10112,7 +10112,7 @@
           "id": "ja-03",
           "lang": "ja",
           "index": 2,
-          "score": 0.0598,
+          "score": 0.0599,
           "percent": 6
         },
         {
@@ -10147,7 +10147,7 @@
           "id": "ja-44",
           "lang": "ja",
           "index": 43,
-          "score": 0.1259,
+          "score": 0.1262,
           "percent": 13
         },
         {
@@ -10203,7 +10203,7 @@
           "id": "ja-18",
           "lang": "ja",
           "index": 17,
-          "score": 0.1443,
+          "score": 0.1444,
           "percent": 14
         },
         {
@@ -10259,14 +10259,14 @@
           "id": "ja-46",
           "lang": "ja",
           "index": 45,
-          "score": 0.1048,
+          "score": 0.1047,
           "percent": 10
         },
         {
           "id": "ja-45",
           "lang": "ja",
           "index": 44,
-          "score": 0.0629,
+          "score": 0.063,
           "percent": 6
         },
         {
@@ -10336,14 +10336,14 @@
           "id": "ja-16",
           "lang": "ja",
           "index": 15,
-          "score": 0.0312,
+          "score": 0.0313,
           "percent": 3
         },
         {
           "id": "ja-06",
           "lang": "ja",
           "index": 5,
-          "score": 0.0307,
+          "score": 0.0308,
           "percent": 3
         }
       ]
@@ -10378,7 +10378,7 @@
           "id": "ja-70",
           "lang": "ja",
           "index": 69,
-          "score": 0.0702,
+          "score": 0.0703,
           "percent": 7
         },
         {
@@ -10392,7 +10392,7 @@
           "id": "ja-78",
           "lang": "ja",
           "index": 77,
-          "score": 0.0575,
+          "score": 0.0576,
           "percent": 6
         },
         {
@@ -10427,7 +10427,7 @@
           "id": "ja-44",
           "lang": "ja",
           "index": 43,
-          "score": 0.1269,
+          "score": 0.1272,
           "percent": 13
         },
         {
@@ -10448,7 +10448,7 @@
           "id": "ja-54",
           "lang": "ja",
           "index": 53,
-          "score": 0.0839,
+          "score": 0.0838,
           "percent": 8
         },
         {
@@ -10490,7 +10490,7 @@
           "id": "ja-04",
           "lang": "ja",
           "index": 3,
-          "score": 0.0684,
+          "score": 0.0685,
           "percent": 7
         },
         {
@@ -10511,7 +10511,7 @@
           "id": "ja-05",
           "lang": "ja",
           "index": 4,
-          "score": 0.0495,
+          "score": 0.0496,
           "percent": 5
         }
       ]
@@ -10541,35 +10541,35 @@
           "id": "ch-02",
           "lang": "ch",
           "index": 1,
-          "score": 0.1399,
+          "score": 0.1404,
           "percent": 14
         },
         {
           "id": "ja-38",
           "lang": "ja",
           "index": 37,
-          "score": 0.0676,
+          "score": 0.068,
           "percent": 7
         },
         {
           "id": "ja-13",
           "lang": "ja",
           "index": 12,
-          "score": 0.0663,
+          "score": 0.0666,
           "percent": 7
         },
         {
           "id": "ja-47",
           "lang": "ja",
           "index": 46,
-          "score": 0.0583,
+          "score": 0.0586,
           "percent": 6
         },
         {
           "id": "ch-03",
           "lang": "ch",
           "index": 2,
-          "score": 0.0582,
+          "score": 0.0574,
           "percent": 6
         }
       ]
@@ -10597,21 +10597,21 @@
           "id": "ch-01",
           "lang": "ch",
           "index": 0,
-          "score": 0.1399,
+          "score": 0.1404,
           "percent": 14
         },
         {
           "id": "ch-13",
           "lang": "ch",
           "index": 12,
-          "score": 0.1283,
+          "score": 0.1282,
           "percent": 13
         },
         {
           "id": "ch-03",
           "lang": "ch",
           "index": 2,
-          "score": 0.0556,
+          "score": 0.0554,
           "percent": 6
         },
         {
@@ -10625,7 +10625,7 @@
           "id": "ch-22",
           "lang": "ch",
           "index": 21,
-          "score": 0.0259,
+          "score": 0.0258,
           "percent": 3
         }
       ]
@@ -10660,28 +10660,28 @@
           "id": "ch-07",
           "lang": "ch",
           "index": 6,
-          "score": 0.1044,
+          "score": 0.1047,
           "percent": 10
         },
         {
           "id": "ch-09",
           "lang": "ch",
           "index": 8,
-          "score": 0.0855,
-          "percent": 9
+          "score": 0.0842,
+          "percent": 8
         },
         {
           "id": "ch-01",
           "lang": "ch",
           "index": 0,
-          "score": 0.0582,
+          "score": 0.0574,
           "percent": 6
         },
         {
           "id": "ch-02",
           "lang": "ch",
           "index": 1,
-          "score": 0.0556,
+          "score": 0.0554,
           "percent": 6
         }
       ]
@@ -10709,35 +10709,35 @@
           "id": "ch-07",
           "lang": "ch",
           "index": 6,
-          "score": 0.1495,
+          "score": 0.1502,
           "percent": 15
         },
         {
           "id": "ch-05",
           "lang": "ch",
           "index": 4,
-          "score": 0.0842,
-          "percent": 8
+          "score": 0.0852,
+          "percent": 9
         },
         {
           "id": "ch-15",
           "lang": "ch",
           "index": 14,
-          "score": 0.0553,
+          "score": 0.0554,
           "percent": 6
         },
         {
           "id": "ch-01",
           "lang": "ch",
           "index": 0,
-          "score": 0.0497,
+          "score": 0.05,
           "percent": 5
         },
         {
           "id": "en-45",
           "lang": "en",
           "index": 44,
-          "score": 0.043,
+          "score": 0.0431,
           "percent": 4
         }
       ]
@@ -10765,36 +10765,36 @@
           "id": "ch-04",
           "lang": "ch",
           "index": 3,
-          "score": 0.0842,
-          "percent": 8
+          "score": 0.0852,
+          "percent": 9
         },
         {
           "id": "ja-10",
           "lang": "ja",
           "index": 9,
-          "score": 0.0759,
+          "score": 0.0765,
           "percent": 8
+        },
+        {
+          "id": "ch-23",
+          "lang": "ch",
+          "index": 22,
+          "score": 0.0612,
+          "percent": 6
         },
         {
           "id": "ch-07",
           "lang": "ch",
           "index": 6,
-          "score": 0.0489,
+          "score": 0.0494,
           "percent": 5
         },
         {
           "id": "ch-03",
           "lang": "ch",
           "index": 2,
-          "score": 0.0479,
+          "score": 0.0483,
           "percent": 5
-        },
-        {
-          "id": "ch-13",
-          "lang": "ch",
-          "index": 12,
-          "score": 0.0431,
-          "percent": 4
         }
       ]
     },
@@ -10828,7 +10828,7 @@
           "id": "ch-15",
           "lang": "ch",
           "index": 14,
-          "score": 0.0422,
+          "score": 0.0423,
           "percent": 4
         },
         {
@@ -10842,14 +10842,14 @@
           "id": "ch-08",
           "lang": "ch",
           "index": 7,
-          "score": 0.0252,
+          "score": 0.0251,
           "percent": 3
         },
         {
           "id": "ch-20",
           "lang": "ch",
           "index": 19,
-          "score": 0.0244,
+          "score": 0.0241,
           "percent": 2
         }
       ]
@@ -10877,35 +10877,35 @@
           "id": "ch-08",
           "lang": "ch",
           "index": 7,
-          "score": 0.2132,
+          "score": 0.2128,
           "percent": 21
         },
         {
           "id": "ch-04",
           "lang": "ch",
           "index": 3,
-          "score": 0.1495,
+          "score": 0.1502,
           "percent": 15
         },
         {
           "id": "ch-03",
           "lang": "ch",
           "index": 2,
-          "score": 0.1044,
+          "score": 0.1047,
           "percent": 10
         },
         {
           "id": "ch-19",
           "lang": "ch",
           "index": 18,
-          "score": 0.1018,
+          "score": 0.1019,
           "percent": 10
         },
         {
           "id": "ch-13",
           "lang": "ch",
           "index": 12,
-          "score": 0.0519,
+          "score": 0.052,
           "percent": 5
         }
       ]
@@ -10933,35 +10933,35 @@
           "id": "ch-07",
           "lang": "ch",
           "index": 6,
-          "score": 0.2132,
+          "score": 0.2128,
           "percent": 21
         },
         {
           "id": "ch-12",
           "lang": "ch",
           "index": 11,
-          "score": 0.0834,
+          "score": 0.0836,
           "percent": 8
         },
         {
           "id": "ch-13",
           "lang": "ch",
           "index": 12,
-          "score": 0.0692,
+          "score": 0.0694,
           "percent": 7
         },
         {
           "id": "ch-15",
           "lang": "ch",
           "index": 14,
-          "score": 0.0471,
+          "score": 0.0472,
           "percent": 5
         },
         {
           "id": "ja-44",
           "lang": "ja",
           "index": 43,
-          "score": 0.0445,
+          "score": 0.0446,
           "percent": 4
         }
       ]
@@ -10989,15 +10989,15 @@
           "id": "ch-13",
           "lang": "ch",
           "index": 12,
-          "score": 0.1036,
+          "score": 0.1037,
           "percent": 10
         },
         {
           "id": "ch-03",
           "lang": "ch",
           "index": 2,
-          "score": 0.0855,
-          "percent": 9
+          "score": 0.0842,
+          "percent": 8
         },
         {
           "id": "en-01",
@@ -11010,7 +11010,7 @@
           "id": "en-02",
           "lang": "en",
           "index": 1,
-          "score": 0.0434,
+          "score": 0.0436,
           "percent": 4
         },
         {
@@ -11052,14 +11052,14 @@
           "id": "ch-01",
           "lang": "ch",
           "index": 0,
-          "score": 0.0514,
+          "score": 0.0516,
           "percent": 5
         },
         {
           "id": "ch-17",
           "lang": "ch",
           "index": 16,
-          "score": 0.0485,
+          "score": 0.0484,
           "percent": 5
         },
         {
@@ -11101,21 +11101,21 @@
           "id": "ch-01",
           "lang": "ch",
           "index": 0,
-          "score": 0.0528,
+          "score": 0.053,
           "percent": 5
         },
         {
           "id": "ch-16",
           "lang": "ch",
           "index": 15,
-          "score": 0.0516,
+          "score": 0.0515,
           "percent": 5
         },
         {
           "id": "ch-21",
           "lang": "ch",
           "index": 20,
-          "score": 0.0398,
+          "score": 0.0397,
           "percent": 4
         },
         {
@@ -11157,14 +11157,14 @@
           "id": "ch-08",
           "lang": "ch",
           "index": 7,
-          "score": 0.0834,
+          "score": 0.0836,
           "percent": 8
         },
         {
           "id": "ch-14",
           "lang": "ch",
           "index": 13,
-          "score": 0.0741,
+          "score": 0.0722,
           "percent": 7
         },
         {
@@ -11178,14 +11178,14 @@
           "id": "ch-07",
           "lang": "ch",
           "index": 6,
-          "score": 0.0428,
+          "score": 0.0429,
           "percent": 4
         },
         {
           "id": "ch-16",
           "lang": "ch",
           "index": 15,
-          "score": 0.0365,
+          "score": 0.0364,
           "percent": 4
         }
       ]
@@ -11213,35 +11213,35 @@
           "id": "ch-02",
           "lang": "ch",
           "index": 1,
-          "score": 0.1283,
+          "score": 0.1282,
           "percent": 13
         },
         {
           "id": "ch-09",
           "lang": "ch",
           "index": 8,
-          "score": 0.1036,
+          "score": 0.1037,
           "percent": 10
         },
         {
           "id": "ch-08",
           "lang": "ch",
           "index": 7,
-          "score": 0.0692,
+          "score": 0.0694,
           "percent": 7
         },
         {
           "id": "ja-44",
           "lang": "ja",
           "index": 43,
-          "score": 0.0662,
+          "score": 0.0663,
           "percent": 7
         },
         {
           "id": "ch-07",
           "lang": "ch",
           "index": 6,
-          "score": 0.0519,
+          "score": 0.052,
           "percent": 5
         }
       ]
@@ -11269,21 +11269,21 @@
           "id": "ch-18",
           "lang": "ch",
           "index": 17,
-          "score": 0.0947,
+          "score": 0.095,
           "percent": 9
         },
         {
           "id": "ch-12",
           "lang": "ch",
           "index": 11,
-          "score": 0.0741,
+          "score": 0.0722,
           "percent": 7
         },
         {
           "id": "ch-01",
           "lang": "ch",
           "index": 0,
-          "score": 0.0451,
+          "score": 0.0453,
           "percent": 5
         },
         {
@@ -11294,10 +11294,10 @@
           "percent": 4
         },
         {
-          "id": "ja-46",
-          "lang": "ja",
-          "index": 45,
-          "score": 0.0297,
+          "id": "ch-23",
+          "lang": "ch",
+          "index": 22,
+          "score": 0.0298,
           "percent": 3
         }
       ]
@@ -11325,7 +11325,7 @@
           "id": "ch-04",
           "lang": "ch",
           "index": 3,
-          "score": 0.0553,
+          "score": 0.0554,
           "percent": 6
         },
         {
@@ -11339,14 +11339,14 @@
           "id": "ch-13",
           "lang": "ch",
           "index": 12,
-          "score": 0.0479,
+          "score": 0.0478,
           "percent": 5
         },
         {
           "id": "ch-08",
           "lang": "ch",
           "index": 7,
-          "score": 0.0471,
+          "score": 0.0472,
           "percent": 5
         },
         {
@@ -11388,14 +11388,14 @@
           "id": "ch-11",
           "lang": "ch",
           "index": 10,
-          "score": 0.0516,
+          "score": 0.0515,
           "percent": 5
         },
         {
           "id": "ch-12",
           "lang": "ch",
           "index": 11,
-          "score": 0.0365,
+          "score": 0.0364,
           "percent": 4
         },
         {
@@ -11409,7 +11409,7 @@
           "id": "ch-17",
           "lang": "ch",
           "index": 16,
-          "score": 0.0266,
+          "score": 0.0265,
           "percent": 3
         }
       ]
@@ -11444,28 +11444,28 @@
           "id": "ch-10",
           "lang": "ch",
           "index": 9,
-          "score": 0.0485,
+          "score": 0.0484,
           "percent": 5
         },
         {
           "id": "ch-21",
           "lang": "ch",
           "index": 20,
-          "score": 0.0463,
+          "score": 0.0462,
           "percent": 5
         },
         {
           "id": "ch-01",
           "lang": "ch",
           "index": 0,
-          "score": 0.0447,
+          "score": 0.045,
           "percent": 4
         },
         {
           "id": "ch-20",
           "lang": "ch",
           "index": 19,
-          "score": 0.0426,
+          "score": 0.0424,
           "percent": 4
         }
       ]
@@ -11493,7 +11493,7 @@
           "id": "ch-14",
           "lang": "ch",
           "index": 13,
-          "score": 0.0947,
+          "score": 0.095,
           "percent": 9
         },
         {
@@ -11507,21 +11507,21 @@
           "id": "ch-01",
           "lang": "ch",
           "index": 0,
-          "score": 0.029,
+          "score": 0.0291,
           "percent": 3
         },
         {
           "id": "ch-22",
           "lang": "ch",
           "index": 21,
-          "score": 0.0241,
+          "score": 0.0238,
           "percent": 2
         },
         {
           "id": "ch-08",
           "lang": "ch",
           "index": 7,
-          "score": 0.0229,
+          "score": 0.0228,
           "percent": 2
         }
       ]
@@ -11549,7 +11549,7 @@
           "id": "ch-20",
           "lang": "ch",
           "index": 19,
-          "score": 0.1408,
+          "score": 0.1407,
           "percent": 14
         },
         {
@@ -11563,14 +11563,14 @@
           "id": "ch-07",
           "lang": "ch",
           "index": 6,
-          "score": 0.1018,
+          "score": 0.1019,
           "percent": 10
         },
         {
           "id": "ch-05",
           "lang": "ch",
           "index": 4,
-          "score": 0.0414,
+          "score": 0.0418,
           "percent": 4
         },
         {
@@ -11605,21 +11605,21 @@
           "id": "ch-19",
           "lang": "ch",
           "index": 18,
-          "score": 0.1408,
+          "score": 0.1407,
           "percent": 14
         },
         {
           "id": "ja-12",
           "lang": "ja",
           "index": 11,
-          "score": 0.0428,
+          "score": 0.0429,
           "percent": 4
         },
         {
           "id": "ch-17",
           "lang": "ch",
           "index": 16,
-          "score": 0.0426,
+          "score": 0.0424,
           "percent": 4
         },
         {
@@ -11633,7 +11633,7 @@
           "id": "ch-01",
           "lang": "ch",
           "index": 0,
-          "score": 0.028,
+          "score": 0.0281,
           "percent": 3
         }
       ]
@@ -11665,13 +11665,6 @@
           "percent": 9
         },
         {
-          "id": "ch-17",
-          "lang": "ch",
-          "index": 16,
-          "score": 0.0463,
-          "percent": 5
-        },
-        {
           "id": "ch-15",
           "lang": "ch",
           "index": 14,
@@ -11679,17 +11672,24 @@
           "percent": 5
         },
         {
+          "id": "ch-17",
+          "lang": "ch",
+          "index": 16,
+          "score": 0.0462,
+          "percent": 5
+        },
+        {
           "id": "en-59",
           "lang": "en",
           "index": 58,
-          "score": 0.0409,
+          "score": 0.041,
           "percent": 4
         },
         {
           "id": "ch-11",
           "lang": "ch",
           "index": 10,
-          "score": 0.0398,
+          "score": 0.0397,
           "percent": 4
         }
       ]
@@ -11724,15 +11724,15 @@
           "id": "ch-01",
           "lang": "ch",
           "index": 0,
-          "score": 0.0542,
+          "score": 0.0523,
           "percent": 5
         },
         {
           "id": "ch-07",
           "lang": "ch",
           "index": 6,
-          "score": 0.0351,
-          "percent": 4
+          "score": 0.0334,
+          "percent": 3
         },
         {
           "id": "en-44",
@@ -11745,7 +11745,63 @@
           "id": "ch-21",
           "lang": "ch",
           "index": 20,
-          "score": 0.0263,
+          "score": 0.0262,
+          "percent": 3
+        }
+      ]
+    },
+    {
+      "id": "ch-23",
+      "lang": "ch",
+      "zh": "刚开始学的时候确实挺难的，万事开头难嘛。",
+      "pinyin": "Gāng kāishǐ xué de shíhou quèshí tǐng nán de, wàn shì kāitóu nán ma.",
+      "meaning": "처음 배울 때는 확실히 좀 어렵지. 원래 뭐든 처음이 제일 어렵잖아.",
+      "explain": "<span class='w'>万事</span>(wàn shì)는 모든 일, <span class='w'>开头</span>(kāitóu)는 시작·처음, <span class='w'>难</span>(nán)은 어렵다예요. <span class='w'>万事开头难</span>은 “어떤 일이든 시작하기가 어렵다, 시작이 가장 어려운 법이다”라는 말로, 새로운 일을 시작하거나 처음 무언가를 배울 때 위로로 건네는 표현이에요. 끝의 <span class='w'>嘛</span>(ma)는 “~잖아”처럼 부드럽게 공감하는 어기조사예요.",
+      "ex": {
+        "zh": "别担心，万事开头难，慢慢来就好。",
+        "pinyin": "Bié dānxīn, wàn shì kāitóu nán, mànman lái jiù hǎo.",
+        "ko": "걱정 마, 뭐든 처음이 제일 어려운 법이야. 천천히 하면 돼."
+      },
+      "source": "Facebook 릴 · 万事开头难 (2026-12-26)",
+      "audio": {
+        "main": "audio/ch-23-main.mp3",
+        "ex": "audio/ch-23-ex.mp3"
+      },
+      "tokens": "刚开 开始 始学 学的 的时 时候 候确 确实 实挺 挺难 难的 万事 事开 开头 头难 难嘛 처음 배울 때는 확실히 좀 어렵지 원래 뭐든 처음이 제일 어렵잖아 gang kaishi xue de shihou shiho queshi ting nan wan shi kaitou kaito ma 别担 担心 慢慢 慢来 来就 就好 는 모든 일 시작 은 어렵다예요 어떤 일이든 시작하기가 어렵다 시작이 가장 어려운 법이다 라는 말로 새로운 일을 시작하거나 무언가를 때 위로로 건네는 표현이에요 끝의 잖아 처럼 부드럽게 공감하는 어기조사예요 难 嘛 bie danxin manman lai jiu hao 걱정 마 법이야 천천히 하면 돼 万事开头难",
+      "similar": [
+        {
+          "id": "ch-05",
+          "lang": "ch",
+          "index": 4,
+          "score": 0.0612,
+          "percent": 6
+        },
+        {
+          "id": "ja-57",
+          "lang": "ja",
+          "index": 56,
+          "score": 0.0385,
+          "percent": 4
+        },
+        {
+          "id": "ch-01",
+          "lang": "ch",
+          "index": 0,
+          "score": 0.0344,
+          "percent": 3
+        },
+        {
+          "id": "ja-12",
+          "lang": "ja",
+          "index": 11,
+          "score": 0.0333,
+          "percent": 3
+        },
+        {
+          "id": "en-59",
+          "lang": "en",
+          "index": 58,
+          "score": 0.0322,
           "percent": 3
         }
       ]
