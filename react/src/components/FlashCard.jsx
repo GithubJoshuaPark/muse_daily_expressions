@@ -108,6 +108,18 @@ export default function FlashCard({
                   <p dangerouslySetInnerHTML={{ __html: card.explain }} />
                 : <p>{card.w}</p>}
             </div>
+            {!!card.grammar && (
+              <div className="section">
+                <h3>문법</h3>
+                <p>{card.grammar}</p>
+              </div>
+            )}
+            {lang !== "en" && !!card.kanji && (
+              <div className="section">
+                <h3>한자</h3>
+                <p className="kanji-line">{card.kanji}</p>
+              </div>
+            )}
             <div className="section" ref={exampleRef}>
               <h3>예문</h3>
               <div>
