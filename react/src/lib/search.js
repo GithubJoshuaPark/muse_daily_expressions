@@ -45,6 +45,7 @@ export function cardFields(l, c) {
     { label: "한글 뜻", text: c.k, weight: 4 },
     { label: "예문", text: c.x, weight: 3 },
     { label: "설명", text: c.w, weight: 2 },
+    { label: "문법", text: c.grammar || "", weight: 2 },
   ];
   if (l === "ja") return [
     { label: "문장", text: c.jp, weight: 6 },
@@ -54,6 +55,8 @@ export function cardFields(l, c) {
     { label: "설명", text: stripTags(c.explain), weight: 2 },
     { label: "예문 로마자", text: c.ex.romaji, weight: 2 },
     { label: "예문 뜻", text: c.ex.ko, weight: 2 },
+    { label: "문법", text: c.grammar || "", weight: 2 },
+    { label: "한자", text: c.kanji || "", weight: 2 },
   ];
   return [
     { label: "문장", text: c.zh, weight: 6 },
@@ -63,6 +66,8 @@ export function cardFields(l, c) {
     { label: "설명", text: stripTags(c.explain), weight: 2 },
     { label: "예문 병음", text: c.ex.pinyin, weight: 2 },
     { label: "예문 뜻", text: c.ex.ko, weight: 2 },
+    { label: "문법", text: c.grammar || "", weight: 2 },
+    { label: "한자", text: c.kanji || "", weight: 2 },
   ];
 }
 
