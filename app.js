@@ -542,7 +542,10 @@ function renderCard(){
     src.textContent = "";
     src.hidden = true;
   }
-  document.querySelector(".face.back").scrollTop = 0;
+  var backFace = document.querySelector(".face.back");
+  var spacer = $("exampleScrollSpacer");
+  if (spacer) spacer.remove();   /* drop 예문 scroll spacer, if any */
+  backFace.scrollTop = 0;
 
   /* 본 카드 tracker — same format as the 알아요 row below it:
      라벨 N / 전체 [진행바] P%, both over the whole deck */
@@ -1394,14 +1397,67 @@ function exSpokenText(){
   if (lang === "ja") return c.ex.jp;
   return c.x.replace(/\s*\([^)]*[가-힣][^)]*\)\s*$/, "").replace(/[“”"]/g, "");
 }
+/* Scroll the back face so the 예문 heading sits right at the top of
+   the card (small gap), keeping the example in full view while it is
+   read aloud. If the content below the heading is too short to scroll
+   that far, add a bottom spacer just tall enough to reach it;
+   renderCard() removes that spacer on the next card. */
+function scrollExampleToTop(){
+  var back = $("faceBack"), sec = $("exampleSection");
+  if (!back || !sec) return;
+  var gap = 18;
+  /* offsetTop, not getBoundingClientRect: the flip's 3D perspective
+     distorts rects mid-turn, layout offsets do not move */
+  var top = 0, el = sec;
+  while (el && el !== back){ top += el.offsetTop; el = el.offsetParent; }
+  if (el !== back){
+    top = back.scrollTop +
+      (sec.getBoundingClientRect().top - back.getBoundingClientRect().top);
+  }
+  top = Math.max(0, top - gap);
+  var maxTop = back.scrollHeight - back.clientHeight;
+  if (top > maxTop){
+    /* a real spacer element, not bottom padding: padding at the end of
+       a scrolling flex column is clipped by some browsers */
+    var spacer = $("exampleScrollSpacer");
+    if (!spacer){
+      spacer = document.createElement("div");
+      spacer.id = "exampleScrollSpacer";
+      spacer.setAttribute("aria-hidden", "true");
+      spacer.style.flex = "0 0 auto";
+      back.appendChild(spacer);
+    }
+    /* +24 buffer: the clipped bottom padding eats part of the range */
+    spacer.style.height =
+      ((parseFloat(spacer.style.height) || 0) + (top - maxTop) + 24) + "px";
+  }
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  back.scrollTo({ top: top, behavior: reduce ? "auto" : "smooth" });
+}
 function playCardAudio(kind, btn){
   var key = lang + ":" + curIdx() + ":" + kind;
-  if (playingKey === key){ stopPlayback(); return; }  /* tap again to stop */
+  if (playingKey === key){ stopPlayback(); return; }  /* tap again to stop: no scroll */
   stopPlayback();
   /* Show the text being read as playback starts: the example lives on
      the back face, the main sentence on the front. setFlipped() is a
      no-op (no animation, no page sound) when already on that face. */
+  var wasFlipped = flipped;
   setFlipped(kind === "ex");
+  if (kind === "ex"){
+    /* align the 예문 section at the top of the back face; when flipping
+       over from the front, wait until the back face turns into view so
+       the scroll-up is seen, not hidden behind the flip */
+    var reduceMotion =
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (wasFlipped || reduceMotion){
+      scrollExampleToTop();
+    } else {
+      setTimeout(function(){
+        /* only if this example is still the one playing, face up */
+        if (flipped && playingKey === key) scrollExampleToTop();
+      }, 260);
+    }
+  }
   var token = ++playToken;
   playingKey = key;
   setPlayingBtn(btn);
