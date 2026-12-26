@@ -592,6 +592,34 @@ export default function App() {
     });
   }, [ready, curIdx, lang, showToast]);
 
+  /* 공유하기 (2026-12-26 Joshua): native share sheet when available
+     (KakaoTalk etc.), otherwise copy the full deep link + toast. */
+  const shareApp = useCallback(async () => {
+    if (!ready || curIdx == null) return;
+    const url = new URL(window.location.href);
+    url.searchParams.set("lang", lang);
+    url.searchParams.set("card", String(curIdx + 1));
+    const shareData = {
+      title: "Daily Expressions · 영어 · 日本語 · 中文 학습 카드",
+      text: "영어 · 日本語 · 中文 학습 카드, 듣고 따라 말해요",
+      url: url.toString(),
+    };
+    if (navigator.share) {
+      try {
+        await navigator.share(shareData);
+        return;
+      } catch (err) {
+        if (err && err.name === "AbortError") return; /* user cancelled */
+        /* fall through to copy fallback */
+      }
+    }
+    copyText(shareData.text + "\n" + shareData.url, (ok) => {
+      showToast(ok
+        ? "공유 링크를 복사했어요. 붙여넣어 보내 주세요."
+        : "복사하지 못했어요. 다시 눌러 주세요.");
+    });
+  }, [ready, curIdx, lang, showToast]);
+
   /* ---------- listen ---------- */
   const scrollExampleToTop = useCallback(() => {
     const back = backRef.current;
@@ -918,6 +946,7 @@ export default function App() {
             setSettings((s) => ({ ...s, flipSoundOn: next }));
             if (next) playPageFlip(true, true);
           }}
+          onShare={shareApp}
           onCopyLink={copyCardLink}
           onInstall={openInstall}
           fontSize={settings.fontSize}
