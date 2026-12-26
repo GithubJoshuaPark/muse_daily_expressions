@@ -584,10 +584,13 @@ export default function App() {
 
   const copyCardLink = useCallback(() => {
     if (!ready || curIdx == null) return;
-    const q = "?lang=" + lang + "&card=" + (curIdx + 1);
-    copyText(q, (ok) => {
+    /* Full URL, not just the query (2026-12-26 Joshua) */
+    const url = new URL(window.location.href);
+    url.searchParams.set("lang", lang);
+    url.searchParams.set("card", String(curIdx + 1));
+    copyText(url.toString(), (ok) => {
       showToast(ok
-        ? "카드 링크를 복사했어요. 공유 주소 뒤에 붙여 주세요 · " + q
+        ? "카드 링크를 복사했어요."
         : "복사하지 못했어요. 다시 눌러 주세요.");
     });
   }, [ready, curIdx, lang, showToast]);
