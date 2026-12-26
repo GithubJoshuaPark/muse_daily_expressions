@@ -246,6 +246,24 @@ body[data-lang="ch"] .back-main{font-family:"Noto Sans SC","Noto Sans KR",sans-s
   font-size:13.5px;font-weight:700;line-height:1.5;word-break:keep-all;
   transition:opacity .22s ease,transform .22s ease}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+/* ---- PWA update toast: screen center, brief (2026-12-26 Joshua) ---- */
+.updating-toast{position:fixed;left:50%;top:50%;z-index:90;pointer-events:none;
+  display:flex;align-items:center;gap:10px;
+  transform:translate(-50%,-50%) scale(.94);opacity:0;
+  background:var(--surface);color:var(--ink);border:1px solid var(--line);
+  border-radius:999px;padding:13px 22px;box-shadow:var(--shadow);
+  font-size:15px;font-weight:800;letter-spacing:.01em;white-space:nowrap;
+  transition:opacity .25s ease,transform .25s ease}
+.updating-toast.show{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.updating-spinner{flex:0 0 auto;width:18px;height:18px;border-radius:50%;
+  border:2.5px solid var(--accent-soft);border-top-color:var(--accent);
+  animation:updating-spin .8s linear infinite}
+@keyframes updating-spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){
+  .updating-toast{transition:opacity .15s ease;transform:translate(-50%,-50%)}
+  .updating-toast.show{transform:translate(-50%,-50%)}
+  .updating-spinner{animation-duration:1.8s}
+}
 /* ---- install guide: quiet bottom sheet from 더보기 ---- */
 .sheet-backdrop{position:fixed;inset:0;z-index:70;background:rgba(10,14,20,.45);
   display:flex;align-items:flex-end;justify-content:center}
