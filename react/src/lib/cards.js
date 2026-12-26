@@ -44,9 +44,19 @@ export function storageRemove(k) {
 /* Fetch + validate daily-expressions.json, fill missing ids, and
    return { decks, cardById }. */
 export async function loadCardData() {
-  const res = await fetch("daily-expressions.json", { cache: "no-cache" });
-  if (!res.ok) throw new Error("data " + res.status);
-  const data = await res.json();
+  let data = null;
+  try {
+    const res = await fetch("daily-expressions.json", { cache: "no-cache" });
+    if (!res.ok) throw new Error("data " + res.status);
+    data = await res.json();
+    /* keep a last-good copy in IndexedDB for offline reopen */
+    import("./storage.js").then((m) => m.cacheCardData(data)).catch(() => {});
+  } catch (e) {
+    /* offline / SW unavailable: fall back to the IndexedDB copy */
+    const m = await import("./storage.js").catch(() => null);
+    data = m ? await m.loadCachedCardData() : null;
+    if (!data) throw e;
+  }
   if (!data || !Array.isArray(data.en) || !Array.isArray(data.ja) ||
       !Array.isArray(data.ch) ||
       !data.en.length || !data.ja.length || !data.ch.length) {
