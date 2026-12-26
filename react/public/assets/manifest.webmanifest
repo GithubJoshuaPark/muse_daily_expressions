@@ -1,0 +1,19 @@
+{
+  "background_color": "#f6f7f9",
+  "description": "영어 표현, 일본어 문장, 중국어 문장을 플래시카드로 연습해요.",
+  "display": "standalone",
+  "icons": [
+    {
+      "purpose": "any",
+      "sizes": "256x256",
+      "src": "app-icon.png",
+      "type": "image/png"
+    }
+  ],
+  "lang": "ko",
+  "name": "영어 · 日本語 · 中文 학습 카드",
+  "scope": "../",
+  "short_name": "학습 카드",
+  "start_url": "../",
+  "theme_color": "#0b8f7a"
+}
