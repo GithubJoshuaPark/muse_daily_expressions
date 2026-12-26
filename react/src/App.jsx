@@ -1015,7 +1015,7 @@ export default function App() {
             </section>
 
             <QuizPanel
-              key={quizKey}
+              key={quizKey + "-" + lang}
               active={panel === "quiz"}
               lang={lang}
               decks={decks}
