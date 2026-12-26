@@ -30,6 +30,7 @@ const PRECACHE = [
   "./assets/apple-touch-icon.png",
   "./assets/app-icon.png",
   "./assets/og-thumbnail.png",
+  "./assets/favicon-32.png",
 ];
 
 self.addEventListener("install", (event) => {
